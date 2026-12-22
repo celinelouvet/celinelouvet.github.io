@@ -18,6 +18,8 @@ paths:
 
 Write `import * as React from 'react'` and call `React.useState`, `React.useMemo`, `React.lazy`,
 `React.Suspense`… instead of importing them by name or using a default `React` import.
+When a file only uses React for types (`React.FC`, `React.ReactNode`…), write `import type * as React from 'react'`:
+`@typescript-eslint/consistent-type-imports` enforces it and `eslint --fix` applies it.
 
 ## Rationale
 

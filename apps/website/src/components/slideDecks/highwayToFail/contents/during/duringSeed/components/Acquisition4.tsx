@@ -1,4 +1,4 @@
-import * as React from 'react';
+import type * as React from 'react';
 
 export const Acquisition4: React.FC = () => (
   <svg

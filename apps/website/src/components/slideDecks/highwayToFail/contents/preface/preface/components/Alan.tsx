@@ -1,4 +1,4 @@
-import * as React from 'react';
+import type * as React from 'react';
 
 export const Alan: React.FC = () => (
   <svg width="100%" height="100%" viewBox="0 0 681 142">

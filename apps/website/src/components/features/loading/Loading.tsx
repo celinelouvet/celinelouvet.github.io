@@ -1,5 +1,5 @@
 import { Spinner, Stack, Text } from '@chakra-ui/react';
-import * as React from 'react';
+import type * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 export const Loading: React.FC = function Loading() {

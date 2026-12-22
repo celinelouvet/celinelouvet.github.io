@@ -1,6 +1,6 @@
 import { useToken } from '@chakra-ui/react';
 import { type SurveyPollChoiceQuestion } from '@repo/models';
-import * as React from 'react';
+import type * as React from 'react';
 import { PieChart } from 'react-minimal-pie-chart';
 
 import { useQuestionResults } from 'src/components/core/survey/surveyResults/useQuestionResults';

@@ -1,5 +1,5 @@
 import { Flex, chakra } from '@chakra-ui/react';
-import * as React from 'react';
+import type * as React from 'react';
 
 import type { Training } from 'src/data';
 

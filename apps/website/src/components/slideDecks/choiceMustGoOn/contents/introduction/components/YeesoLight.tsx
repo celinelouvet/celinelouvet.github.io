@@ -1,5 +1,5 @@
 import { chakra, useToken } from '@chakra-ui/react';
-import * as React from 'react';
+import type * as React from 'react';
 
 export const YeesoLight: React.FC = () => {
   const [fill] = useToken('colors', 'brand.900');

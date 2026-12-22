@@ -1,5 +1,5 @@
 import { Box, Stack } from '@chakra-ui/react';
-import * as React from 'react';
+import type * as React from 'react';
 
 import { type SubVolunteering, type Volunteering } from 'src/data';
 

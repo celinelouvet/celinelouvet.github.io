@@ -1,5 +1,5 @@
 import { chakra, useToken } from '@chakra-ui/react';
-import * as React from 'react';
+import type * as React from 'react';
 
 export const Auth1: React.FC = () => {
   const [brand_300] = useToken('colors', 'brand.300');

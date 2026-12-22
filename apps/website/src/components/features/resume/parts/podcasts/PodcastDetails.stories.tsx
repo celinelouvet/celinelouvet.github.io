@@ -1,6 +1,6 @@
 import { Box, Card, Stack } from '@chakra-ui/react';
 import { type Meta, type StoryObj } from '@storybook/react';
-import * as React from 'react';
+import type * as React from 'react';
 
 import { H3Heading, PageContainer } from 'src/components/core';
 import { type Podcast } from 'src/data';
