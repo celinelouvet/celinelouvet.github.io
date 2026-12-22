@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "check": "node src/run.ts",
+    "check:pdf": "node src/pdfCheck.ts",
     "test": "node --test 'src/**/*.test.ts'",
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf .turbo && rm -fr _generated"
@@ -15,6 +16,8 @@
     "@types/pngjs": "6.0.5"
   },
   "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "pdfjs-dist": "6.5.438",
     "pixelmatch": "8.0.0",
     "pngjs": "7.0.0",
     "puppeteer": "24.37.2",
