@@ -38,6 +38,7 @@ CI runs build, typecheck and lint. ESLint, Prettier and TypeScript already enfor
 
 - Commit messages: imperative, capitalised, no prefix, no trailing period (`Add …`, `Fix …`, `Upgrade …`).
 - Small commits, one per step or section (`<Feature> - Add <Section>`); PRs are merged with a merge commit `<Title> (#NNN)`.
+- Branch names: lowercase letters, digits and hyphens only (no `/`, at most 63 characters); the branch name becomes the App Engine version.
 - Default branch is `v3`. Pushing any other branch deploys to staging; pushing `v3` deploys to production.
 - Details: `docs/practices/git/index.md`.
 
