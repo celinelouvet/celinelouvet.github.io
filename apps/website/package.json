@@ -34,7 +34,7 @@
     "@fontsource/pt-sans-narrow": "5.3.1",
     "@fontsource/the-girl-next-door": "5.3.1",
     "@repo/models": "*",
-    "cors": "2.8.5",
+    "cors": "2.8.6",
     "date-fns": "4.1.0",
     "express": "5.2.1",
     "morgan": "1.10.0",
