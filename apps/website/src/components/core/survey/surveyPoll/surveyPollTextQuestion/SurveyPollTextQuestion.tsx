@@ -53,7 +53,6 @@ export const SurveyPollTextQuestion = React.forwardRef<
         <Textarea
           value={value}
           onChange={handleInputChange}
-          onSubmit={handleInputChange}
           placeholder={title}
           autoCorrect="on"
           spellCheck="true"
