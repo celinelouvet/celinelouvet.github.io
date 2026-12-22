@@ -4,6 +4,8 @@ import { FlatCompat } from '@eslint/eslintrc';
 import js from '@eslint/js';
 import tseslint, { configs as tsConfigs } from 'typescript-eslint';
 
+import { tsPracticesConfig } from './practices.config.mjs';
+
 const compat = new FlatCompat();
 
 export const tsConfig = tseslint.config(
@@ -78,5 +80,6 @@ export const tsConfig = tseslint.config(
       ],
     },
   },
+  ...tsPracticesConfig,
   { ignores: ['dist'] },
 );
