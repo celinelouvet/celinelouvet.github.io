@@ -1,10 +1,10 @@
 import { type Meta, type StoryObj } from '@storybook/react';
 
-import { SlideDeck as SlideDeckComponent } from './SlideDeck';
-import { ViewTypes } from './types';
 import { SlideContent, SlideContentTypes } from '../slideContent';
 import { SlideNote } from '../slideNote';
 import type { Slide } from '../types';
+import { SlideDeck as SlideDeckComponent } from './SlideDeck';
+import { ViewTypes } from './types';
 
 const maxSlides = 5;
 

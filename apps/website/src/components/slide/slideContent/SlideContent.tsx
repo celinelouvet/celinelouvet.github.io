@@ -1,6 +1,7 @@
 import { type BoxProps, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
+import { type Slide } from '../types';
 import {
   SlideContentAbstract,
   SlideContentEndTitle,
@@ -17,7 +18,6 @@ import {
   SlideContentWith2Columns,
 } from './contents';
 import { type Contents, SlideContentTypes } from './types';
-import { type Slide } from '../types';
 
 type SlideContentProps = BoxProps & React.PropsWithChildren<Contents>;
 

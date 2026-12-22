@@ -1,8 +1,8 @@
 import { For, Grid, GridItem, Stack, Text } from '@chakra-ui/react';
 import { type Meta, type StoryObj } from '@storybook/react';
 
-import { Question as QuestionComponent } from './Question';
 import { H2Heading } from '../../typography';
+import { Question as QuestionComponent } from './Question';
 
 const meta = {
   title: 'Core/Feedback',

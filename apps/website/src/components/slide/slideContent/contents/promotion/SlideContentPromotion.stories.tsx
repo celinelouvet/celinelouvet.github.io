@@ -3,8 +3,8 @@ import { type Meta, type StoryObj } from '@storybook/react';
 
 import { highwayToFailTalkFr as talk } from 'src/data/talks';
 
-import { SlideContentPromotion } from './SlideContentPromotion';
 import { SlideContentTypes } from '../../types';
+import { SlideContentPromotion } from './SlideContentPromotion';
 
 const meta = {
   title: 'SlideDeck/SlideContent',

@@ -8,8 +8,8 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router';
 
-import { headerButtonRecipe } from './HeaderButton.recipe';
 import { type Section } from '../../sections';
+import { headerButtonRecipe } from './HeaderButton.recipe';
 
 type HeaderButtonVariantProps = RecipeVariantProps<
   typeof headerButtonRecipe
