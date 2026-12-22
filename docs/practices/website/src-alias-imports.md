@@ -6,7 +6,7 @@ applies_to: [typescript]
 file_patterns: ["apps/website/src/**/*.ts", "apps/website/src/**/*.tsx"]
 created: 2026-12-22
 enforcement: review
-lint: none
+lint: no-restricted-imports
 paths:
   - "apps/website/src/**/*.ts"
   - "apps/website/src/**/*.tsx"
@@ -47,7 +47,7 @@ import { TalkLink } from './TalkLink';
 
 ### Automated
 
-- Linter rule: `none`: `no-restricted-imports` does not ban `../`
+- Linter rule: `no-restricted-imports` (warn) on imports starting with `../` in `apps/website/src`, in `packages/config-eslint/src/practices.config.mjs`. Warning only, because existing code still violates it; fix it in code you touch. The lint-on-edit hook (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
 
 ### AI Review Instructions
 

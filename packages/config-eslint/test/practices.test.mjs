@@ -100,4 +100,117 @@ describe('no-default-exports', () => {
   });
 });
 
-export { lintFixture, warningsFor };
+const FEATURE = 'src/components/features/__fx__/Fx.tsx';
+const UI = 'src/components/ui/__fx__/fx.tsx';
+
+/** @param {string} relPath @param {string} code @param {string} docPath */
+const expectWarning = async (relPath, code, docPath) => {
+  const messages = await lintFixture(relPath, code);
+  assert.ok(
+    warningsFor(messages, docPath).length > 0,
+    JSON.stringify(messages),
+  );
+};
+
+/** @param {string} relPath @param {string} code @param {string} docPath */
+const expectNoWarning = async (relPath, code, docPath) => {
+  const messages = await lintFixture(relPath, code);
+  assert.equal(
+    warningsFor(messages, docPath).length,
+    0,
+    JSON.stringify(messages),
+  );
+};
+
+describe('website practices (warnings)', () => {
+  test('warns on default or named react import', () =>
+    expectWarning(
+      FEATURE,
+      "import React, { useState } from 'react';\nexport const x = [React, useState];\n",
+      'website/react-namespace-import.md',
+    ));
+
+  test('allows type-only react imports', () =>
+    expectNoWarning(
+      FEATURE,
+      "import { type ReactNode } from 'react';\nimport type * as R from 'react';\nexport type X = ReactNode | R.ReactElement;\n",
+      'website/react-namespace-import.md',
+    ));
+
+  test('warns on relative Loading import in slides', () =>
+    expectWarning(
+      'src/components/slideDecks/__fx__/a/b/Fx1.tsx',
+      "import { Loading } from '../../../components/loading';\nexport const x = Loading;\n",
+      'slide-decks/slide-loading-import.md',
+    ));
+
+  test('warns on ../ imports', () =>
+    expectWarning(
+      FEATURE,
+      "import { Home } from '../home';\nexport const x = Home;\n",
+      'website/src-alias-imports.md',
+    ));
+
+  test('warns on arrow React.FC', () =>
+    expectWarning(
+      FEATURE,
+      "import type * as React from 'react';\nexport const Fx: React.FC = () => null;\n",
+      'website/feature-component-named-function.md',
+    ));
+
+  test('allows named-function React.FC', () =>
+    expectNoWarning(
+      FEATURE,
+      "import type * as React from 'react';\nexport const Fx: React.FC = function Fx() {\n  return null;\n};\n",
+      'website/feature-component-named-function.md',
+    ));
+
+  test('warns on arrow hook', () =>
+    expectWarning(
+      FEATURE,
+      'export const useFx = () => 1;\n',
+      'website/hook-function-declaration.md',
+    ));
+
+  test('warns on ...rest', () =>
+    expectWarning(
+      FEATURE,
+      'export function f({ a, ...rest }: { a: number; b: number }) {\n  return [a, rest];\n}\n',
+      'website/name-rest-props-rest-props.md',
+    ));
+
+  test('no rest warning on non-props rest', () =>
+    expectNoWarning(
+      FEATURE,
+      'export function f(...rest: number[]) {\n  const [h, ...tail] = rest;\n  const [, ...rest2] = tail;\n  return [h, rest2];\n}\nexport const g = (...rest: number[]) => rest;\n',
+      'website/name-rest-props-rest-props.md',
+    ));
+
+  test('no rest warning in components/ui', () =>
+    expectNoWarning(
+      UI,
+      'export function f({ a, ...rest }: { a: number; b: number }) {\n  return [a, rest];\n}\n',
+      'website/name-rest-props-rest-props.md',
+    ));
+
+  test('ui override keeps enum and hook warnings', async () => {
+    const messages = await lintFixture(
+      UI,
+      "export enum E {\n  A = 'A',\n}\nexport const useFx = () => 1;\n",
+    );
+    assert.ok(
+      warningsFor(messages, 'website/string-literal-unions-over-enums.md')
+        .length > 0 &&
+        warningsFor(messages, 'website/hook-function-declaration.md').length >
+          0,
+      JSON.stringify(messages),
+    );
+  });
+
+  test('warns on enum', () =>
+    expectWarning(
+      FEATURE,
+      "export enum E {\n  A = 'A',\n}\n",
+      'website/string-literal-unions-over-enums.md',
+    ));
+});

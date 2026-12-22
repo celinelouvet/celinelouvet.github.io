@@ -6,6 +6,8 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+import { reactPracticesConfig } from './practices.config.mjs';
+
 const compat = new FlatCompat();
 
 export const reactConfig = tseslint.config(
@@ -48,4 +50,6 @@ export const reactConfig = tseslint.config(
       'import-x/no-named-as-default-member': 'off',
     },
   },
+
+  ...reactPracticesConfig,
 );

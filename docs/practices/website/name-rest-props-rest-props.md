@@ -6,7 +6,7 @@ applies_to: [typescript]
 file_patterns: ["apps/website/src/components/**/*.tsx"]
 created: 2026-12-22
 enforcement: review
-lint: none
+lint: no-restricted-syntax
 paths:
   - "apps/website/src/components/**/*.tsx"
 ---
@@ -46,7 +46,7 @@ const { title, children, ...restProps } = props;
 
 ### Automated
 
-- Linter rule: `none`: no ESLint rule constrains rest-element names
+- Linter rule: `no-restricted-syntax` (warn) on destructured object rest named `rest` (`{ a, ...rest }`), off in `src/components/ui`, in `packages/config-eslint/src/practices.config.mjs`. Warning only, because existing code still violates it; fix it in code you touch. The lint-on-edit hook (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
 
 ### AI Review Instructions
 

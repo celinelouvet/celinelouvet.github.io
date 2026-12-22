@@ -6,7 +6,7 @@ applies_to: [typescript]
 file_patterns: ["apps/website/src/components/slideDecks/**/*.tsx"]
 created: 2026-12-22
 enforcement: review
-lint: none
+lint: no-restricted-imports
 paths:
   - "apps/website/src/components/slideDecks/**/*.tsx"
 ---
@@ -43,7 +43,7 @@ import { Loading } from 'src/components/features';
 
 ### Automated
 
-- Linter rule: `none`: no restricted-import rule covers this path
+- Linter rule: `no-restricted-imports` (warn) on imports ending in `components/loading`, in `packages/config-eslint/src/practices.config.mjs`. Warning only, because existing code still violates it; fix it in code you touch. The lint-on-edit hook (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
 
 ### AI Review Instructions
 
