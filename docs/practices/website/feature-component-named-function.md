@@ -6,7 +6,7 @@ applies_to: [typescript]
 file_patterns: ["apps/website/src/components/features/**/*.tsx"]
 created: 2026-12-22
 enforcement: review
-lint: none
+lint: no-restricted-syntax
 paths:
   - "apps/website/src/components/features/**/*.tsx"
 ---
@@ -50,7 +50,7 @@ export const Home: React.FC<HomeProps> = function Home({ resume }) {
 
 ### Automated
 
-- Linter rule: `none`: `react/function-component-definition` is not enabled
+- Linter rule: `no-restricted-syntax` (warn) on arrow functions assigned to a `React.FC` / `FC` const, in `packages/config-eslint/src/practices.config.mjs`. Warning only, because existing code still violates it; fix it in code you touch. The lint-on-edit hook (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
 
 ### AI Review Instructions
 

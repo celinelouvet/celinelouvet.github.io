@@ -6,7 +6,7 @@ applies_to: [typescript]
 file_patterns: ["apps/website/src/**/*.tsx", "apps/website/src/**/*.ts"]
 created: 2026-12-22
 enforcement: review
-lint: none
+lint: no-restricted-syntax
 paths:
   - "apps/website/src/**/*.tsx"
   - "apps/website/src/**/*.ts"
@@ -46,7 +46,7 @@ const changeColorMode = React.useCallback(
 
 ### Automated
 
-- Linter rule: `none`: no `no-restricted-imports` rule on `react` named imports
+- Linter rule: `no-restricted-syntax` (warn) on default and named value imports from `react` (type-only imports allowed), in `packages/config-eslint/src/practices.config.mjs`. Warning only, because existing code still violates it; fix it in code you touch. The lint-on-edit hook (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
 
 ### AI Review Instructions
 
