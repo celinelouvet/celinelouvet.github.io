@@ -9,7 +9,7 @@
     "clean": "rm -rf .turbo && rm -fr _generated"
   },
   "devDependencies": {
-    "@types/node": "24.10.9"
+    "@types/node": "24.19.5"
   },
   "dependencies": {
     "puppeteer": "24.37.2",
