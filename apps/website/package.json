@@ -32,7 +32,7 @@
     "@fontsource/noto-mono": "5.3.1",
     "@fontsource/nunito": "5.3.1",
     "@fontsource/pt-sans-narrow": "5.3.1",
-    "@fontsource/the-girl-next-door": "5.2.7",
+    "@fontsource/the-girl-next-door": "5.3.1",
     "@repo/models": "*",
     "cors": "2.8.5",
     "date-fns": "4.1.0",
