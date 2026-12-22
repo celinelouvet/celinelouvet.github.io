@@ -83,6 +83,11 @@ jobs:
       - name: Lint code and types
         run: npm run lint
 
+      - name: Test lint rules and lint-on-edit hook
+        run: |
+          npm test -w @repo/eslint-config
+          bash .claude/hooks/lint-edited-file.test.sh
+
       - id: deploy_website
         name: Deploy website to GCP AppEngine
         uses: ./.github/actions/turbo-deploy-gae
