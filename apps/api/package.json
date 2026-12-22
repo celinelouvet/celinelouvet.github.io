@@ -35,7 +35,7 @@
     "@repo/eslint-config": "*",
     "@repo/jest-presets": "*",
     "@repo/typescript-config": "*",
-    "@types/cors": "2.8.17",
+    "@types/cors": "2.8.19",
     "@types/express": "5.0.6",
     "@types/morgan": "1.9.9",
     "@types/node": "24.10.9",
