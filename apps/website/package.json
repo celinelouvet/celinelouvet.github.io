@@ -30,7 +30,7 @@
     "@emotion/react": "11.14.0",
     "@fontsource/inter": "5.3.2",
     "@fontsource/noto-mono": "5.3.1",
-    "@fontsource/nunito": "5.2.7",
+    "@fontsource/nunito": "5.3.1",
     "@fontsource/pt-sans-narrow": "5.2.8",
     "@fontsource/the-girl-next-door": "5.2.7",
     "@repo/models": "*",
