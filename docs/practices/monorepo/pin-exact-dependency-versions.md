@@ -53,8 +53,7 @@ than the one that was tested.
 
 ### Automated
 
-- Linter rule: `none`: package.json files are not linted, and no `.npmrc` `save-exact` setting is
-  configured
+- Linter rule: `none`: package.json files are not linted. The root `.npmrc` sets `save-exact=true`, so `npm install` writes exact versions.
 
 ### AI Review Instructions
 
