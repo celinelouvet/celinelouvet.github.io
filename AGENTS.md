@@ -20,6 +20,8 @@ Prefix every command with `nvm use` (Node 24, see `.nvmrc`).
 - `nvm use && npm run slides -- <talkSubjectId>` — print a slide deck to PDF in `_generated/`
 - `nvm use && npm run resume` — print the resume to PDF in `_generated/`
 
+After each edit, a Claude Code hook lints the file and reports problems: fix errors now, fix warnings in code you touched.
+
 CI runs build, typecheck and lint. ESLint, Prettier and TypeScript already enforce import order, type-only imports, quotes and strictness: don't restate or fight them.
 
 ## Always
