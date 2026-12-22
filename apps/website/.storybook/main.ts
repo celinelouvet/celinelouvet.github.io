@@ -5,7 +5,6 @@ const config: StorybookConfig = {
   addons: [
     '@storybook/addon-essentials',
     '@storybook/addon-themes',
-    'storybook-dark-mode',
   ],
 
   framework: '@storybook/react-vite',
