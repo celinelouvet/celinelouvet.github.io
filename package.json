@@ -24,7 +24,8 @@
     "typecheck": "turbo run typecheck",
     "storybook": "turbo run storybook",
     "slides": "turbo run slides",
-    "resume": "turbo run resume"
+    "resume": "turbo run resume",
+    "verify": "bash tools/visual-check/verify.sh"
   },
   "devDependencies": {
     "prettier": "3.8.1",
@@ -33,7 +34,7 @@
   "engines": {
     "node": "~24"
   },
-  "packageManager": "npm@10.9.0",
+  "packageManager": "npm@11.21.3",
   "workspaces": [
     "apps/*",
     "packages/*",

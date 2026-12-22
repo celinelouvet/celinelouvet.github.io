@@ -17,7 +17,10 @@
     "test": "jest --detectOpenHandles --passWithNoTests"
   },
   "jest": {
-    "preset": "@repo/jest-presets/node"
+    "preset": "@repo/jest-presets/node",
+    "setupFiles": [
+      "<rootDir>/jest.setup.ts"
+    ]
   },
   "dependencies": {
     "@google-cloud/datastore": "9.2.1",

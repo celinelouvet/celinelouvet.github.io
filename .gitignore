@@ -32,3 +32,5 @@ _generated/
 .tsconfig.tsbuildinfo
 
 app.yaml
+
+tools/visual-check/references/
