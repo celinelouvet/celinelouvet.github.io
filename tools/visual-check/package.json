@@ -1,0 +1,23 @@
+{
+  "name": "@repo/visual-check",
+  "license": "MIT",
+  "version": "1.0.0",
+  "module": "src/run.ts",
+  "type": "module",
+  "scripts": {
+    "check": "node src/run.ts",
+    "test": "node --test 'src/**/*.test.ts'",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf .turbo && rm -fr _generated"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.9",
+    "@types/pngjs": "6.0.5"
+  },
+  "dependencies": {
+    "pixelmatch": "8.0.0",
+    "pngjs": "7.0.0",
+    "puppeteer": "24.37.2",
+    "typescript": "5.7.3"
+  }
+}
