@@ -5,8 +5,8 @@ stage: standard
 applies_to: [typescript]
 file_patterns: ["apps/website/src/**/*.ts", "apps/website/src/**/*.tsx"]
 created: 2026-12-22
-enforcement: review
-lint: none
+enforcement: lint
+lint: import-x/no-default-export
 paths:
   - "apps/website/src/**/*.ts"
   - "apps/website/src/**/*.tsx"
@@ -49,7 +49,7 @@ export const Home: React.FC<HomeProps> = function Home({ resume }) {
 
 ### Automated
 
-- Linter rule: `none`: `import/no-default-export` is not enabled
+- Linter rule: `import-x/no-default-export` (error), in `packages/config-eslint/src/practices.config.mjs`, off for config files, Storybook, slide decks, `src/data`, `src/locales`, `App.tsx` and `lib/i18n/config.ts`. The lint-on-edit hook (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
 
 ### AI Review Instructions
 
