@@ -28,7 +28,7 @@
   "dependencies": {
     "@chakra-ui/react": "3.21.0",
     "@emotion/react": "11.14.0",
-    "@fontsource/inter": "5.2.8",
+    "@fontsource/inter": "5.3.2",
     "@fontsource/noto-mono": "5.2.5",
     "@fontsource/nunito": "5.2.7",
     "@fontsource/pt-sans-narrow": "5.2.8",
