@@ -9,6 +9,7 @@ import { diff, isChanged } from './compare.ts';
 import { newErrors } from './errors.ts';
 import { type Viewport, viewportFor, websiteRoutes } from './routes.ts';
 import { storyIds } from './stories.ts';
+import { withTimeout } from './timeout.ts';
 
 const { values } = parseArgs({
   args: argv.slice(2),
@@ -24,6 +25,7 @@ const { values } = parseArgs({
 const referencesFolder = path.resolve('references');
 const outFolder = path.resolve(values.out);
 const CONCURRENCY = 4;
+const CAPTURE_TIMEOUT_MS = 3 * 60 * 1000;
 
 type Job = {
   name: string;
@@ -89,15 +91,21 @@ async function main(): Promise<number> {
     // The Storybook dev server compiles on first request: warm it up, discard the result.
     const firstStory = queue.find(({ name }) => name.startsWith('story-'));
     if (firstStory) {
-      await capture(browser, firstStory.url, firstStory.name, 'light').catch(
-        () => null,
-      );
+      await withTimeout(
+        capture(browser, firstStory.url, firstStory.name, 'light'),
+        CAPTURE_TIMEOUT_MS,
+        firstStory.name,
+      ).catch(() => null);
     }
     const workers = Array.from({ length: CONCURRENCY }, async () => {
       for (let job = queue.shift(); job; job = queue.shift()) {
         try {
           results.push(
-            await capture(browser, job.url, job.name, job.scheme, job.viewport),
+            await withTimeout(
+              capture(browser, job.url, job.name, job.scheme, job.viewport),
+              CAPTURE_TIMEOUT_MS,
+              job.name,
+            ),
           );
         } catch (error) {
           results.push({
