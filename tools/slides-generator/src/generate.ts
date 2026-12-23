@@ -31,6 +31,13 @@ async function openPage(browser: Browser): Promise<Page> {
   });
 }
 
+async function emulateLightScreenEvenWhenPrinting(page: Page): Promise<void> {
+  await page.emulateMediaFeatures([
+    { name: 'prefers-color-scheme', value: 'light' },
+  ]);
+  await page.emulateMediaType('screen');
+}
+
 async function printPage(
   url: string,
   page: Page,
@@ -97,10 +104,7 @@ export async function printPdf(
 
     const page = await openPage(browser);
     await page.setViewport({ width, height, deviceScaleFactor: 1 });
-    await page.emulateMediaType('screen');
-    await page.emulateMediaFeatures([
-      { name: 'prefers-color-scheme', value: 'light' },
-    ]);
+    await emulateLightScreenEvenWhenPrinting(page);
     page.setDefaultNavigationTimeout(0);
 
     for (const url of urls) {
