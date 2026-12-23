@@ -1,8 +1,8 @@
 import { Box } from '@chakra-ui/react';
 import { type Meta, type StoryObj } from '@storybook/react';
 
-import { SlideContentWith2Columns } from './SlideContentWith2Columns';
 import { SlideContentTypes, colorMode } from '../../types';
+import { SlideContentWith2Columns } from './SlideContentWith2Columns';
 
 const meta = {
   title: 'SlideDeck/SlideContent',

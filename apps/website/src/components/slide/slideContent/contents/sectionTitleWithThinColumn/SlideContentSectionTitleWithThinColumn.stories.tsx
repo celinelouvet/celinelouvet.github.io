@@ -1,8 +1,8 @@
 import { Box } from '@chakra-ui/react';
 import { type Meta, type StoryObj } from '@storybook/react';
 
-import { SlideContentSectionTitleWithThinColumn } from './SlideContentSectionTitleWithThinColumn';
 import { SlideContentTypes } from '../../types';
+import { SlideContentSectionTitleWithThinColumn } from './SlideContentSectionTitleWithThinColumn';
 
 const meta = {
   title: 'SlideDeck/SlideContent',

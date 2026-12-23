@@ -1,8 +1,8 @@
 import { For, Grid, GridItem, Stack, Text } from '@chakra-ui/react';
 import { type Meta, type StoryObj } from '@storybook/react';
 
-import { ThumbsDown as ThumbsDownComponent } from './ThumbsDown';
 import { H2Heading } from '../../typography';
+import { ThumbsDown as ThumbsDownComponent } from './ThumbsDown';
 
 const meta = {
   title: 'Core/Feedback',
