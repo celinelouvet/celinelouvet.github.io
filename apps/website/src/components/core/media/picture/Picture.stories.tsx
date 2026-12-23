@@ -1,5 +1,6 @@
 import { Grid, GridItem, Text } from '@chakra-ui/react';
 import { type Meta, type StoryObj } from '@storybook/react';
+import * as React from 'react';
 
 import { H2Heading, Picture as PictureComponent } from 'src/components/core';
 
@@ -21,14 +22,14 @@ export const Picture: Story = {
           <H2Heading>Sizes</H2Heading>
         </GridItem>
         {sizes.map((size) => (
-          <>
+          <React.Fragment key={size}>
             <GridItem>
               <Text fontWeight="700">{size}</Text>
             </GridItem>
             <GridItem width="225px" height="300px" border="1px solid grey">
               <PictureComponent size={size} />
             </GridItem>
-          </>
+          </React.Fragment>
         ))}
       </Grid>
     </>
