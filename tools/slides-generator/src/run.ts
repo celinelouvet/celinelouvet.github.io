@@ -1,21 +1,18 @@
-import { program } from 'commander';
+import { argv } from 'node:process';
+
+import { type SlidesArgs, readSlidesArgs } from './args.ts';
 import { printPdf } from './generate.ts';
 
-program
-  .option('--pageUrl [pageUrl]', 'The URL of the page to generate slides from', 'http://localhost:5173')
-  .option('--out [out]', 'The output folder for the generated slides', '_generated')
-  .argument('<talkSubjectId>', 'The ID of the talk subject to generate slides for');
-
-program.parse();
-
-const pageUrl = program.opts().pageUrl;
-const outFolder = program.opts().out;
-const talkSubjectId = program.args[0];
-
-if (!talkSubjectId) {
-  console.error('Please provide a talkSubjectId');
-  process.exit(1);
+function readSlidesArgsOrExit(): SlidesArgs {
+  try {
+    return readSlidesArgs(argv.slice(2));
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : error);
+    process.exit(1);
+  }
 }
+
+const { pageUrl, outFolder, talkSubjectId } = readSlidesArgsOrExit();
 
 try {
   await printPdf(pageUrl, talkSubjectId, outFolder);

@@ -31,7 +31,7 @@ tools need no tsup build. `parseArgs` is built into Node, which removes the `com
 ### Bad
 
 ```typescript
-// tools/slides-generator/src/run.ts (older: commander)
+// illustrative
 import { program } from 'commander';
 import { printPdf } from './generate.ts';
 
@@ -110,8 +110,6 @@ for:
 - [ ] Local imports without the `.ts` extension, or Node built-ins without `node:` (`'path'`, `'fs'`)
 - [ ] New argument parsing with `commander` or another library instead of `node:util` `parseArgs`
 - [ ] Output written anywhere other than `_generated/` by default
-- [ ] Do not flag the existing `commander` usage in `tools/slides-generator/src/run.ts` unless the PR
-      touches that file
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 
