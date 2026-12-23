@@ -97,8 +97,9 @@ function readResumeArgsOrExit(): ResumeArgs {
 
 ### Automated
 
-- Linter rule: `none`: tools have no ESLint config; `allowImportingTsExtensions` in their
-  `tsconfig.json` only allows `.ts` imports
+- Linter rule: `none`: tools have no ESLint config
+- `npm run typecheck` runs `tsc --noEmit` on each tool; `allowImportingTsExtensions` in their
+  `tsconfig.json` lets it accept the `.ts` imports, but nothing rejects an import without one
 
 ### AI Review Instructions
 

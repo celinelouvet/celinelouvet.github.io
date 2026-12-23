@@ -12,7 +12,7 @@ Read the practices relevant to your change.
 | [internal-dependencies-star-version](internal-dependencies-star-version.md) | Internal dependencies are `"@repo/<name>": "*"` |
 | [packages-declare-type-module](packages-declare-type-module.md) | Every package declares `"type": "module"` |
 | [standard-package-config-files](standard-package-config-files.md) | Each package has `eslint.config.mjs`, `tsconfig.json` extending `@repo/typescript-config`, `tsconfig.eslint.json` and `turbo.json` with `"extends": ["//"]` |
-| [standard-package-scripts](standard-package-scripts.md) | Standard scripts: `build`, `dev`, `lint`, `lint:fix`, `typecheck`, `test`, `clean`; tools define `clean` and their own task, and test with `node --test` |
+| [standard-package-scripts](standard-package-scripts.md) | Standard scripts: `build`, `dev`, `lint`, `lint:fix`, `typecheck`, `test`, `clean`; tools define `clean`, `typecheck` and their own task, and test with `node --test` |
 | [tsup-config-shape](tsup-config-shape.md) | `defineConfig((options) => ({ …, clean, sourcemap, target: 'node24', ...options }))`; apps CJS only, libraries CJS + ESM with `dts` |
 | [declare-env-vars-in-turbo-json](declare-env-vars-in-turbo-json.md) | Declare runtime env vars in the package's `turbo.json` `env` |
 | [env-var-and-client-global-names](env-var-and-client-global-names.md) | Env vars are `UPPER_SNAKE`; client-side globals are `__X__` defines |
