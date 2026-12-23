@@ -1,6 +1,7 @@
+import { randomUUID } from 'node:crypto';
+
 import { Datastore } from '@google-cloud/datastore';
 import { type SurveyResult, asSurveyResult } from '@repo/models';
-import { v4 as uuid } from 'uuid';
 
 import type { APIHandler } from '../type';
 
@@ -12,7 +13,7 @@ const create = async ({ surveyId, title, values }: SurveyResult) => {
   try {
     const datastore = new Datastore();
 
-    const id = uuid();
+    const id = randomUUID();
     const key = datastore.key([KIND, id]);
 
     const surveyResult = {

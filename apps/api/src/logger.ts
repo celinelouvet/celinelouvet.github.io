@@ -1,12 +1,16 @@
+import { randomUUID } from 'node:crypto';
+
 import { Datastore } from '@google-cloud/datastore';
-import { v4 as uuid } from 'uuid';
 import { z } from 'zod';
 
 import { type APIHandler } from './type';
 
 const loggerSchema = z.object({
   message: z.string(),
-  metadata: z.record(z.string(), z.string().or(z.boolean()).nullable().optional()),
+  metadata: z.record(
+    z.string(),
+    z.string().or(z.boolean()).nullable().optional(),
+  ),
 });
 type Logger = z.infer<typeof loggerSchema>;
 
@@ -14,7 +18,7 @@ const saveLog = async ({ message, metadata }: Logger) => {
   const datastore = new Datastore();
 
   const kind = 'Tracking';
-  const id = uuid();
+  const id = randomUUID();
   const key = datastore.key([kind, id]);
 
   const task = {
