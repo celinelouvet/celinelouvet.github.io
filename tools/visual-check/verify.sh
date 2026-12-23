@@ -72,7 +72,8 @@ step "Install"
 npm ci
 
 step "Build, typecheck, lint"
-npm run build
+# No turbo cache: a cached build skips the Chakra theme typegen that npm ci just wiped.
+npm run build -- --force
 npm run typecheck
 npm run lint
 
