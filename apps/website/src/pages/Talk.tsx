@@ -1,4 +1,4 @@
-import * as React from 'react';
+import type * as React from 'react';
 import { useParams } from 'react-router';
 
 import { PageContainer } from 'src/components/core';

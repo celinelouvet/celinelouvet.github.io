@@ -72,7 +72,8 @@ step "Install"
 npm ci
 
 step "Build, typecheck, lint"
-npm run build
+# No turbo cache: a cached build skips the Chakra theme typegen that npm ci just wiped.
+npm run build -- --force
 npm run typecheck
 npm run lint
 
@@ -101,8 +102,10 @@ PIDS+=($!)
 wait_for "$STORYBOOK_URL/index.json" "Storybook"
 
 step "Screenshots"
+# New errors fail the run, but only after the PDFs are checked too.
+SCREENSHOTS_OK=true
 (cd tools/visual-check && node src/run.ts --baseUrl "$WEBSITE_URL" --storybookUrl "$STORYBOOK_URL" $UPDATE) ||
-  fail "pages with errors (see tools/visual-check/_generated/report.md)"
+  SCREENSHOTS_OK=false
 
 step "PDFs"
 rm -rf tools/resume-generator/_generated tools/slides-generator/_generated
@@ -121,6 +124,8 @@ done
 
 step "PDF pages"
 (cd tools/visual-check && node src/pdfCheck.ts $UPDATE) || fail "PDF check"
+
+$SCREENSHOTS_OK || fail "pages with errors (see tools/visual-check/_generated/report.md)"
 
 step "OK — review tools/visual-check/_generated/report.md and pdf-report.md for changes"
 grep -A200 '^## Changed images' tools/visual-check/_generated/report.md | head -40

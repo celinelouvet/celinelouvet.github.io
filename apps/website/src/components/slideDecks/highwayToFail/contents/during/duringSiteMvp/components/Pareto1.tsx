@@ -1,4 +1,4 @@
-import * as React from 'react';
+import type * as React from 'react';
 
 export const Pareto1: React.FC = () => (
   <svg

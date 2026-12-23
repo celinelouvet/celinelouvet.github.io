@@ -1,5 +1,5 @@
 import { Box, type BoxProps, Stack } from '@chakra-ui/react';
-import * as React from 'react';
+import type * as React from 'react';
 
 import { H1Heading } from 'src/components/core';
 

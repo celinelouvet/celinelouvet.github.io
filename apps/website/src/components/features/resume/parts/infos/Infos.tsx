@@ -1,6 +1,6 @@
 import { Stack } from '@chakra-ui/react';
 import { formatDuration, intervalToDuration } from 'date-fns';
-import * as React from 'react';
+import type * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   BsBicycle,

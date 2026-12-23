@@ -1,5 +1,5 @@
 import { Box } from '@chakra-ui/react';
-import * as React from 'react';
+import type * as React from 'react';
 import { useParams } from 'react-router';
 
 import { Print } from 'src/components/features';

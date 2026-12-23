@@ -1,4 +1,4 @@
-import * as React from 'react';
+import type * as React from 'react';
 
 import { PageContainer } from 'src/components/core';
 import { Header, Home as HomeContent } from 'src/components/features';

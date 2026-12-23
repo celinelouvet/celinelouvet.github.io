@@ -1,5 +1,5 @@
 import { type SurveyPollQuestion as SurveyPollQuestionModel } from '@repo/models';
-import * as React from 'react';
+import type * as React from 'react';
 
 import {
   SurveyPollChoiceQuestion,

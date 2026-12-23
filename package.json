@@ -28,7 +28,7 @@
     "verify": "bash tools/visual-check/verify.sh"
   },
   "dependencies": {
-    "turbo": "2.8.3"
+    "turbo": "2.11.17"
   },
   "devDependencies": {
     "prettier": "3.10.3"

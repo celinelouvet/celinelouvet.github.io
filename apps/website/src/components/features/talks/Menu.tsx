@@ -1,5 +1,5 @@
 import { Box, Button, Wrap } from '@chakra-ui/react';
-import * as React from 'react';
+import type * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import {

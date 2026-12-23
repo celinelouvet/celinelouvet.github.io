@@ -1,5 +1,5 @@
 import { chakra, useToken } from '@chakra-ui/react';
-import * as React from 'react';
+import type * as React from 'react';
 
 export const Brace: React.FC = () => {
   const [brand_400] = useToken('colors', 'brand.400');

@@ -1,5 +1,5 @@
 import type { SurveyPollChoiceQuestion } from '@repo/models';
-import * as React from 'react';
+import type * as React from 'react';
 
 import { SlideDeck, SlideNote, ViewTypes } from 'src/components/slide';
 import { useSurveyResults } from 'src/hooks';

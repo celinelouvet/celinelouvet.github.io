@@ -6,7 +6,6 @@ import { type Resume } from 'src/data';
 import { ResumeContent as ResumeAboveLg } from './aboveLg';
 import { ResumeContent as ResumeBelowMd } from './belowMd';
 import { ResumeContent as ResumeBetweenMdAndLg } from './betweenMdAndLg';
-import { ResumeContent as ResumePrint } from './print';
 
 export interface ResumeProps
   extends
@@ -23,7 +22,6 @@ export const ResumeLayout = React.forwardRef<HTMLDivElement, ResumeProps>(
       base: ResumeBelowMd,
       md: ResumeBetweenMdAndLg,
       lg: ResumeAboveLg,
-      _print: ResumePrint,
     });
 
     if (!ResumeContent) {

@@ -1,5 +1,5 @@
 import { Box, type BoxProps, Center, Stack, Text } from '@chakra-ui/react';
-import * as React from 'react';
+import type * as React from 'react';
 
 import { H2Heading } from 'src/components/core';
 

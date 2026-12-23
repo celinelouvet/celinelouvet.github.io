@@ -1,5 +1,5 @@
 import { useToken } from '@chakra-ui/react';
-import * as React from 'react';
+import type * as React from 'react';
 
 export const Timeline2: React.FC = () => {
   const [pathColor] = useToken('colors', 'brand.300');

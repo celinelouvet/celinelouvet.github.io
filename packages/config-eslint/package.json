@@ -22,7 +22,7 @@
     "@eslint/compat": "1.2.9",
     "@eslint/eslintrc": "3.3.7",
     "@eslint/js": "9.28.0",
-    "@typescript-eslint/parser": "8.24.1",
+    "@typescript-eslint/parser": "8.76.0",
     "eslint": "9.28.0",
     "eslint-import-resolver-typescript": "3.8.3",
     "eslint-plugin-import-x": "4.20.4",
@@ -32,6 +32,6 @@
     "globals": "16.0.0",
     "tsup": "8.5.1",
     "typescript": "5.7.3",
-    "typescript-eslint": "8.24.1"
+    "typescript-eslint": "8.76.0"
   }
 }

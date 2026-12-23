@@ -1,4 +1,4 @@
-import * as React from 'react';
+import type * as React from 'react';
 
 export const Aircall: React.FC = () => (
   <svg viewBox="0 0 140 40" xmlns="http://www.w3.org/2000/svg">

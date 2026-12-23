@@ -1,5 +1,5 @@
 import { Card, Flex, HStack, Spacer, Stack, Text } from '@chakra-ui/react';
-import * as React from 'react';
+import type * as React from 'react';
 
 import { type Podcast } from 'src/data';
 

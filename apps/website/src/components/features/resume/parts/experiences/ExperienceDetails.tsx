@@ -1,5 +1,5 @@
 import { Stack } from '@chakra-ui/react';
-import * as React from 'react';
+import type * as React from 'react';
 
 import { H3Heading, MoreLessCollapsible } from 'src/components/core';
 import { type Experience } from 'src/data';
