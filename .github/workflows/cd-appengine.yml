@@ -66,7 +66,6 @@ jobs:
       - name: Build packages
         run: |
           npx turbo @repo/eslint-config#build
-          npx turbo @repo/jest-presets#build
           npx turbo @repo/typescript-config#build
           npx turbo @repo/models#build
 

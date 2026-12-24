@@ -80,7 +80,7 @@ When reviewing a PR that touches files matching `apps/*/eslint.config.mjs`,
 - [ ] An `eslint.config.mjs` that does not build on `@repo/eslint-config` exports
 - [ ] A package `turbo.json` without `"extends": ["//"]`
 - [ ] Do not flag `tools/*` (no ESLint, standalone tsconfig), nor the config-only
-      `packages/config-typescript` and `packages/jest-presets`
+      `packages/config-typescript`
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 

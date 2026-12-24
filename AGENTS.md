@@ -4,7 +4,7 @@ Céline Louvet's personal site: resume, talks and slide decks, with audience sur
 
 - `apps/website` — React + Chakra UI + Storybook (Vite), plus a small Express server for production
 - `apps/api` — Express API on Google Cloud Datastore
-- `packages/*` — shared `@repo/models` (zod), ESLint/TypeScript configs, Jest presets
+- `packages/*` — shared `@repo/models` (zod), ESLint/TypeScript configs
 - `tools/*` — Puppeteer generators for slide and resume PDFs
 
 ## Commands
@@ -15,7 +15,7 @@ Prefix every command with `nvm use` (Node 24, see `.nvmrc`).
 - `nvm use && npm run build` — build all packages
 - `nvm use && npm run typecheck` — `tsc --noEmit` everywhere
 - `nvm use && npm run lint` / `npm run lint:fix` — ESLint everywhere
-- `nvm use && npm run test` — Jest; the API tests need the Datastore emulator on `localhost:8081` (`docker compose up -d datastore-dsui`)
+- `nvm use && npm run test` — Vitest in apps and packages, `node --test` in tools; the API tests need the Datastore emulator on `localhost:8081` (`docker compose up -d datastore-dsui`)
 - `nvm use && npm run storybook` — Storybook on port 6006
 - `nvm use && npm run slides -- <talkSubjectId>` — print a slide deck to PDF in `_generated/`
 - `nvm use && npm run resume` — print the resume to PDF in `_generated/`
