@@ -16,7 +16,7 @@ paths:
 
 ## Rule
 
-Write `defineConfig((options: Options) => ({ ..., clean: true, sourcemap: true, target: 'node24',
+Write `defineConfig((options: Options) => ({ ..., clean: true, sourcemap: true, target: 'node26',
 ...options }))`. Apps build `format: ['cjs']` only; libraries build `format: ['cjs', 'esm']` with
 `dts: true`.
 
@@ -48,7 +48,7 @@ export default defineConfig((options: Options) => ({
   dts: true,
   sourcemap: true,
   format: ['cjs', 'esm'],
-  target: 'node24',
+  target: 'node26',
   ...options,
 }));
 ```
@@ -66,7 +66,7 @@ check for:
 
 - [ ] `defineConfig` called with an object instead of `(options) => ({ … })`, or `...options` missing
       or not last
-- [ ] Missing `clean: true`, `sourcemap: true` or `target: 'node24'`
+- [ ] Missing `clean: true`, `sourcemap: true` or `target: 'node26'`
 - [ ] An app building ESM or `dts`, or a library missing `esm` or `dts: true`
 - [ ] Do not flag the existing missing `sourcemap` in `packages/config-eslint/tsup.config.ts` unless
       the PR touches that file

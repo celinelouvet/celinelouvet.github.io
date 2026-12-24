@@ -5,6 +5,6 @@ export default defineConfig((options: Options) => ({
   clean: true,
   dts: true,
   format: ['cjs', 'esm'],
-  target: 'node24',
+  target: 'node26',
   ...options,
 }));

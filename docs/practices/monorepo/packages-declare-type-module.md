@@ -46,7 +46,7 @@ is produced explicitly by tsup as `.cjs`.
   "name": "api",
   "version": "0.0.0",
   "private": true,
-  "engines": { "node": "~24" },
+  "engines": { "node": "~26" },
   "type": "module",
   // …
 }

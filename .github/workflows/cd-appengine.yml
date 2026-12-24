@@ -23,7 +23,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest]
-        node: [24]
+        node: [26]
 
     permissions:
       contents: read
@@ -116,7 +116,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest]
-        node: [24]
+        node: [26]
         talkSubjectId: [highway-to-fail, choice-must-go-on]
 
     permissions:
@@ -189,7 +189,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest]
-        node: [24]
+        node: [26]
 
     permissions:
       contents: read

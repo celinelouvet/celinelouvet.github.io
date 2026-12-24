@@ -13,7 +13,7 @@ Read the practices relevant to your change.
 | [packages-declare-type-module](packages-declare-type-module.md) | Every package declares `"type": "module"` |
 | [standard-package-config-files](standard-package-config-files.md) | Each package has `eslint.config.mjs`, `tsconfig.json` extending `@repo/typescript-config`, `tsconfig.eslint.json` and `turbo.json` with `"extends": ["//"]` |
 | [standard-package-scripts](standard-package-scripts.md) | Standard scripts: `build`, `lint`, `lint:fix`, `typecheck`, `test`, `clean`, plus `dev` in apps and `build:watch` in libraries; tools define `clean`, `typecheck` and their own task, and test with `node --test` |
-| [tsup-config-shape](tsup-config-shape.md) | `defineConfig((options) => ({ …, clean, sourcemap, target: 'node24', ...options }))`; apps CJS only, libraries CJS + ESM with `dts` |
+| [tsup-config-shape](tsup-config-shape.md) | `defineConfig((options) => ({ …, clean, sourcemap, target: 'node26', ...options }))`; apps CJS only, libraries CJS + ESM with `dts` |
 | [declare-env-vars-in-turbo-json](declare-env-vars-in-turbo-json.md) | Declare runtime env vars in the package's `turbo.json` `env` |
 | [env-var-and-client-global-names](env-var-and-client-global-names.md) | Env vars are `UPPER_SNAKE`; client-side globals are `__X__` defines |
 | [tools-run-typescript-directly](tools-run-typescript-directly.md) | Tools run `node src/run.ts`, import with `.ts` and `node:`, parse args with `parseArgs`, write to `_generated/` |
