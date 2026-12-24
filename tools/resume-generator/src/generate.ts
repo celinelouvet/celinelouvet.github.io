@@ -117,7 +117,7 @@ export async function printPdf(
   pageUrl: string,
   outFolder: string = '_generated',
 ): Promise<void> {
-  console.log('[PDF] Generating slides', { pageUrl, outFolder });
+  console.log('[PDF] Generating resume', { pageUrl, outFolder });
 
   try {
     const rootUrl = `${pageUrl}/resume/print`;
