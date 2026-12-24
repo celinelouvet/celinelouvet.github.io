@@ -41,4 +41,15 @@ describe('printPdf', () => {
     assert.ok(files.includes('LOUVET_Celine_FR.pdf'));
     assert.ok(files.includes('LOUVET_Celine_EN.pdf'));
   });
+
+  it('rejects when the resume page cannot be loaded', async () => {
+    const closedServer = http.createServer();
+    const unreachableUrl = await listen(closedServer);
+    closedServer.close();
+
+    await assert.rejects(
+      printPdf(unreachableUrl, outFolder),
+      /ERR_CONNECTION_REFUSED/,
+    );
+  });
 });

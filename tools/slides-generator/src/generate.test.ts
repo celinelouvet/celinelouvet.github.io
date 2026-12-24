@@ -52,4 +52,16 @@ describe('printPdf', () => {
       assert.equal(Math.round(height ?? 0), 675);
     }
   });
+
+  it('rejects when the slides page cannot be loaded', async () => {
+    const closedServer = http.createServer();
+    await new Promise<void>((resolve) => closedServer.listen(0, resolve));
+    const unreachableUrl = `http://localhost:${(closedServer.address() as AddressInfo).port}`;
+    closedServer.close();
+
+    await assert.rejects(
+      printPdf(unreachableUrl, 'deck', outFolder),
+      /ERR_CONNECTION_REFUSED/,
+    );
+  });
 });

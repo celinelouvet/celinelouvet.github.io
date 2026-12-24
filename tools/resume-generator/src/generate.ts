@@ -106,11 +106,13 @@ async function printVersion(
     defaultViewport: viewPort,
   });
 
-  const page = await openPage(browser);
-  await page.setExtraHTTPHeaders({ 'Accept-Language': locale });
-  await printPage(`${rootUrl}${suffix}`, page, outFolder, language);
-
-  await browser.close();
+  try {
+    const page = await openPage(browser);
+    await page.setExtraHTTPHeaders({ 'Accept-Language': locale });
+    await printPage(`${rootUrl}${suffix}`, page, outFolder, language);
+  } finally {
+    await browser.close();
+  }
 }
 
 export async function printPdf(

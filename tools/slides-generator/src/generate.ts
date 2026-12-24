@@ -102,18 +102,20 @@ export async function printPdf(
       ],
     });
 
-    const page = await openPage(browser);
-    await page.setViewport({ width, height, deviceScaleFactor: 1 });
-    await emulateLightScreenEvenWhenPrinting(page);
-    page.setDefaultNavigationTimeout(0);
+    try {
+      const page = await openPage(browser);
+      await page.setViewport({ width, height, deviceScaleFactor: 1 });
+      await emulateLightScreenEvenWhenPrinting(page);
+      page.setDefaultNavigationTimeout(0);
 
-    for (const url of urls) {
-      await printPage(url, page, outFolder);
+      for (const url of urls) {
+        await printPage(url, page, outFolder);
+      }
+    } finally {
+      await browser.close();
     }
 
     console.log('[PDF] Finished');
-
-    await browser.close();
   } catch (error: unknown) {
     console.error(`Error while generating: ${error}`);
     throw error;
