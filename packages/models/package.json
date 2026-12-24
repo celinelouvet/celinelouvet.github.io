@@ -31,7 +31,7 @@
   "devDependencies": {
     "@repo/eslint-config": "*",
     "@repo/typescript-config": "*",
-    "@types/node": "24.19.5",
+    "@types/node": "26.6.12",
     "tsup": "9.0.0",
     "typescript": "5.7.3",
     "vitest": "5.1.2"
