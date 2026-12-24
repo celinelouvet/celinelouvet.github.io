@@ -127,7 +127,7 @@ export async function printPdf(
     console.log(`[PDF] Generating ${languageVersions.length} PDFs`);
 
     for (const languageVersion of languageVersions) {
-      printVersion(languageVersion, rootUrl, outFolder);
+      await printVersion(languageVersion, rootUrl, outFolder);
     }
 
     console.log('[PDF] Finished');
