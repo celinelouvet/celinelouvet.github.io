@@ -7,13 +7,13 @@
   "scripts": {
     "slides": "node src/run.ts",
     "test": "node --test 'src/**/*.test.ts'",
+    "typecheck": "tsc --noEmit",
     "clean": "rm -rf .turbo && rm -fr _generated"
   },
   "devDependencies": {
     "@types/node": "24.19.5"
   },
   "dependencies": {
-    "commander": "14.0.3",
     "puppeteer": "24.37.2",
     "typescript": "5.7.3"
   }

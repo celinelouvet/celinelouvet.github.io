@@ -6,6 +6,8 @@
   "type": "module",
   "scripts": {
     "resume": "node src/run.ts",
+    "test": "node --test 'src/**/*.test.ts'",
+    "typecheck": "tsc --noEmit",
     "clean": "rm -rf .turbo && rm -fr _generated"
   },
   "devDependencies": {

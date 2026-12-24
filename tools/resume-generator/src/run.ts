@@ -1,29 +1,22 @@
 import { argv } from 'node:process';
-import { parseArgs } from 'node:util';
+
+import { type ResumeArgs, readResumeArgs } from './args.ts';
 import { printPdf } from './generate.ts';
 
-const { values } = parseArgs({
-  args: argv,
-  options: {
-    pageUrl: {
-      type: 'string',
-      default: 'http://localhost:5173',
-    },
-    out: {
-      type: 'string',
-      default: '_generated',
-    },
-  },
-  strict: true,
-  allowPositionals: true,
-});
+function readResumeArgsOrExit(): ResumeArgs {
+  try {
+    return readResumeArgs(argv.slice(2));
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : error);
+    process.exit(1);
+  }
+}
 
-const pageUrl = values.pageUrl;
-const outFolder = values.out;
+const { pageUrl, outFolder } = readResumeArgsOrExit();
 
 try {
   await printPdf(pageUrl, outFolder);
 } catch (error) {
-  console.error('Error while generating slides', { error });
+  console.error('Error while generating the resume', { error });
   process.exit(1);
 }

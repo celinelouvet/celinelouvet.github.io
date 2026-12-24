@@ -106,18 +106,20 @@ async function printVersion(
     defaultViewport: viewPort,
   });
 
-  const page = await openPage(browser);
-  await page.setExtraHTTPHeaders({ 'Accept-Language': locale });
-  await printPage(`${rootUrl}${suffix}`, page, outFolder, language);
-
-  await browser.close();
+  try {
+    const page = await openPage(browser);
+    await page.setExtraHTTPHeaders({ 'Accept-Language': locale });
+    await printPage(`${rootUrl}${suffix}`, page, outFolder, language);
+  } finally {
+    await browser.close();
+  }
 }
 
 export async function printPdf(
   pageUrl: string,
   outFolder: string = '_generated',
 ): Promise<void> {
-  console.log('[PDF] Generating slides', { pageUrl, outFolder });
+  console.log('[PDF] Generating resume', { pageUrl, outFolder });
 
   try {
     const rootUrl = `${pageUrl}/resume/print`;
@@ -127,7 +129,7 @@ export async function printPdf(
     console.log(`[PDF] Generating ${languageVersions.length} PDFs`);
 
     for (const languageVersion of languageVersions) {
-      printVersion(languageVersion, rootUrl, outFolder);
+      await printVersion(languageVersion, rootUrl, outFolder);
     }
 
     console.log('[PDF] Finished');
