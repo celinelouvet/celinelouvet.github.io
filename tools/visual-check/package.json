@@ -20,7 +20,7 @@
     "pdfjs-dist": "6.5.438",
     "pixelmatch": "8.0.0",
     "pngjs": "7.0.0",
-    "puppeteer": "24.37.2",
+    "puppeteer": "26.3.0",
     "typescript": "5.7.3"
   }
 }
