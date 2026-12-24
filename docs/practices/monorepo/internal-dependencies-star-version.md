@@ -41,7 +41,6 @@ internal version numbers never need to be kept in sync.
 // apps/api/package.json
 "devDependencies": {
   "@repo/eslint-config": "*",
-  "@repo/jest-presets": "*",
   "@repo/typescript-config": "*",
   // …
 }

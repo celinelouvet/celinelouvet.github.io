@@ -1,6 +1,6 @@
 # Monorepo & tooling
 
-Applies to: any `package.json`, `turbo.json`, `tsconfig*.json`, `eslint.config.mjs`, `tsup.config.ts`, `jest.config.*`, and `tools/**`.
+Applies to: any `package.json`, `turbo.json`, `tsconfig*.json`, `eslint.config.mjs`, `tsup.config.ts`, `vitest.config.*`, and `tools/**`.
 
 Read the practices relevant to your change.
 
@@ -17,4 +17,4 @@ Read the practices relevant to your change.
 | [declare-env-vars-in-turbo-json](declare-env-vars-in-turbo-json.md) | Declare runtime env vars in the package's `turbo.json` `env` |
 | [env-var-and-client-global-names](env-var-and-client-global-names.md) | Env vars are `UPPER_SNAKE`; client-side globals are `__X__` defines |
 | [tools-run-typescript-directly](tools-run-typescript-directly.md) | Tools run `node src/run.ts`, import with `.ts` and `node:`, parse args with `parseArgs`, write to `_generated/` |
-| [jest-shared-presets](jest-shared-presets.md) | Jest uses `"preset": "@repo/jest-presets/node"` (or `/browser`) |
+| [vitest-default-config](vitest-default-config.md) | Apps and packages test with Vitest's defaults; a `vitest.config.ts` holds only what a package needs |

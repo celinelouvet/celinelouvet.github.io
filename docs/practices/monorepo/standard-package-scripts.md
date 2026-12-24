@@ -18,11 +18,11 @@ paths:
 ## Rule
 
 Each package defines `build`, `dev`, `lint` (`eslint .`), `lint:fix` (`eslint . --fix`), `typecheck`
-(`tsc --noEmit`), `test` (`jest --passWithNoTests`) and `clean` (`rm -rf dist && rm -rf .turbo`).
+(`tsc --noEmit`), `test` (`vitest run --passWithNoTests`) and `clean` (`rm -rf dist && rm -rf .turbo`).
 
 Tools (`tools/*`) define `clean`, `typecheck` (`tsc --noEmit`), their own task (`slides`, `resume`,
 `check`…) and, when they have tests, `test` as `node --test 'src/**/*.test.ts'`: tools run TypeScript
-directly, so they test with Node's runner, not Jest.
+directly, so they test with Node's runner, not Vitest.
 
 ## Rationale
 
@@ -52,7 +52,7 @@ script names with the same meaning for `npm run lint`, `typecheck` or `test` to 
   "lint": "eslint .",
   "lint:fix": "eslint . --fix",
   "typecheck": "tsc --noEmit",
-  "test": "jest --passWithNoTests",
+  "test": "vitest run --passWithNoTests",
   "clean": "rm -rf dist && rm -rf .turbo"
 }
 ```
@@ -71,10 +71,9 @@ When reviewing a PR that touches files matching `apps/*/package.json`, `packages
 - [ ] A new package missing one of the standard scripts, or using a different name for the same task
 - [ ] `typecheck` that emits files, `test` without `--passWithNoTests`, or a `clean` that does not
       remove `dist` and `.turbo`
-- [ ] A tool missing `typecheck`, or with a `test` script using Jest instead of
+- [ ] A tool missing `typecheck`, or with a `test` script using Vitest instead of
       `node --test 'src/**/*.test.ts'`
-- [ ] Do not flag extra scripts (`start`, `storybook`, `build:*`), extra Jest flags such as
-      `--detectOpenHandles`, nor `tools/*` missing `build`, `dev`, `lint` and `lint:fix`
+- [ ] Do not flag extra scripts (`start`, `storybook`, `build:*`), nor `tools/*` missing `build`, `dev`, `lint` and `lint:fix`
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 

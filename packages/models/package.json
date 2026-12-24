@@ -25,19 +25,16 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
-    "test": "jest --passWithNoTests",
+    "test": "vitest run --passWithNoTests",
     "clean": "rm -rf dist && rm -rf .turbo"
   },
   "devDependencies": {
-    "@jest/globals": "29.7.0",
     "@repo/eslint-config": "*",
-    "@repo/jest-presets": "*",
     "@repo/typescript-config": "*",
     "@types/node": "24.19.5",
-    "jest": "29.7.0",
-    "ts-jest": "29.4.15",
     "tsup": "9.0.0",
-    "typescript": "5.7.3"
+    "typescript": "5.7.3",
+    "vitest": "5.1.2"
   },
   "dependencies": {
     "zod": "4.6.7"

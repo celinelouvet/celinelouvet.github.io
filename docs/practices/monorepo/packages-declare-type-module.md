@@ -64,8 +64,8 @@ When reviewing a PR that touches files matching `apps/*/package.json`, `packages
 `tools/*/package.json`, check for:
 
 - [ ] A new or edited package without `"type": "module"`, or with `"type": "commonjs"`
-- [ ] Do not flag the config-only `packages/config-typescript` and `packages/jest-presets`, which
-      currently have no `type` field, unless the PR touches them
+- [ ] Do not flag the config-only `packages/config-typescript`, which currently has no `type` field,
+      unless the PR touches it
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 

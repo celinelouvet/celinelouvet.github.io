@@ -31,10 +31,9 @@ than the one that was tested.
 ### Bad
 
 ```json
-// apps/website/package.json
+// illustrative
 "react-icons": "^5.5.0",
-// …
-"ts-jest": "^29.4.0",
+"zod": "~4.3.0",
 ```
 
 ### Good
@@ -63,8 +62,6 @@ When reviewing a PR that touches files matching `package.json`, `apps/*/package.
 - [ ] A dependency, devDependency or peerDependency version starting with `^` or `~`, or any other
       range (`>=`, `x`, `latest`)
 - [ ] Do not flag internal `"@repo/<name>": "*"` dependencies, nor `engines` ranges (`"node": "~24"`)
-- [ ] Do not flag the existing `react-icons` and `ts-jest` ranges in `apps/website/package.json` unless
-      the PR touches those lines
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 
