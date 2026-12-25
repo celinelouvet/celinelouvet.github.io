@@ -51,62 +51,60 @@ const reduceResults = (
   }, initialResults);
 };
 
-export const useSurveyResults = (
+export function useSurveyResults(
   talkSubjectId?: string | string[],
   conventionId?: string | string[],
-) => {
-  const [surveyPoll, setSurveyPoll] = React.useState<SurveyPoll | null>(null);
+) {
+  const { surveyId, surveyPoll } = useSurveyInfos(talkSubjectId, conventionId);
+  const { get } = useApi();
+
   const [results, setResults] = React.useState<ReducedResults>({});
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState(false);
-  const { get } = useApi();
 
-  const surveyInfos = useSurveyInfos(talkSubjectId, conventionId);
-
-  const refreshQuery = React.useCallback(() => {
+  const [requestedSurvey, setRequestedSurvey] = React.useState({
+    surveyId,
+    surveyPoll,
+  });
+  if (
+    surveyId !== requestedSurvey.surveyId ||
+    surveyPoll !== requestedSurvey.surveyPoll
+  ) {
+    setRequestedSurvey({ surveyId, surveyPoll });
+    setResults({});
     setLoading(true);
     setError(false);
+  }
 
-    if (surveyInfos.surveyPoll === null) {
+  React.useEffect(() => {
+    if (surveyPoll === null) {
       return;
     }
 
-    const questionsToShow = filterQuestionsToShow(
-      surveyInfos.surveyPoll.questions,
-    );
-
-    const path =
-      surveyInfos.surveyId !== null
-        ? `/survey/${surveyInfos.surveyId}`
-        : '/survey';
+    let isSurveyStillRequested = true;
+    const questionsToShow = filterQuestionsToShow(surveyPoll.questions);
+    const path = surveyId !== null ? `/survey/${surveyId}` : '/survey';
 
     get(path)
       .then((res) => res.json())
       .then((data) => {
+        if (!isSurveyStillRequested) {
+          return;
+        }
         const allSurveyResults = asSurveyResults(data);
-        const results = reduceResults(allSurveyResults, questionsToShow);
-        setResults(results);
+        setResults(reduceResults(allSurveyResults, questionsToShow));
         setLoading(false);
       })
       .catch(() => {
-        setError(true);
+        if (isSurveyStillRequested) {
+          setError(true);
+        }
       });
-  }, [get, surveyInfos.surveyId, surveyInfos.surveyPoll, setLoading]);
 
-  React.useEffect(() => {
-    if (!loading) return;
-
-    setSurveyPoll(surveyInfos.surveyPoll);
-    refreshQuery();
-  }, [
-    get,
-    setSurveyPoll,
-    setError,
-    loading,
-    surveyInfos.surveyId,
-    surveyInfos.surveyPoll,
-    refreshQuery,
-  ]);
+    return () => {
+      isSurveyStillRequested = false;
+    };
+  }, [get, surveyId, surveyPoll]);
 
   return { surveyPoll, results, loading, error };
-};
+}
