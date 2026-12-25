@@ -31,15 +31,15 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup node env
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
 
       - name: Cache node modules
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         env:
           cache-name: cache-node-modules
         with:
@@ -50,7 +50,7 @@ jobs:
             ${{ runner.os }}-build-
 
       - name: Cache turbo build setup
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: .turbo
           key: ${{ runner.os }}-turbo-${{ github.sha }}
@@ -129,15 +129,15 @@ jobs:
         run: echo "BUCKET_PATH=${{env.BUCKET_NAME}}/slides" >> $GITHUB_OUTPUT
 
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup node env
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
 
       - name: Cache node modules
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         env:
           cache-name: cache-node-modules
         with:
@@ -148,7 +148,7 @@ jobs:
             ${{ runner.os }}-build-
 
       - name: Cache turbo build setup
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: .turbo
           key: ${{ runner.os }}-turbo-${{ github.sha }}
@@ -172,7 +172,7 @@ jobs:
           TALK_SUBJECT_ID: ${{ matrix.talkSubjectId }}
 
       - name: Upload PDF
-        uses: google-github-actions/upload-cloud-storage@v3
+        uses: google-github-actions/upload-cloud-storage@v4
         with:
           path: tools/slides-generator/_generated
           destination: ${{ steps.bucket.outputs.BUCKET_PATH }}
@@ -201,15 +201,15 @@ jobs:
         run: echo "BUCKET_PATH=${{env.BUCKET_NAME}}/resume" >> $GITHUB_OUTPUT
 
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup node env
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
 
       - name: Cache node modules
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         env:
           cache-name: cache-node-modules
         with:
@@ -220,7 +220,7 @@ jobs:
             ${{ runner.os }}-build-
 
       - name: Cache turbo build setup
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: .turbo
           key: ${{ runner.os }}-turbo-${{ github.sha }}
@@ -243,7 +243,7 @@ jobs:
           VERSION_URL: ${{ needs.deploy.outputs.versionUrl }}
 
       - name: Upload PDF
-        uses: google-github-actions/upload-cloud-storage@v3
+        uses: google-github-actions/upload-cloud-storage@v4
         with:
           path: tools/resume-generator/_generated
           destination: ${{ steps.bucket.outputs.BUCKET_PATH }}
@@ -255,7 +255,7 @@ jobs:
             cache-control: "no-cache"
 
       - name: Upload screenshots
-        uses: google-github-actions/upload-cloud-storage@v3
+        uses: google-github-actions/upload-cloud-storage@v4
         with:
           path: tools/resume-generator/_generated
           destination: ${{ steps.bucket.outputs.BUCKET_PATH }}
