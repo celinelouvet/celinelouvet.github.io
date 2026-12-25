@@ -11,60 +11,50 @@ type QuestionToShow = {
 
 type DataNode = [string, string, number | string];
 
+const questionsToShow = filterQuestionsToShow(survey.questions);
+
 export function useSurveySankeyData(
   talkSubjectId?: string | string[],
   conventionId?: string | string[],
 ) {
-  const [hasFoundSurvey, setHasFoundSurvey] = React.useState<boolean>(false);
-  const [title, setTitle] = React.useState<string>('');
-  const [questionsToShow, setQuestionsToShow] = React.useState<
-    QuestionToShow[]
-  >([]);
-  const [data, setData] = React.useState<DataNode[]>([]);
-
   const { surveyPoll, loading, results, error } = useSurveyResults(
     talkSubjectId,
     conventionId,
   );
 
-  React.useEffect(() => {
-    if (surveyPoll) {
-      setTitle(survey.title);
-      setHasFoundSurvey(true);
-
-      const questions = filterQuestionsToShow(survey.questions);
-      setQuestionsToShow(questions);
-    }
-  }, [surveyPoll]);
-
-  React.useEffect(() => {
-    const data: DataNode[] = [];
-
-    questionsToShow.forEach(({ id: sourceId, question }) => {
-      const questionResults =
-        results[sourceId] ?? ({} as Record<'yes' | 'no', number>);
-
-      question.choices.forEach((choice) => {
-        const targetId = choice.next;
-        const value = questionResults[choice.value];
-
-        data.push([
-          getSankey(sourceId),
-          getSankey(targetId),
-          value,
-        ] satisfies DataNode);
-      });
-    });
-    setData([['From', 'To', 'Weight'], ...data]);
-  }, [questionsToShow, results]);
+  const hasFoundSurvey = surveyPoll !== null;
+  const data = React.useMemo(
+    () => buildSankeyData(hasFoundSurvey ? questionsToShow : [], results),
+    [hasFoundSurvey, results],
+  );
 
   return {
     hasFoundSurvey,
-    title,
+    title: hasFoundSurvey ? survey.title : '',
     loading,
     error,
     data,
   };
+}
+
+function buildSankeyData(
+  questions: QuestionToShow[],
+  results: Record<string, Record<'yes' | 'no', number>>,
+): DataNode[] {
+  const links = questions.flatMap(({ id: sourceId, question }) => {
+    const questionResults =
+      results[sourceId] ?? ({} as Record<'yes' | 'no', number>);
+
+    return question.choices.map(
+      (choice) =>
+        [
+          getSankey(sourceId),
+          getSankey(choice.next),
+          questionResults[choice.value],
+        ] satisfies DataNode,
+    );
+  });
+  return [['From', 'To', 'Weight'], ...links];
 }
 
 function filterQuestionsToShow(

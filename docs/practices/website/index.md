@@ -33,6 +33,7 @@ Read the practices relevant to your change.
 | [hook-function-declaration](hook-function-declaration.md) | Declare hooks as `export function useX()` |
 | [hooks-return-objects](hooks-return-objects.md) | Hooks return objects (`{ log }`) |
 | [hook-params-use-x-props](hook-params-use-x-props.md) | Type hook object parameters `UseXProps` |
+| [test-hooks-with-render-hook](test-hooks-with-render-hook.md) | Test hooks in `useX.hook.test.ts` next to the hook: jsdom per file, `renderHook`, `fetch` stubbed with `vi.stubGlobal` |
 | [call-api-through-use-api](call-api-through-use-api.md) | Call the API only through `useApi()`; validate responses with `asX` |
 | [lazy-load-pages](lazy-load-pages.md) | Lazy-load every page in `App.tsx` inside `<Suspense fallback={<Loading />}>` |
 | [route-param-and-segment-casing](route-param-and-segment-casing.md) | Route params camelCase (`:talkSubjectId`), URL segments kebab-case (`print-notes`) |

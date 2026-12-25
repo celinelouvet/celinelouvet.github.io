@@ -1,13 +1,14 @@
 import { Button, Menu } from '@chakra-ui/react';
-import * as React from 'react';
+import type * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { BsChevronDown } from 'react-icons/bs';
 
-import { ColorModeIcon, useColorMode } from 'src/components/ui';
+import { ColorModeIcon } from 'src/components/ui';
 import type { useLogger } from 'src/hooks';
 
 import { ColorModeItem } from './ColorModeItem';
-import { isColorMode, modes } from './colorModes';
+import { modes } from './colorModes';
+import { useChangeColorMode } from './useChangeColorMode.hook';
 
 type ColorModeMenuInnerProps = {
   log: ReturnType<typeof useLogger>['log'];
@@ -16,23 +17,11 @@ type ColorModeMenuInnerProps = {
 export const ColorModeMenuInner: React.FC<ColorModeMenuInnerProps> =
   function ColorModeMenuInner({ log }) {
     const { t } = useTranslation('header', { keyPrefix: 'colorModes' });
-    const { colorMode, setColorMode } = useColorMode();
-
-    const changeColorMode = React.useCallback(
-      (value?: string | string[]): void => {
-        if (!value) {
-          return;
-        }
-        if (Array.isArray(value)) {
-          return changeColorMode(value[0]);
-        }
-        if (isColorMode(value)) {
-          setColorMode(value);
-          log(`Color mode change`, { from: colorMode, to: value });
-        }
+    const { colorMode, changeColorMode } = useChangeColorMode({
+      onChange: (newMode, oldMode) => {
+        log(`Color mode change`, { from: oldMode, to: newMode });
       },
-      [colorMode, log, setColorMode],
-    );
+    });
 
     return (
       <Menu.Root>
