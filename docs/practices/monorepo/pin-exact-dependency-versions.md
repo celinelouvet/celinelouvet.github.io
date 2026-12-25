@@ -61,7 +61,7 @@ When reviewing a PR that touches files matching `package.json`, `apps/*/package.
 
 - [ ] A dependency, devDependency or peerDependency version starting with `^` or `~`, or any other
       range (`>=`, `x`, `latest`)
-- [ ] Do not flag internal `"@repo/<name>": "*"` dependencies, nor `engines` ranges (`"node": "~24"`)
+- [ ] Do not flag internal `"@repo/<name>": "*"` dependencies, nor `engines` ranges (`"node": "~26"`)
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 

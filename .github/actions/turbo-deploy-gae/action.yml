@@ -61,7 +61,7 @@ runs:
 
     - name: Define base urls
       id: base_urls
-      uses: actions/github-script@v7
+      uses: actions/github-script@v9
       with:
         script: |
           const { getBaseUrls } = await import('${{ github.action_path }}/src/getBaseUrls.mjs')
@@ -124,7 +124,7 @@ runs:
 
     - id: deploy
       name: Deploy to GCP AppEngine
-      uses: google-github-actions/deploy-appengine@v2
+      uses: google-github-actions/deploy-appengine@v3
       env:
         CLOUDSDK_APP_CLOUD_BUILD_TIMEOUT: 1800 # 30 minutes
       with:

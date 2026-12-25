@@ -22,7 +22,7 @@ and write their output to the gitignored `_generated/` folder.
 
 ## Rationale
 
-Node 24 runs `.ts` files natively, which only resolves imports written with their real extension, so
+Node 26 runs `.ts` files natively, which only resolves imports written with their real extension, so
 tools need no tsup build. `parseArgs` is built into Node, which removes the `commander` dependency;
 `_generated/` is listed in `.gitignore` so generated PDFs are never committed.
 

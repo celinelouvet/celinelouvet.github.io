@@ -77,7 +77,7 @@ const getContent = (env, version, service, dist) => {
     upload: ${dist}/index.html
 `;
 
-  return `runtime: nodejs24
+  return `runtime: nodejs26
 service: ${service}
 
 instance_class: F2

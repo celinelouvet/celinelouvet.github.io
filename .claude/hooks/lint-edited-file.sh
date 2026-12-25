@@ -26,7 +26,7 @@ case "$file_real" in
   *) exit 0 ;;
 esac
 
-# Node 24 via nvm (the default Node may be older).
+# Node 26 via nvm (the default Node may be older).
 export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
 if [ -s "$NVM_DIR/nvm.sh" ]; then
   # shellcheck disable=SC1091

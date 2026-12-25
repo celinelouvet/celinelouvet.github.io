@@ -11,7 +11,7 @@
     "clean": "rm -rf .turbo && rm -fr _generated"
   },
   "devDependencies": {
-    "@types/node": "24.19.5"
+    "@types/node": "26.6.12"
   },
   "dependencies": {
     "puppeteer": "26.3.0",
