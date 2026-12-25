@@ -6,27 +6,26 @@ import {
   slideDecks,
 } from 'src/components/slideDecks';
 
+function findSlideDeck(talkSubjectId?: string): SlideDeck | null {
+  if (talkSubjectId && talkSubjectId in slideDecks) {
+    return slideDecks[talkSubjectId as SlideDeckKey];
+  }
+  return null;
+}
+
 export function useSlideDeck(talkSubjectId?: string, prefix = '') {
-  const [slideDeck, setSlideDeck] = React.useState<SlideDeck | null>(null);
-  const [error, setError] = React.useState<string | null>(null);
+  const slideDeck = findSlideDeck(talkSubjectId);
 
   React.useEffect(() => {
-    if (talkSubjectId && talkSubjectId in slideDecks) {
-      const slideDeck = slideDecks[talkSubjectId as SlideDeckKey];
-
-      setSlideDeck(slideDeck);
-
+    if (slideDeck) {
       const prefixTitle = prefix !== '' ? `${prefix} - ` : '';
 
       document.title = `${prefixTitle}${slideDeck.metadata.title}`;
-    } else {
-      setError('Talk not found');
-      setSlideDeck(null);
     }
-  }, [talkSubjectId, prefix]);
+  }, [slideDeck, prefix]);
 
   return {
-    error,
+    error: slideDeck ? null : 'Talk not found',
     slideDeck,
   };
 }
