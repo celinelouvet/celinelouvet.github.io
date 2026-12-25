@@ -2,7 +2,7 @@
 
 import { fixupConfigRules } from '@eslint/compat';
 import { FlatCompat } from '@eslint/eslintrc';
-import reactRefresh from 'eslint-plugin-react-refresh';
+import { reactRefresh } from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
@@ -24,13 +24,19 @@ export const reactConfig = tseslint.config(
   // react-refresh
   {
     plugins: {
-      'react-refresh': reactRefresh,
+      'react-refresh': reactRefresh.plugin,
     },
     rules: {
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },
       ],
+    },
+  },
+  {
+    files: ['**/slideDecks/*/contents/**'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
     },
   },
 
