@@ -11,7 +11,7 @@ Céline Louvet's personal site: resume, talks and slide decks, with audience sur
 
 Prefix every command with `nvm use` (Node 24, see `.nvmrc`).
 
-- `nvm use && npm run dev` — run everything in watch mode
+- `nvm use && npm run dev` — build the libraries, then run the apps in watch mode (after editing a library, run its `build:watch` too)
 - `nvm use && npm run build` — build all packages
 - `nvm use && npm run typecheck` — `tsc --noEmit` everywhere
 - `nvm use && npm run lint` / `npm run lint:fix` — ESLint everywhere

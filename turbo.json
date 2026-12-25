@@ -11,7 +11,7 @@
     },
     "typecheck": { "dependsOn": ["^typecheck"] },
     "start": { "cache": false, "persistent": false },
-    "dev": { "cache": false, "persistent": true },
+    "dev": { "dependsOn": ["^build"], "cache": false, "persistent": true },
     "lint": { "dependsOn": ["^lint"] },
     "lint:fix": { "dependsOn": ["^lint:fix"] },
     "test": { "dependsOn": ["^test"] },
