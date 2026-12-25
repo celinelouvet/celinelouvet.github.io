@@ -57,7 +57,7 @@ const update = async ({ oldSurveyId, newSurveyId }: UpdateInput) => {
       `[${KIND}] Error updating surveyId from "${oldSurveyId}" to "${newSurveyId}"`,
       { error },
     );
-    throw new Error('Error updating surveyId');
+    throw new Error('Error updating surveyId', { cause: error });
   }
 };
 
