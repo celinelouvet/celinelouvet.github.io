@@ -29,9 +29,9 @@ directly, so they test with Node's runner, not Vitest.
 ## Rationale
 
 The root scripts run `turbo run <task>` across all workspaces, so every package must expose the same
-script names with the same meaning for `npm run lint`, `typecheck` or `test` to cover the whole repo.
+script names with the same meaning for `pnpm run lint`, `typecheck` or `test` to cover the whole repo.
 
-`npm run dev` builds the libraries once (`dev` depends on `^build` in `turbo.json`), then starts the
+`pnpm run dev` builds the libraries once (`dev` depends on `^build` in `turbo.json`), then starts the
 apps. A library `dev` would start with them and empty its `dist` while the apps load it.
 
 ## Examples
