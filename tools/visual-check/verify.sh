@@ -3,8 +3,8 @@
 # lint, tests (API against the Datastore emulator), screenshots of every route
 # and story compared to references, and the generated PDFs compared page by page.
 #
-# Usage (from the repo root): npm run verify            compare to references
-#                             npm run verify -- --update write new references
+# Usage (from the repo root): pnpm run verify           compare to references
+#                             pnpm run verify --update write new references
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -26,7 +26,7 @@ PIDS=()
 step() { printf '\n\033[1m[VERIFY] %s\033[0m\n' "$*"; }
 fail() { printf '\n\033[31m[VERIFY] FAILED: %s\033[0m\n' "$*" >&2; exit 1; }
 
-# Servers run under npx and subshells: stop the whole process tree, not just its root.
+# Servers run under pnpm exec and subshells: stop the whole process tree, not just its root.
 kill_tree() {
   local child
   for child in $(pgrep -P "$1" 2>/dev/null); do kill_tree "$child"; done
@@ -69,17 +69,17 @@ start_emulator() {
 }
 
 step "Install"
-npm ci
+pnpm install --frozen-lockfile
 
 step "Build, typecheck, lint"
-# No turbo cache: a cached build skips the Chakra theme typegen that npm ci just wiped.
-npm run build -- --force
-npm run typecheck
-npm run lint
+# No turbo cache: a cached build skips the Chakra theme typegen that a fresh install wipes.
+pnpm run build --force
+pnpm run typecheck
+pnpm run lint
 
 step "Tests"
 start_emulator
-npm test
+pnpm test
 bash .claude/hooks/lint-edited-file.test.sh
 
 step "Start API, website and Storybook"
@@ -91,13 +91,13 @@ curl -sf -X POST "$API_URL/survey" -H 'content-type: application/json' \
   -d '{"surveyId":"lyoncraft_2024","title":"Highway to fail","values":{"question1":"yes","question2":"no","question3":"yes","question4":"Merci"}}' \
   >/dev/null || fail "could not seed survey results"
 
-(cd apps/website && npx vite preview --port 4173 --strictPort >/tmp/verify-website.log 2>&1) &
+(cd apps/website && pnpm exec vite preview --port 4173 --strictPort >/tmp/verify-website.log 2>&1) &
 PIDS+=($!)
 wait_for "$WEBSITE_URL" "website preview"
 
 # Storybook dev server, not the static build: the static build of v3 crashes in
 # preview.js ("Cannot access 'zk' before initialization"), so no story would render.
-(cd apps/website && npx storybook dev --ci --port 6007 --quiet >/tmp/verify-storybook.log 2>&1) &
+(cd apps/website && pnpm exec storybook dev --ci --port 6007 --quiet >/tmp/verify-storybook.log 2>&1) &
 PIDS+=($!)
 wait_for "$STORYBOOK_URL/index.json" "Storybook"
 

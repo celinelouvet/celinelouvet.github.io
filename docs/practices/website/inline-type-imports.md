@@ -21,7 +21,7 @@ Mark type-only imports inline, `import { type X } from '…'`, not with a separa
 
 ## Rationale
 
-`npm run lint:fix` rewrites type imports to the inline style (`fixStyle: 'inline-type-imports'`), and
+`pnpm run lint:fix` rewrites type imports to the inline style (`fixStyle: 'inline-type-imports'`), and
 most of the code already uses it (327 files inline vs 132 separate).
 
 ## Examples

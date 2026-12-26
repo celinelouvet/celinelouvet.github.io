@@ -42,7 +42,7 @@ than the one that was tested.
 // apps/api/package.json
 "dependencies": {
   "@google-cloud/datastore": "9.2.1",
-  "@repo/models": "*",
+  "@repo/models": "workspace:*",
   "express": "5.2.1",
   "zod": "4.3.6"
 }
@@ -52,7 +52,7 @@ than the one that was tested.
 
 ### Automated
 
-- Linter rule: `none`: package.json files are not linted. The root `.npmrc` sets `save-exact=true`, so `npm install` writes exact versions.
+- Linter rule: `none`: package.json files are not linted. `pnpm-workspace.yaml` sets `savePrefix: ''`, so `pnpm add` writes exact versions.
 
 ### AI Review Instructions
 
@@ -61,7 +61,7 @@ When reviewing a PR that touches files matching `package.json`, `apps/*/package.
 
 - [ ] A dependency, devDependency or peerDependency version starting with `^` or `~`, or any other
       range (`>=`, `x`, `latest`)
-- [ ] Do not flag internal `"@repo/<name>": "*"` dependencies, nor `engines` ranges (`"node": "~26"`)
+- [ ] Do not flag internal `"@repo/<name>": "workspace:*"` dependencies, nor `engines` ranges (`"node": "~26"`)
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 

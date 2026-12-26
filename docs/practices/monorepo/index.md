@@ -9,7 +9,7 @@ Read the practices relevant to your change.
 | [pin-exact-dependency-versions](pin-exact-dependency-versions.md) | Pin exact dependency versions: no `^` or `~` |
 | [one-dependency-upgrade-per-commit](one-dependency-upgrade-per-commit.md) | Upgrade one dependency per commit, titled `Upgrade <package>` |
 | [repo-scope-for-shared-packages](repo-scope-for-shared-packages.md) | Shared packages and tools are named `@repo/<name>`; apps have bare names (`website`, `api`) |
-| [internal-dependencies-star-version](internal-dependencies-star-version.md) | Internal dependencies are `"@repo/<name>": "*"` |
+| [internal-dependencies-workspace-protocol](internal-dependencies-workspace-protocol.md) | Internal dependencies are `"@repo/<name>": "workspace:*"` |
 | [packages-declare-type-module](packages-declare-type-module.md) | Every package declares `"type": "module"` |
 | [standard-package-config-files](standard-package-config-files.md) | Each package has `eslint.config.mjs`, `tsconfig.json` extending `@repo/typescript-config`, `tsconfig.eslint.json` and `turbo.json` with `"extends": ["//"]` |
 | [standard-package-scripts](standard-package-scripts.md) | Standard scripts: `build`, `lint`, `lint:fix`, `typecheck`, `test`, `clean`, plus `dev` in apps and `build:watch` in libraries; tools define `clean`, `typecheck` and their own task, and test with `node --test` |

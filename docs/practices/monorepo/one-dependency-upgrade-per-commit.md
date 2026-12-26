@@ -3,7 +3,7 @@ id: one-dependency-upgrade-per-commit
 title: Upgrade one dependency per commit
 stage: standard
 applies_to: [json]
-file_patterns: ["package.json", "apps/*/package.json", "packages/*/package.json", "tools/*/package.json", "package-lock.json"]
+file_patterns: ["package.json", "apps/*/package.json", "packages/*/package.json", "tools/*/package.json", "pnpm-lock.yaml"]
 created: 2026-12-22
 enforcement: review
 lint: none
@@ -12,7 +12,7 @@ paths:
   - "apps/*/package.json"
   - "packages/*/package.json"
   - "tools/*/package.json"
-  - "package-lock.json"
+  - "pnpm-lock.yaml"
 ---
 
 # Upgrade one dependency per commit
@@ -53,7 +53,7 @@ b88db05 Upgrade zod
 ### AI Review Instructions
 
 When reviewing a PR that touches files matching `package.json`, `apps/*/package.json`,
-`packages/*/package.json`, `tools/*/package.json` or `package-lock.json`, check for:
+`packages/*/package.json`, `tools/*/package.json` or `pnpm-lock.yaml`, check for:
 
 - [ ] A commit that changes the version of more than one external dependency
 - [ ] An upgrade commit not titled `Upgrade <package>`
