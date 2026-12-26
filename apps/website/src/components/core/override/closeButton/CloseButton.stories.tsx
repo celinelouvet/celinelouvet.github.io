@@ -1,5 +1,6 @@
 import { Card, Center, For, Grid, Stack, Text } from '@chakra-ui/react';
 import { type Meta, type StoryObj } from '@storybook/react';
+import * as React from 'react';
 
 import { H3Heading } from 'src/components/core';
 
@@ -43,12 +44,12 @@ export const CloseButton: Story = {
           >
             <For each={sizes}>
               {(size: Size) => (
-                <>
+                <React.Fragment key={size}>
                   <Text>{size}</Text>
                   <Center>
                     <CloseButtonComponent size={size}></CloseButtonComponent>
                   </Center>
-                </>
+                </React.Fragment>
               )}
             </For>
           </Grid>

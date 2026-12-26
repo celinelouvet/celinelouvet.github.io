@@ -65,7 +65,7 @@ export const RemoteTexts: Story = {
               </GridItem>
               <Item label="Default" />
               <For each={sizes}>
-                {(size) => <Item label={size} size={size} />}
+                {(size) => <Item key={size} label={size} size={size} />}
               </For>
             </Grid>
           </Card.Body>

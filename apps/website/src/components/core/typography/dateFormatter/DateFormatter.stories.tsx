@@ -104,7 +104,7 @@ export const DateFormatters: Story = {
               <GridItem>Duration (today)</GridItem>
               <GridItem>Duration</GridItem>
               <For each={sizes}>
-                {(size) => <Item title={size} size={size} />}
+                {(size) => <Item key={size} title={size} size={size} />}
               </For>
             </Grid>
           </Card.Body>
@@ -129,7 +129,11 @@ export const DateFormatters: Story = {
               <GridItem>Duration</GridItem>
               <For each={[undefined, 'slide']}>
                 {(variant) => (
-                  <Item title={variant ? variant : 'none'} variant={variant} />
+                  <Item
+                    key={variant ?? 'none'}
+                    title={variant ? variant : 'none'}
+                    variant={variant}
+                  />
                 )}
               </For>
             </Grid>
