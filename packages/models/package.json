@@ -29,11 +29,13 @@
     "clean": "rm -rf dist && rm -rf .turbo"
   },
   "devDependencies": {
-    "@repo/eslint-config": "*",
-    "@repo/typescript-config": "*",
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
     "@types/node": "26.6.12",
+    "eslint": "10.17.0",
     "tsup": "9.0.0",
     "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
     "vitest": "5.1.2"
   },
   "dependencies": {

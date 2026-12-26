@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+  - tools/*
+
+savePrefix: ''
+minimumReleaseAge: 4320
+allowBuilds:
+  esbuild: true
+  protobufjs: false
+  puppeteer: true
