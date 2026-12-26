@@ -1,12 +1,11 @@
 //@ts-check
 
-import { FlatCompat } from '@eslint/eslintrc';
 import js from '@eslint/js';
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
+import { flatConfigs as importXConfigs } from 'eslint-plugin-import-x';
 import tseslint, { configs as tsConfigs } from 'typescript-eslint';
 
 import { tsPracticesConfig } from './practices.config.mjs';
-
-const compat = new FlatCompat();
 
 export const tsConfig = tseslint.config(
   { files: ['**/*.{js,mjs,mts,ts,tsx}'] },
@@ -19,11 +18,12 @@ export const tsConfig = tseslint.config(
   })),
 
   // import
-  ...compat.extends(
-    'plugin:import-x/recommended',
-    'plugin:import-x/typescript',
-  ),
+  importXConfigs.recommended,
+  importXConfigs.typescript,
   {
+    settings: {
+      'import-x/resolver-next': [createTypeScriptImportResolver()],
+    },
     rules: {
       'sort-imports': [
         'error',

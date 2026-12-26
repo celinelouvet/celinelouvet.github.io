@@ -1,25 +1,20 @@
 //@ts-check
 
-import { fixupConfigRules } from '@eslint/compat';
-import { FlatCompat } from '@eslint/eslintrc';
+import reactHooks from 'eslint-plugin-react-hooks';
 import { reactRefresh } from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 import { reactPracticesConfig } from './practices.config.mjs';
 
-const compat = new FlatCompat();
-
 export const reactConfig = tseslint.config(
   // react-hooks
-  fixupConfigRules(
-    compat.config({
-      extends: ['plugin:react-hooks/recommended'],
-      rules: {
-        'react-hooks/exhaustive-deps': 'error',
-      },
-    }),
-  ),
+  reactHooks.configs.flat.recommended,
+  {
+    rules: {
+      'react-hooks/exhaustive-deps': 'error',
+    },
+  },
 
   // react-refresh
   {

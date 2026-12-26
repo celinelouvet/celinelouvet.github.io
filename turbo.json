@@ -9,11 +9,11 @@
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": ["dist/**"]
     },
-    "typecheck": { "dependsOn": ["^typecheck"] },
+    "typecheck": { "dependsOn": ["^build"] },
     "start": { "cache": false, "persistent": false },
     "dev": { "dependsOn": ["^build"], "cache": false, "persistent": true },
-    "lint": { "dependsOn": ["^lint"] },
-    "lint:fix": { "dependsOn": ["^lint:fix"] },
+    "lint": { "dependsOn": ["^build"] },
+    "lint:fix": { "dependsOn": ["^build"] },
     "test": { "dependsOn": ["^test"] },
     "storybook": { "dependsOn": ["^storybook"] }
   }
