@@ -410,9 +410,6 @@ importers:
       '@typescript-eslint/parser':
         specifier: 8.77.0
         version: 8.77.0(eslint@10.17.0)(typescript@6.0.3)
-      eslint:
-        specifier: 10.17.0
-        version: 10.17.0
       eslint-import-resolver-typescript:
         specifier: 4.4.6
         version: 4.4.6(@typescript-eslint/utils@8.76.0(eslint@10.17.0)(typescript@6.0.3))(eslint-plugin-import-x@4.20.4(@typescript-eslint/parser@8.77.0(eslint@10.17.0)(typescript@6.0.3))(@typescript-eslint/utils@8.76.0(eslint@10.17.0)(typescript@6.0.3))(eslint@10.17.0))(eslint@10.17.0)
@@ -431,12 +428,6 @@ importers:
       globals:
         specifier: 17.15.1
         version: 17.15.1
-      tsup:
-        specifier: 9.0.0
-        version: 9.0.0(postcss@8.5.35)(typescript@6.0.3)
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
       typescript-eslint:
         specifier: 8.77.0
         version: 8.77.0(eslint@10.17.0)(typescript@6.0.3)
@@ -444,6 +435,15 @@ importers:
       '@repo/typescript-config':
         specifier: workspace:*
         version: link:../config-typescript
+      eslint:
+        specifier: 10.17.0
+        version: 10.17.0
+      tsup:
+        specifier: 9.0.0
+        version: 9.0.0(postcss@8.5.35)(typescript@6.0.3)
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
 
   packages/config-typescript: {}
 
