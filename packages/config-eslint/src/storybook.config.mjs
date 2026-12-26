@@ -1,10 +1,10 @@
 //@ts-check
 
-import storybook from 'eslint-plugin-storybook';
+import { configs } from 'eslint-plugin-storybook';
 import tseslint from 'typescript-eslint';
 
 export const storybookConfig = tseslint.config(
-  storybook.configs['flat/recommended'],
+  configs['flat/recommended'],
   {
     ignores: ['.storybook'],
   },

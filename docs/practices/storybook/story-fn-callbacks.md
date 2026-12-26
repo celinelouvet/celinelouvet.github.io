@@ -15,7 +15,7 @@ paths:
 
 ## Rule
 
-Give callback props (`onSubmit`, `onAnswer`, `toggle`, `log`…) a `fn()` from `@storybook/test` in the
+Give callback props (`onSubmit`, `onAnswer`, `toggle`, `log`…) a `fn()` from `storybook/test` in the
 story `args`.
 
 ## Rationale
@@ -39,7 +39,7 @@ export const ColorModeMenu: Story = {
 
 ```tsx
 // apps/website/src/components/features/header/colorModeMenu/ColorModeMenuInner.aboveLg.stories.tsx
-import { fn } from '@storybook/test';
+import { fn } from 'storybook/test';
 // …
 export const ColorModeMenu: Story = {
   args: {

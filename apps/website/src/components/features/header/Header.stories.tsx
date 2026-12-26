@@ -1,5 +1,5 @@
 import { Stack, Text } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { PageContainer } from 'src/components/core';
 
@@ -25,13 +25,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const HeaderBelowLg: Story = {
-  parameters: {
-    viewport: { defaultViewport: 'tablet' },
-  },
+  globals: { viewport: { value: 'tablet' } },
 };
 
 export const HeaderAboveLg: Story = {
-  parameters: {
-    viewport: { defaultViewport: 'desktop' },
-  },
+  globals: { viewport: { value: 'desktop' } },
 };

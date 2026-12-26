@@ -3,7 +3,7 @@ import {
   type SurveyPollChoice,
   type SurveyPollChoiceQuestion,
 } from '@repo/models';
-import { type Meta, type StoryObj } from '@storybook/react';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { ColorModeButton } from 'src/components/ui';
 

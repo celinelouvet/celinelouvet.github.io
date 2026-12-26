@@ -1,4 +1,4 @@
-import { type Meta, type StoryObj } from '@storybook/react';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { PageContainer } from 'src/components/core';
 import resume from 'src/data/data.fr';
@@ -26,7 +26,5 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Resume: Story = {
-  parameters: {
-    viewport: { defaultViewport: 'desktop' },
-  },
+  globals: { viewport: { value: 'desktop' } },
 };

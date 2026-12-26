@@ -1,5 +1,5 @@
 import { Button } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import * as DrawerComponent from './Drawer.override';
 

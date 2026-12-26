@@ -1,4 +1,4 @@
-import { type Meta, type StoryObj } from '@storybook/react';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { PageContainer } from 'src/components/core';
 import resume from 'src/data/data.fr';
@@ -26,13 +26,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const SummaryBelowMd: Story = {
-  parameters: {
-    viewport: { defaultViewport: 'mobile2' },
-  },
+  globals: { viewport: { value: 'mobile2' } },
 };
 
 export const SummaryBelowSm: Story = {
-  parameters: {
-    viewport: { defaultViewport: 'mobile1' },
-  },
+  globals: { viewport: { value: 'mobile1' } },
 };

@@ -1,5 +1,5 @@
 import { HStack } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { HeaderButton as HeaderButtonComponent } from './HeaderButton';
 

@@ -1,5 +1,5 @@
 import { Box } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { highwayToFailTalkFr as talk } from 'src/data/talks';
 

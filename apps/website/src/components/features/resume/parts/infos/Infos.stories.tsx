@@ -1,4 +1,4 @@
-import { type Meta, type StoryObj } from '@storybook/react';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import resume from 'src/data/data.fr';
 
@@ -7,12 +7,10 @@ import { Infos as InfosComponent } from './Infos';
 const meta = {
   title: 'Features/Resume/Parts',
   component: InfosComponent,
-  parameters: {
-    viewport: { defaultViewport: 'desktop' },
-  },
   args: {
     resume,
   },
+  globals: { viewport: { value: 'desktop' } },
 } satisfies Meta<typeof InfosComponent>;
 
 export default meta;

@@ -1,5 +1,5 @@
 import { Stack } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { HeaderDrawerButton as HeaderDrawerButtonComponent } from './HeaderDrawerButton';
 
@@ -18,9 +18,6 @@ export const MenuButton: Story = {
       slug: 'resume',
     },
   },
-  parameters: {
-    viewport: { defaultViewport: 'mobile2' },
-  },
 
   render: () => (
     <Stack gap="8">
@@ -30,4 +27,5 @@ export const MenuButton: Story = {
       />
     </Stack>
   ),
+  globals: { viewport: { value: 'mobile2' } },
 };

@@ -1,5 +1,5 @@
-import { type Meta, type StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 
 import { HeaderMenuTrigger as HeaderMenuTriggerComponent } from './HeaderMenuTrigger';
 
@@ -10,9 +10,7 @@ const meta = {
     open: false,
     toggle: fn(),
   },
-  parameters: {
-    viewport: { defaultViewport: 'mobile2' },
-  },
+  globals: { viewport: { value: 'mobile2' } },
 } satisfies Meta<typeof HeaderMenuTriggerComponent>;
 
 export default meta;

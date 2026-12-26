@@ -1,4 +1,4 @@
-import { type Meta, type StoryObj } from '@storybook/react';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import resume from 'src/data/data.fr';
 
@@ -7,12 +7,10 @@ import { Remotes as RemotesComponent } from './Remotes';
 const meta = {
   title: 'Features/Resume/Parts',
   component: RemotesComponent,
-  parameters: {
-    viewport: { defaultViewport: 'desktop' },
-  },
   args: {
     remotes: resume.remotes,
   },
+  globals: { viewport: { value: 'desktop' } },
 } satisfies Meta<typeof RemotesComponent>;
 
 export default meta;

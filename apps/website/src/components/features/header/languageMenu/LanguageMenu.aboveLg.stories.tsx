@@ -1,5 +1,5 @@
-import { type Meta, type StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 
 import { LanguageMenuInner as LanguageMenuComponent } from './LanguageMenuInner';
 
@@ -15,8 +15,5 @@ export const LanguageMenu: Story = {
   args: {
     log: fn(),
   },
-
-  parameters: {
-    viewport: { defaultViewport: 'desktop' },
-  },
+  globals: { viewport: { value: 'desktop' } },
 };

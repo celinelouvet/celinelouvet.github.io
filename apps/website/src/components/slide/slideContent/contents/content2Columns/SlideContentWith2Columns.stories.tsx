@@ -1,5 +1,5 @@
 import { Box } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { SlideContentTypes, colorMode } from '../../types';
 import { SlideContentWith2Columns } from './SlideContentWith2Columns';

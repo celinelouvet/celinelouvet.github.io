@@ -15,8 +15,9 @@ paths:
 
 ## Rule
 
-A story for a given breakpoint sets `parameters.viewport.defaultViewport` (`desktop`, `tablet`, `mobile1`,
-`mobile2`) and lives in a suffixed file: `X.aboveLg.stories.tsx`, `X.belowLg.stories.tsx`.
+A story for a given breakpoint sets the `viewport` global (`globals: { viewport: { value: 'desktop' } }`;
+`desktop`, `tablet`, `mobile1`, `mobile2`) and lives in a suffixed file: `X.aboveLg.stories.tsx`,
+`X.belowLg.stories.tsx`.
 
 ## Rationale
 
@@ -46,9 +47,7 @@ export const ColorModeMenu: Story = {
     log: fn(),
   },
 
-  parameters: {
-    viewport: { defaultViewport: 'desktop' },
-  },
+  globals: { viewport: { value: 'desktop' } },
 };
 ```
 
@@ -56,15 +55,16 @@ export const ColorModeMenu: Story = {
 
 ### Automated
 
-- Linter rule: `none`: no rule checks viewport parameters or file names
+- Linter rule: `none`: no rule checks viewport globals or file names
 
 ### AI Review Instructions
 
 When reviewing a PR that touches files matching `apps/website/src/**/*.stories.tsx`, check for:
 
 - [ ] A story for a breakpoint-specific component (`aboveLg`, `belowLg`, `belowMd`…) without
-      `parameters.viewport.defaultViewport`
-- [ ] A `defaultViewport` other than `desktop`, `tablet`, `mobile1`, `mobile2`
+      `globals.viewport`
+- [ ] A `parameters.viewport.defaultViewport` (removed in Storybook 9; Storybook ignores it)
+- [ ] A `globals.viewport.value` other than `desktop`, `tablet`, `mobile1`, `mobile2`
 - [ ] Breakpoint stories for the same component added in an unsuffixed file instead of
       `X.aboveLg.stories.tsx` / `X.belowLg.stories.tsx`
 - [ ] Do not flag components already split by breakpoint folder (`features/resume/aboveLg`, `belowMd`,
@@ -77,3 +77,4 @@ Flag any violations with a reference to this practice and a suggestion for how t
 | Stage    | Date       | Notes               |
 |----------|------------|---------------------|
 | Standard | 2026-12-22 | Extracted from code |
+| Standard | 2026-12-26 | `parameters.viewport.defaultViewport` → `globals.viewport` (Storybook 11) |

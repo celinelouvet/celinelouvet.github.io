@@ -1,6 +1,6 @@
 import { Flex } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 
 import { ColorModeMenuInner as ColorModeMenuComponent } from './ColorModeMenuInner';
 
@@ -17,10 +17,6 @@ export const ColorModeMenu: Story = {
     log: fn(),
   },
 
-  parameters: {
-    viewport: { defaultViewport: 'mobile2' },
-  },
-
   decorators: [
     (Story) => (
       <Flex
@@ -33,4 +29,5 @@ export const ColorModeMenu: Story = {
       </Flex>
     ),
   ],
+  globals: { viewport: { value: 'mobile2' } },
 };

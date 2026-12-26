@@ -6,7 +6,7 @@ import {
   type Parameters,
   type Preview,
   StoryFn,
-} from '@storybook/react';
+} from '@storybook/react-vite';
 import { MemoryRouter } from 'react-router';
 
 import { ColorModeProvider } from '../src/components/ui';
