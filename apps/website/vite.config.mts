@@ -19,7 +19,7 @@ export default defineConfig(({ mode }) => {
       __DEV__: mode === 'development',
     },
     build: {
-      target: 'ESNext',
+      target: 'esnext',
       outDir: 'dist/app',
     },
     server: {
