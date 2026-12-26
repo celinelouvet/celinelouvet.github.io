@@ -1,4 +1,22 @@
 {
   "extends": ["//"],
-  "tasks": { "storybook": {}, "build": { "outputs": ["dist/**"] } }
+  "tasks": {
+    "storybook": {},
+    "build": {
+      "outputs": ["dist/**"]
+    },
+    "build:theme": {
+      "dependsOn": ["^build"],
+      "cache": false
+    },
+    "typecheck": {
+      "dependsOn": ["^build", "build:theme"]
+    },
+    "lint": {
+      "dependsOn": ["^build", "build:theme"]
+    },
+    "lint:fix": {
+      "dependsOn": ["^build", "build:theme"]
+    }
+  }
 }
