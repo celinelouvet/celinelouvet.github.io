@@ -6,7 +6,7 @@ import {
   Grid,
   Stack,
 } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { H3Heading } from 'src/components/core';
 

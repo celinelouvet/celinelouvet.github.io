@@ -69,6 +69,7 @@ When reviewing a PR that touches files matching `apps/website/src/**/*.stories.t
 - [ ] A variant or size grid written as one copied block per value
 - [ ] A variants array without `as const` (its items widen to `string`)
 - [ ] `variants.map(...)` / `sizes.map(...)` instead of `<For each={variants}>` in new or edited grids
+- [ ] A `<For>` child without a `key` (an `<Item>` or a `<React.Fragment>` wrapping several grid cells)
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 

@@ -1,5 +1,5 @@
 import { Box, Card, Stack } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
 import type * as React from 'react';
 
 import { H3Heading, PageContainer } from 'src/components/core';

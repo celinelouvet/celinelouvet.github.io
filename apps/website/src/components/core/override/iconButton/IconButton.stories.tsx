@@ -6,7 +6,7 @@ import {
   IconButton as IconButtonComponent,
   Stack,
 } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { BsList } from 'react-icons/bs';
 
 import { H3Heading } from 'src/components/core';

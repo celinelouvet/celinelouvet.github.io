@@ -1,5 +1,5 @@
 import { Flex } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { HeaderMenuTitle as HeaderMenuTitleComponent } from './HeaderMenuTitle';
 
@@ -15,9 +15,6 @@ export const MenuTitle: Story = {
   args: {
     slug: 'resume',
   },
-  parameters: {
-    viewport: { defaultViewport: 'mobile2' },
-  },
 
   decorators: [
     (Story) => (
@@ -31,4 +28,5 @@ export const MenuTitle: Story = {
       </Flex>
     ),
   ],
+  globals: { viewport: { value: 'mobile2' } },
 };

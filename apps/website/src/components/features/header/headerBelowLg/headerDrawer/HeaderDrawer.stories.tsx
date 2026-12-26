@@ -1,5 +1,5 @@
-import { type Meta, type StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 
 import { HeaderDrawer as HeaderDrawerComponent } from './HeaderDrawer';
 
@@ -17,7 +17,5 @@ export const Menu: Story = {
     open: true,
     toggle: fn(),
   },
-  parameters: {
-    viewport: { defaultViewport: 'mobile2' },
-  },
+  globals: { viewport: { value: 'mobile2' } },
 };

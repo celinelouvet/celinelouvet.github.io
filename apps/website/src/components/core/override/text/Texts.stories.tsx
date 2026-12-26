@@ -1,5 +1,5 @@
 import { Stack, Text } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react';
+import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 const meta = {
   title: 'Core/Typography',
