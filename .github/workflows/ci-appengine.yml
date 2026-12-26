@@ -35,21 +35,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
       - name: Setup node env
         uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
-
-      - name: Cache node modules
-        uses: actions/cache@v6
-        env:
-          cache-name: cache-node-modules
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-build-${{ env.cache-name }}-
-            ${{ runner.os }}-build-
+          cache: pnpm
 
       - name: Cache turbo build setup
         uses: actions/cache@v6
@@ -60,31 +53,31 @@ jobs:
             ${{ runner.os }}-turbo-
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Clean
-        run: npm run clean
+        run: pnpm run clean
 
       - name: Build packages
         run: |
-          npx turbo @repo/eslint-config#build
-          npx turbo @repo/typescript-config#build
-          npx turbo @repo/models#build
+          pnpm exec turbo @repo/eslint-config#build
+          pnpm exec turbo @repo/typescript-config#build
+          pnpm exec turbo @repo/models#build
 
       - name: Build apps
         run: |
-          npx turbo api#build
-          npx turbo website#build
+          pnpm exec turbo api#build
+          pnpm exec turbo website#build
 
       - name: Typechecks
-        run: npm run typecheck
+        run: pnpm run typecheck
 
       - name: Lint code and types
-        run: npm run lint
+        run: pnpm run lint
 
       - name: Test lint rules and lint-on-edit hook
         run: |
-          npm test -w @repo/eslint-config
+          pnpm --filter @repo/eslint-config test
           bash .claude/hooks/lint-edited-file.test.sh
 
       - id: deploy_website
@@ -138,21 +131,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
       - name: Setup node env
         uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
-
-      - name: Cache node modules
-        uses: actions/cache@v6
-        env:
-          cache-name: cache-node-modules
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-build-${{ env.cache-name }}-
-            ${{ runner.os }}-build-
+          cache: pnpm
 
       - name: Cache turbo build setup
         uses: actions/cache@v6
@@ -169,11 +155,11 @@ jobs:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Generate PDF
         shell: bash
-        run: npx turbo run slides --  --pageUrl="${{ env.VERSION_URL }}" --out="_generated" "${{ env.TALK_SUBJECT_ID }}"
+        run: pnpm exec turbo run slides --  --pageUrl="${{ env.VERSION_URL }}" --out="_generated" "${{ env.TALK_SUBJECT_ID }}"
         env:
           VERSION_URL: ${{ needs.deploy.outputs.versionUrl }}
           TALK_SUBJECT_ID: ${{ matrix.talkSubjectId }}
@@ -210,21 +196,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
       - name: Setup node env
         uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
-
-      - name: Cache node modules
-        uses: actions/cache@v6
-        env:
-          cache-name: cache-node-modules
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-build-${{ env.cache-name }}-
-            ${{ runner.os }}-build-
+          cache: pnpm
 
       - name: Cache turbo build setup
         uses: actions/cache@v6
@@ -241,11 +220,11 @@ jobs:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Generate PDF
         shell: bash
-        run: npx turbo run resume --  --pageUrl="${{ env.VERSION_URL }}" --out="_generated"
+        run: pnpm exec turbo run resume --  --pageUrl="${{ env.VERSION_URL }}" --out="_generated"
         env:
           VERSION_URL: ${{ needs.deploy.outputs.versionUrl }}
 
