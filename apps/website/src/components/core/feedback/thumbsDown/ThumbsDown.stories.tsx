@@ -12,14 +12,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const variants = [
-  'subtle',
-  'surface',
-  'solid',
-  'outline',
-  'slide',
-  'rightSlide',
-] as const;
+const variants = ['subtle', 'surface', 'solid', 'outline', 'slide', 'rightSlide'] as const;
 type Variant = (typeof variants)[number];
 
 type ItemProps = {
@@ -39,9 +32,7 @@ export const ThumbsDown: Story = {
         </GridItem>
 
         <GridItem>
-          <ThumbsDownComponent variant={variant}>
-            {children}
-          </ThumbsDownComponent>
+          <ThumbsDownComponent variant={variant}>{children}</ThumbsDownComponent>
         </GridItem>
         <GridItem>
           <ThumbsDownComponent title="Title" variant={variant}>

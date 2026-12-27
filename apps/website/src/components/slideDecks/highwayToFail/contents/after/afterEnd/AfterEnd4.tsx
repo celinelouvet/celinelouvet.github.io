@@ -2,11 +2,7 @@ import { Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { Failure } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 

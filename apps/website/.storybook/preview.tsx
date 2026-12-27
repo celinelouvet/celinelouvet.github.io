@@ -1,17 +1,11 @@
-import * as React from 'react';
 import { Box, ChakraProvider } from '@chakra-ui/react';
 import { withThemeByClassName } from '@storybook/addon-themes';
-import {
-  Decorator,
-  type Parameters,
-  type Preview,
-  StoryFn,
-} from '@storybook/react-vite';
+import { Decorator, type Parameters, type Preview, StoryFn } from '@storybook/react-vite';
+import * as React from 'react';
 import { MemoryRouter } from 'react-router';
 
 import { ColorModeProvider } from '../src/components/ui';
 import { customSystem } from '../src/theme';
-
 import '../src/lib/config';
 
 const WithStoryThemeProvider = (Story: StoryFn) => (

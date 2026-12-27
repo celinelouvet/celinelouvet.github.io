@@ -17,11 +17,7 @@ const meta = {
   decorators: [
     (Story) => (
       <PageContainer marginTop="100px">
-        <Grid
-          gridTemplateColumns={`${200 * 1.75}px auto`}
-          columnGap="6"
-          padding="6"
-        >
+        <Grid gridTemplateColumns={`${200 * 1.75}px auto`} columnGap="6" padding="6">
           <Story />
           <GridItem backgroundColor="white">Content</GridItem>
         </Grid>

@@ -32,10 +32,7 @@ export const AllExperienceVersions: Story = {
     level: 'main',
   },
   render: ({ job, level }) => {
-    const Item: React.FC<{ title: string; job: Experience }> = ({
-      title,
-      job,
-    }) => (
+    const Item: React.FC<{ title: string; job: Experience }> = ({ title, job }) => (
       <Card.Root variant="outline" size="sm">
         <Card.Header>
           <H3Heading>{title}</H3Heading>
@@ -54,24 +51,14 @@ export const AllExperienceVersions: Story = {
           <Item title="With end date" job={{ ...job, to }} />
 
           {remotes.map((remote) => (
-            <Item
-              key={remote}
-              title={`With remote type: ${remote}`}
-              job={{ ...job, remote }}
-            />
+            <Item key={remote} title={`With remote type: ${remote}`} job={{ ...job, remote }} />
           ))}
 
           <Item title="With description" job={{ ...job, descriptions }} />
 
-          <Item
-            title="With one project"
-            job={{ ...job, projects: [project1] }}
-          />
+          <Item title="With one project" job={{ ...job, projects: [project1] }} />
 
-          <Item
-            title="With several projects"
-            job={{ ...job, projects: allProjects }}
-          />
+          <Item title="With several projects" job={{ ...job, projects: allProjects }} />
 
           <Item title="With sub jobs" job={{ ...job, subjobs }} />
 

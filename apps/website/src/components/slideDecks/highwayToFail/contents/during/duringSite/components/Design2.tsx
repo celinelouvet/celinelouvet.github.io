@@ -12,12 +12,7 @@ export const Design2: React.FC = () => (
     <rect x="1" y="1" width="269" height="679" stroke="#4990BF" />
     <rect x="1" y="1" width="269" height="679" fill="url(#desing2Pattern)" />
     <defs>
-      <pattern
-        id="desing2Pattern"
-        patternContentUnits="objectBoundingBox"
-        width="1"
-        height="1"
-      >
+      <pattern id="desing2Pattern" patternContentUnits="objectBoundingBox" width="1" height="1">
         <use
           xlinkHref="#design2Image"
           transform="matrix(0.00370655 0 0 0.00146843 -0.00223813 0)"

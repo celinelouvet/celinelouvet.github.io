@@ -17,19 +17,11 @@ export const Trustpilot: React.FC = () => (
         d="M96.8429 36.0299H59.9139L48.5459 0.916992L37.1107 36.0299L0.181641 35.9626L30.0478 57.6895L18.6125 92.8024L48.4787 71.0755L78.3448 92.8024L66.9768 57.6895L96.8429 36.0299Z"
         fill="#00B67A"
       />
-      <path
-        d="M69.533 65.6269L66.9769 57.6895L48.546 71.0754L69.533 65.6269Z"
-        fill="#005128"
-      />
+      <path d="M69.533 65.6269L66.9769 57.6895L48.546 71.0754L69.533 65.6269Z" fill="#005128" />
     </g>
     <defs>
       <clipPath id="trustpilot">
-        <rect
-          width="404"
-          height="100"
-          fill="white"
-          transform="matrix(-1 0 0 -1 404 100)"
-        />
+        <rect width="404" height="100" fill="white" transform="matrix(-1 0 0 -1 404 100)" />
       </clipPath>
     </defs>
   </svg>

@@ -1,11 +1,7 @@
 import { Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -34,8 +30,8 @@ export const note = (
   <SlideNote>
     <Text>En quoi consiste l’idée ?</Text>
     <Text>
-      Fairvioo est un outil de récolte des avis des consommateurs, comme Avis
-      Vérifiés, et bien d’autres.
+      Fairvioo est un outil de récolte des avis des consommateurs, comme Avis Vérifiés, et bien
+      d’autres.
     </Text>
   </SlideNote>
 );

@@ -8,9 +8,7 @@ type ContentProps = {
   talkSubjectId?: string;
 };
 
-export const Content: React.FC<ContentProps> = function Content({
-  talkSubjectId,
-}) {
+export const Content: React.FC<ContentProps> = function Content({ talkSubjectId }) {
   const { error, slideDeck } = useSlideDeck(talkSubjectId);
 
   if (error || !slideDeck) {
@@ -19,7 +17,5 @@ export const Content: React.FC<ContentProps> = function Content({
 
   const slides = slideDeck.slides();
 
-  return (
-    <SlideDeck slides={slides} view={ViewTypes.content} messageRoot="talk" />
-  );
+  return <SlideDeck slides={slides} view={ViewTypes.content} messageRoot="talk" />;
 };

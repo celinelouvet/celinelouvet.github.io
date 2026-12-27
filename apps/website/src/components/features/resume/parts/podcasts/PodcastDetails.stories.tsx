@@ -5,14 +5,7 @@ import type * as React from 'react';
 import { H3Heading, PageContainer } from 'src/components/core';
 import { type Podcast } from 'src/data';
 
-import {
-  author,
-  basicPodcast,
-  description,
-  episode,
-  fullPodcast,
-  title,
-} from './fixtures';
+import { author, basicPodcast, description, episode, fullPodcast, title } from './fixtures';
 import { PodcastDetails as PodcastDetailsComponent } from './PodcastDetails';
 
 const meta = {
@@ -37,10 +30,7 @@ export const AllPodcastVersions: Story = {
   ],
 
   render: ({ podcast }) => {
-    const Item: React.FC<{ title: string; podcast: Podcast }> = ({
-      title,
-      podcast,
-    }) => (
+    const Item: React.FC<{ title: string; podcast: Podcast }> = ({ title, podcast }) => (
       <Card.Root variant="outline" size="sm">
         <Card.Header>
           <H3Heading>{title}</H3Heading>

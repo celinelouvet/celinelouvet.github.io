@@ -15,7 +15,7 @@ paths:
   - "apps/*/src/**/*.ts"
 ---
 
-# Name env vars UPPER_SNAKE and client globals __X__
+# Name env vars UPPER_SNAKE and client globals **X**
 
 ## Rule
 
@@ -71,5 +71,5 @@ Flag any violations with a reference to this practice and a suggestion for how t
 ## Stage History
 
 | Stage    | Date       | Notes               |
-|----------|------------|---------------------|
+| -------- | ---------- | ------------------- |
 | Standard | 2026-12-22 | Extracted from code |

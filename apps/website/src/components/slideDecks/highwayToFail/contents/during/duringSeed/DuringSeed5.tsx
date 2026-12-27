@@ -1,11 +1,7 @@
 import { Box, Center, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -44,12 +40,12 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Comme on vise des TPE et PME, on ne peut acquérir de commerçants que via
-      les plateformes d’e-commerce.
+      Comme on vise des TPE et PME, on ne peut acquérir de commerçants que via les plateformes
+      d’e-commerce.
     </Text>
     <Text>
-      D’ailleurs le principe de Pareto s’applique aussi là. C’est les 20% de
-      clients restants et donc les plus difficiles.
+      D’ailleurs le principe de Pareto s’applique aussi là. C’est les 20% de clients restants et
+      donc les plus difficiles.
     </Text>
     <Text>Donc il faut avoir publié le plugin dessus.</Text>
   </SlideNote>

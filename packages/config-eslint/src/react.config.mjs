@@ -22,10 +22,7 @@ export const reactConfig = tseslint.config(
       'react-refresh': reactRefresh.plugin,
     },
     rules: {
-      'react-refresh/only-export-components': [
-        'warn',
-        { allowConstantExport: true },
-      ],
+      'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
   },
   {

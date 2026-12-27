@@ -2,11 +2,7 @@ import { Box, Flex, Icon, Text } from '@chakra-ui/react';
 import * as React from 'react';
 import { FaFlag } from 'react-icons/fa';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -47,9 +43,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      En résumé, le message que j’ai cherché à faire passer, ce n’est pas de ne
-      pas y aller, mais d’y aller en connaissance de cause. Faites attention à
-      vous.
+      En résumé, le message que j’ai cherché à faire passer, ce n’est pas de ne pas y aller, mais
+      d’y aller en connaissance de cause. Faites attention à vous.
     </Text>
   </SlideNote>
 );

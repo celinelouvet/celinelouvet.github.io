@@ -11,26 +11,25 @@ type ConventionListProps = {
   conventions: ConventionWithTalks[];
 };
 
-export const ConventionList = React.forwardRef<
-  HTMLDivElement,
-  ConventionListProps
->(function ConventionList({ conventions, title }, ref) {
-  if (conventions.length === 0) {
-    return null;
-  }
+export const ConventionList = React.forwardRef<HTMLDivElement, ConventionListProps>(
+  function ConventionList({ conventions, title }, ref) {
+    if (conventions.length === 0) {
+      return null;
+    }
 
-  return (
-    <Box ref={ref}>
-      <H2Heading>{title}</H2Heading>
+    return (
+      <Box ref={ref}>
+        <H2Heading>{title}</H2Heading>
 
-      <Stack gap="6">
-        {conventions.map((talk) => (
-          <ConventionDetails key={key(talk)} convention={talk} />
-        ))}
-      </Stack>
-    </Box>
-  );
-});
+        <Stack gap="6">
+          {conventions.map((talk) => (
+            <ConventionDetails key={key(talk)} convention={talk} />
+          ))}
+        </Stack>
+      </Box>
+    );
+  },
+);
 
 function key({ name, start }: ConventionWithTalks) {
   return `${name}-${start}`;

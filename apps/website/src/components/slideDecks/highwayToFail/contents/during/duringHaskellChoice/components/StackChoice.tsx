@@ -42,21 +42,9 @@ export const StackChoice: React.FC = () => (
         <feOffset dy="4" />
         <feGaussianBlur stdDeviation="2" />
         <feComposite in2="hardAlpha" operator="out" />
-        <feColorMatrix
-          type="matrix"
-          values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"
-        />
-        <feBlend
-          mode="normal"
-          in2="BackgroundImageFix"
-          result="dropShadowChoice1"
-        />
-        <feBlend
-          mode="normal"
-          in="SourceGraphic"
-          in2="dropShadowChoice1"
-          result="shape"
-        />
+        <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0" />
+        <feBlend mode="normal" in2="BackgroundImageFix" result="dropShadowChoice1" />
+        <feBlend mode="normal" in="SourceGraphic" in2="dropShadowChoice1" result="shape" />
       </filter>
     </defs>
   </svg>

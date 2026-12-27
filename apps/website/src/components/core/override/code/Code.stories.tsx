@@ -1,11 +1,4 @@
-import {
-  Card,
-  Center,
-  Code as CodeComponent,
-  For,
-  Grid,
-  Stack,
-} from '@chakra-ui/react';
+import { Card, Center, Code as CodeComponent, For, Grid, Stack } from '@chakra-ui/react';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { H3Heading } from 'src/components/core';
@@ -18,14 +11,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const variants = [
-  'solid',
-  'subtle',
-  'surface',
-  'outline',
-  'slide',
-  'inlineSlide',
-] as const;
+const variants = ['solid', 'subtle', 'surface', 'outline', 'slide', 'inlineSlide'] as const;
 
 const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 

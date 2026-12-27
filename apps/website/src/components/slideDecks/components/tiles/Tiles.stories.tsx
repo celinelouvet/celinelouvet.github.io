@@ -17,16 +17,8 @@ type Story = StoryObj<typeof meta>;
 
 export const AllTiles: Story = {
   render: () => {
-    const Item: React.FC<{ title: string; data: Tile[] }> = ({
-      title,
-      data,
-    }) => (
-      <Box
-        width="800px"
-        height="450px"
-        border="1px solid"
-        borderColor="brand.500"
-      >
+    const Item: React.FC<{ title: string; data: Tile[] }> = ({ title, data }) => (
+      <Box width="800px" height="450px" border="1px solid" borderColor="brand.500">
         <Text fontWeight="700">{title}</Text>
         <TilesComponent data={data} />
       </Box>
@@ -38,18 +30,10 @@ export const AllTiles: Story = {
     const text4 = 'Some very long text 4';
     return (
       <Stack gap="brand.200">
-        <Item
-          title="3 tiles"
-          data={[{ text: text1 }, { text: text2 }, { text: text3 }]}
-        />
+        <Item title="3 tiles" data={[{ text: text1 }, { text: text2 }, { text: text3 }]} />
         <Item
           title="4 tiles"
-          data={[
-            { text: text1 },
-            { text: text2 },
-            { text: text3 },
-            { text: text4 },
-          ]}
+          data={[{ text: text1 }, { text: text2 }, { text: text3 }, { text: text4 }]}
         />
         <Item
           title="3 tiles with title"

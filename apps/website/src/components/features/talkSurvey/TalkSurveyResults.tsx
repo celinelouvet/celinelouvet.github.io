@@ -14,48 +14,44 @@ export interface SurveyResultsProps
       conventionId?: string | string[];
     }> {}
 
-export const TalkSurveyResults = React.forwardRef<
-  HTMLDivElement,
-  SurveyResultsProps
->(function TalkSurveyResults({ talkSubjectId, conventionId }, ref) {
-  const { t } = useTranslation('components', { keyPrefix: 'survey' });
+export const TalkSurveyResults = React.forwardRef<HTMLDivElement, SurveyResultsProps>(
+  function TalkSurveyResults({ talkSubjectId, conventionId }, ref) {
+    const { t } = useTranslation('components', { keyPrefix: 'survey' });
 
-  const { surveyPoll, loading, results, error } = useSurveyResults(
-    talkSubjectId,
-    conventionId,
-  );
+    const { surveyPoll, loading, results, error } = useSurveyResults(talkSubjectId, conventionId);
 
-  if (surveyPoll === null) return <Box>{t('noSurvey')}</Box>;
-  if (error) return <Box>{t('error')}</Box>;
+    if (surveyPoll === null) return <Box>{t('noSurvey')}</Box>;
+    if (error) return <Box>{t('error')}</Box>;
 
-  const { title, questions } = surveyPoll;
+    const { title, questions } = surveyPoll;
 
-  const questionsToShow = [...questions.entries()]
-    .filter(([, question]) => question.type === 'choice')
-    .map(([id, question]) => ({
-      id,
-      question: question as SurveyPollChoiceQuestion,
-    }));
+    const questionsToShow = [...questions.entries()]
+      .filter(([, question]) => question.type === 'choice')
+      .map(([id, question]) => ({
+        id,
+        question: question as SurveyPollChoiceQuestion,
+      }));
 
-  return (
-    <Stack gap="8" ref={ref}>
-      <Box>
-        <H2Heading size="lg" textAlign="center">
-          {title}
-        </H2Heading>
-      </Box>
-      {questionsToShow.map(({ id, question }) => (
-        <Box key={id}>
-          <Skeleton loading={loading} minHeight="brand.500">
-            <SurveyQuestionResults question={question} results={results[id]} />
-          </Skeleton>
+    return (
+      <Stack gap="8" ref={ref}>
+        <Box>
+          <H2Heading size="lg" textAlign="center">
+            {title}
+          </H2Heading>
         </Box>
-      ))}
-      <Box>
-        <Link.Internal to={`/talks/${talkSubjectId}/${conventionId}/sankey`}>
-          As sankey graph
-        </Link.Internal>
-      </Box>
-    </Stack>
-  );
-});
+        {questionsToShow.map(({ id, question }) => (
+          <Box key={id}>
+            <Skeleton loading={loading} minHeight="brand.500">
+              <SurveyQuestionResults question={question} results={results[id]} />
+            </Skeleton>
+          </Box>
+        ))}
+        <Box>
+          <Link.Internal to={`/talks/${talkSubjectId}/${conventionId}/sankey`}>
+            As sankey graph
+          </Link.Internal>
+        </Box>
+      </Stack>
+    );
+  },
+);

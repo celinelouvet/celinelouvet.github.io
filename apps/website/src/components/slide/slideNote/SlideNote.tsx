@@ -10,9 +10,7 @@ type SlideNotePropsVariantProps = {
 };
 
 export interface SlideNoteProps
-  extends
-    Omit<StackProps, 'children'>,
-    React.PropsWithChildren<SlideNotePropsVariantProps> {}
+  extends Omit<StackProps, 'children'>, React.PropsWithChildren<SlideNotePropsVariantProps> {}
 
 export const SlideNote = React.forwardRef<HTMLDivElement, SlideNoteProps>(
   function SlideNote(props, ref) {
@@ -20,12 +18,7 @@ export const SlideNote = React.forwardRef<HTMLDivElement, SlideNoteProps>(
     return (
       <Stack gap="brand.100" padding="brand.300" ref={ref} {...restProps}>
         {hours || minutes || seconds ? (
-          <Box
-            textAlign="center"
-            backgroundColor="brand.600"
-            borderRadius="md"
-            paddingY="1"
-          >
+          <Box textAlign="center" backgroundColor="brand.600" borderRadius="md" paddingY="1">
             <TimeText {...{ hours, minutes, seconds }} />
           </Box>
         ) : null}

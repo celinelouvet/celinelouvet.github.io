@@ -56,15 +56,9 @@ const SurveyPollSchema = z.object({
 });
 
 export type SurveyPollChoice = z.infer<typeof SurveyPollChoiceSchema>;
-export type SurveyPollChoiceQuestion = z.infer<
-  typeof SurveyPollChoiceQuestionSchema
->;
-export type SurveyPollTextQuestion = z.infer<
-  typeof SurveyPollTextQuestionSchema
->;
-export type SurveyPollSubmitQuestion = z.infer<
-  typeof SurveyPollSubmitQuestionSchema
->;
+export type SurveyPollChoiceQuestion = z.infer<typeof SurveyPollChoiceQuestionSchema>;
+export type SurveyPollTextQuestion = z.infer<typeof SurveyPollTextQuestionSchema>;
+export type SurveyPollSubmitQuestion = z.infer<typeof SurveyPollSubmitQuestionSchema>;
 export type SurveyPollQuestion = z.infer<typeof SurveyPollQuestionSchema>;
 export type SurveyPoll = z.infer<typeof SurveyPollSchema>;
 export type SurveyByConvention = z.infer<typeof SurveyByConventionSchema>;

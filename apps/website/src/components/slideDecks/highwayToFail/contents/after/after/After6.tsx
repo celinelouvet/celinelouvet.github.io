@@ -1,11 +1,7 @@
 import { Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -34,12 +30,12 @@ export const note = (
   <SlideNote>
     <Text>Et si c’était à refaire ?</Text>
     <Text>
-      Bon, soyons honnête. A la dernière personne qui m’a posé cette question,
-      j’ai répondu que je rêve d’aller élever des chèvres dans le Larzac.
+      Bon, soyons honnête. A la dernière personne qui m’a posé cette question, j’ai répondu que je
+      rêve d’aller élever des chèvres dans le Larzac.
     </Text>
     <Text>
-      Bon, il parait qu’elles sont bruyantes et sentent très mauvais, mais ça
-      vous donne mon état d’esprit.
+      Bon, il parait qu’elles sont bruyantes et sentent très mauvais, mais ça vous donne mon état
+      d’esprit.
     </Text>
   </SlideNote>
 );

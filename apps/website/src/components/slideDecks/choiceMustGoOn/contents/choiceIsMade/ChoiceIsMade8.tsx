@@ -1,11 +1,7 @@
 import { Center, HStack, Icon, Stack, chakra } from '@chakra-ui/react';
 import { LuRepeat2 } from 'react-icons/lu';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
   <SlideContent

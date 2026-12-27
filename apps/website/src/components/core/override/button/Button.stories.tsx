@@ -1,11 +1,4 @@
-import {
-  Button as ButtonComponent,
-  Card,
-  Center,
-  For,
-  Grid,
-  Stack,
-} from '@chakra-ui/react';
+import { Button as ButtonComponent, Card, Center, For, Grid, Stack } from '@chakra-ui/react';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { H3Heading } from 'src/components/core';
@@ -18,15 +11,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const variants = [
-  'solid',
-  'subtle',
-  'surface',
-  'outline',
-  'ghost',
-  'plain',
-  'solid-link',
-] as const;
+const variants = ['solid', 'subtle', 'surface', 'outline', 'ghost', 'plain', 'solid-link'] as const;
 
 const sizes = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const;
 

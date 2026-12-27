@@ -9,18 +9,9 @@ export type SummaryProps = Omit<ChakraStackProps, 'children'> & {
   resume: Resume;
 };
 
-export const Summary: React.FC<SummaryProps> = function Summary({
-  resume,
-  ...props
-}) {
+export const Summary: React.FC<SummaryProps> = function Summary({ resume, ...props }) {
   return (
-    <Grid
-      backgroundColor="brand.900"
-      templateColumns="1fr 1fr"
-      gap="6"
-      padding="6"
-      {...props}
-    >
+    <Grid backgroundColor="brand.900" templateColumns="1fr 1fr" gap="6" padding="6" {...props}>
       <Infos resume={resume} />
       <Skills skills={resume.skills} />
       <Socials socials={resume.socials} />

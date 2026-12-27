@@ -2,11 +2,7 @@ import { Box, Flex, Icon, Text } from '@chakra-ui/react';
 import * as React from 'react';
 import { FaFlag } from 'react-icons/fa';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -47,8 +43,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Mais dans ce genre de situation, il faut accepter de mettre son ego de
-      côté et admettre son erreur et redresser la barre.
+      Mais dans ce genre de situation, il faut accepter de mettre son ego de côté et admettre son
+      erreur et redresser la barre.
     </Text>
   </SlideNote>
 );

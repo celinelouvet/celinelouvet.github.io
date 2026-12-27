@@ -9,10 +9,7 @@ export type SummaryProps = Omit<ChakraStackProps, 'children'> & {
   resume: Resume;
 };
 
-export const Summary: React.FC<SummaryProps> = function Summary({
-  resume,
-  ...props
-}) {
+export const Summary: React.FC<SummaryProps> = function Summary({ resume, ...props }) {
   return (
     <Stack
       backgroundColor={{ base: 'brand.900', _dark: 'brand.200' }}

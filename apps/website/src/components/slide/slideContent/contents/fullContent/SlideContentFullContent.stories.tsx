@@ -35,10 +35,7 @@ export const FullContentLight: Story = {
     colormode: colorMode.light,
   },
   render: () => (
-    <SlideContentFullContent
-      colormode={colorMode.light}
-      type={SlideContentTypes.fullContent}
-    >
+    <SlideContentFullContent colormode={colorMode.light} type={SlideContentTypes.fullContent}>
       {content}
     </SlideContentFullContent>
   ),
@@ -50,10 +47,7 @@ export const FullContentDark: Story = {
     colormode: colorMode.dark,
   },
   render: () => (
-    <SlideContentFullContent
-      colormode={colorMode.dark}
-      type={SlideContentTypes.fullContent}
-    >
+    <SlideContentFullContent colormode={colorMode.dark} type={SlideContentTypes.fullContent}>
       {content}
     </SlideContentFullContent>
   ),

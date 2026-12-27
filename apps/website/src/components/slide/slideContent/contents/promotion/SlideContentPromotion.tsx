@@ -11,18 +11,9 @@ import {
 } from '@chakra-ui/react';
 import type * as React from 'react';
 
-import {
-  DateFormatter,
-  H2Heading,
-  H3Heading,
-  Picture,
-} from 'src/components/core';
+import { DateFormatter, H2Heading, H3Heading, Picture } from 'src/components/core';
 
-import {
-  type ContentPromotion,
-  SlideContentTypes,
-  colorMode,
-} from '../../types';
+import { type ContentPromotion, SlideContentTypes, colorMode } from '../../types';
 import { SlideContentWith2Columns } from '../content2Columns';
 import { promotionIcon } from './icons';
 
@@ -30,14 +21,7 @@ type SlideContentPromotionProps = Omit<BoxProps, 'children'> &
   React.PropsWithChildren<ContentPromotion>;
 
 export const SlideContentPromotion: React.FC<SlideContentPromotionProps> =
-  function SlideContentPromotion({
-    author,
-    title,
-    time,
-    convention,
-    room,
-    ...props
-  }) {
+  function SlideContentPromotion({ author, title, time, convention, room, ...props }) {
     const column1 = (
       <Center width="100%" height="100%">
         <Box width="80%" height="70%">
@@ -53,12 +37,7 @@ export const SlideContentPromotion: React.FC<SlideContentPromotionProps> =
         type={SlideContentTypes.content2Columns}
         column1={column1}
       >
-        <Stack
-          height="100%"
-          alignItems="stretch"
-          justifyContent="center"
-          gap="brand.100"
-        >
+        <Stack height="100%" alignItems="stretch" justifyContent="center" gap="brand.100">
           <Box>
             <Title title={title} />
           </Box>
@@ -130,13 +109,7 @@ const Time: React.FC<{ time?: string }> = ({ time }) => (
   <Flex w="100%" gap="brand.50" alignItems="center">
     <Icon as={promotionIcon('time')} boxSize="brand.125" />
     {time ? (
-      <DateFormatter
-        type="date"
-        dateFormat="h:mm"
-        when={time}
-        variant="slide"
-        color="white"
-      />
+      <DateFormatter type="date" dateFormat="h:mm" when={time} variant="slide" color="white" />
     ) : (
       <chakra.span>Heure inconnue</chakra.span>
     )}
@@ -153,10 +126,6 @@ const Convention: React.FC<{ convention: string }> = ({ convention }) => (
 const Room: React.FC<{ room?: string }> = ({ room }) => (
   <Flex w="100%" gap="brand.50" alignItems="center">
     <Icon as={promotionIcon('room')} boxSize="brand.125" />
-    {room ? (
-      <chakra.span>{room}</chakra.span>
-    ) : (
-      <chakra.span>Salle inconnue</chakra.span>
-    )}
+    {room ? <chakra.span>{room}</chakra.span> : <chakra.span>Salle inconnue</chakra.span>}
   </Flex>
 );

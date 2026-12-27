@@ -2,11 +2,7 @@ import { Center, Text } from '@chakra-ui/react';
 import React, { Suspense } from 'react';
 
 import { Loading } from 'src/components/features';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const MvpUseCase = React.lazy(() =>
   import('./components/MvpUseCase').then((module) => ({
@@ -32,8 +28,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Dans l’exemple du MVP, on avait la liste de règles suivantes, avec
-      notamment une règle pour lister les brouillons
+      Dans l’exemple du MVP, on avait la liste de règles suivantes, avec notamment une règle pour
+      lister les brouillons
     </Text>
   </SlideNote>
 );

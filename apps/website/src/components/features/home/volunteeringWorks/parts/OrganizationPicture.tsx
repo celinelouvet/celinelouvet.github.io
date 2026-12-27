@@ -6,10 +6,7 @@ import type { Volunteering } from 'src/data';
 const height = '120px';
 const lgWidth = '200px';
 
-type OrganizationPictureProps = Pick<
-  Volunteering,
-  'lightLogoId' | 'darkLogoId' | 'name'
->;
+type OrganizationPictureProps = Pick<Volunteering, 'lightLogoId' | 'darkLogoId' | 'name'>;
 
 export const OrganizationPicture: React.FC<OrganizationPictureProps> =
   function OrganizationPicture({ lightLogoId, darkLogoId, name }) {

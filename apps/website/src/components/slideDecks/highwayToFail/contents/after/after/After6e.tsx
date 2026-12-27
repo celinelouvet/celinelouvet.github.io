@@ -1,11 +1,7 @@
 import { List, Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -39,10 +35,7 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    <Text>
-      Je ferai en sorte qu’il y ait une répartition équitable des parts dès le
-      début.
-    </Text>
+    <Text>Je ferai en sorte qu’il y ait une répartition équitable des parts dès le début.</Text>
     <Text>Qu’on soit sur un pied d’égalité.</Text>
   </SlideNote>
 );

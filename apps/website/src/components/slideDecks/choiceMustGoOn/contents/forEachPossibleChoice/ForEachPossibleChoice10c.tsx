@@ -1,11 +1,7 @@
 import { Box, HStack, Icon, Stack, Text, chakra } from '@chakra-ui/react';
 import { TbArrowBigRightFilled } from 'react-icons/tb';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { ProgressiveList } from '../../../components/progressiveList';
 
@@ -23,17 +19,9 @@ export const content = (
     alignContent="flex-start"
   >
     <Stack width="100%" height="100%" gap="brand.100" alignItems="center">
-      <Text fontWeight="700">
-        Est-ce que les inconvénients sont acceptables ?
-      </Text>
+      <Text fontWeight="700">Est-ce que les inconvénients sont acceptables ?</Text>
       <HStack width="100%" gap="brand.100" alignItems="center">
-        <Box
-          flex="2"
-          gap="0"
-          padding="brand.100"
-          borderRadius="md"
-          backgroundColor="brand.800"
-        >
+        <Box flex="2" gap="0" padding="brand.100" borderRadius="md" backgroundColor="brand.800">
           <ProgressiveList type="numbered" items={cons} marginBottom="0" />
         </Box>
 

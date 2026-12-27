@@ -1,10 +1,6 @@
 import { Box, HStack, Stack, chakra } from '@chakra-ui/react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { ProgressiveList } from '../../../components/progressiveList';
 
@@ -23,12 +19,7 @@ export const content = (
     alignContent="flex-start"
   >
     <HStack width="100%" height="100%" gap="brand.300">
-      <ProgressiveList
-        items={items}
-        type="numbered"
-        flex="2"
-        marginBottom="0"
-      />
+      <ProgressiveList items={items} type="numbered" flex="2" marginBottom="0" />
 
       <Box flex="1">
         <Stack

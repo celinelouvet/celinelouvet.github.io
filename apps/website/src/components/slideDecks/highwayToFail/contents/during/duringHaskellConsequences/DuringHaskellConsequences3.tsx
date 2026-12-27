@@ -2,11 +2,7 @@ import { Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { Failure } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -38,8 +34,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Mais, en n’arrivant pas à tenir la roadmap, j’ai perdu la crédibilité que
-      je pouvais avoir auprès de mes collègues.
+      Mais, en n’arrivant pas à tenir la roadmap, j’ai perdu la crédibilité que je pouvais avoir
+      auprès de mes collègues.
     </Text>
   </SlideNote>
 );

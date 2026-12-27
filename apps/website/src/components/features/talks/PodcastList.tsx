@@ -12,17 +12,12 @@ type PodcastListProps = {
   title: string;
 };
 
-export const PodcastList: React.FC<PodcastListProps> = function PodcastList({
-  podcasts,
-  title,
-}) {
+export const PodcastList: React.FC<PodcastListProps> = function PodcastList({ podcasts, title }) {
   if (podcasts.length === 0) {
     return null;
   }
 
-  const sortedPodcasts = [...podcasts].sort((p1, p2) =>
-    compareDesc(p1.when, p2.when),
-  );
+  const sortedPodcasts = [...podcasts].sort((p1, p2) => compareDesc(p1.when, p2.when));
 
   return (
     <Box>

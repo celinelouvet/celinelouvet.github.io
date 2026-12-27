@@ -2,11 +2,7 @@ import { Center, HStack, Icon, Stack } from '@chakra-ui/react';
 import { LuHandCoins } from 'react-icons/lu';
 
 import { H3Heading } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
   <SlideContent
@@ -25,9 +21,7 @@ export const content = (
         <Icon as={LuHandCoins} boxSize="brand.400" color="brand.orange" />
       </Center>
       <Stack flex="1" fontSize="brand.125" gap="brand.100">
-        <H3Heading variant="slide">
-          Biais des « coûts irrécupérables »
-        </H3Heading>
+        <H3Heading variant="slide">Biais des « coûts irrécupérables »</H3Heading>
       </Stack>
     </HStack>
   </SlideContent>

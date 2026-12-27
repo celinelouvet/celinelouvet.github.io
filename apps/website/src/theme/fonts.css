@@ -8,9 +8,8 @@
     url(@fontsource/nunito/files/nunito-latin-400-normal.woff2) format('woff2'),
     url(@fontsource/nunito/files/nunito-latin-400-normal.woff) format('woff');
   unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* nunito-latin-600-normal */
@@ -23,9 +22,8 @@
     url(@fontsource/nunito/files/nunito-latin-600-normal.woff2) format('woff2'),
     url(@fontsource/nunito/files/nunito-latin-600-normal.woff) format('woff');
   unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* nunito-latin-700-normal */
@@ -38,9 +36,8 @@
     url(@fontsource/nunito/files/nunito-latin-700-normal.woff2) format('woff2'),
     url(@fontsource/nunito/files/nunito-latin-700-normal.woff) format('woff');
   unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* nunito-latin-900-normal */
@@ -53,9 +50,8 @@
     url(@fontsource/nunito/files/nunito-latin-900-normal.woff2) format('woff2'),
     url(@fontsource/nunito/files/nunito-latin-900-normal.woff) format('woff');
   unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* nunito-latin-400-italic */
@@ -68,9 +64,8 @@
     url(@fontsource/nunito/files/nunito-latin-400-italic.woff2) format('woff2'),
     url(@fontsource/nunito/files/nunito-latin-400-italic.woff) format('woff');
   unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* nunito-latin-600-italic */
@@ -83,9 +78,8 @@
     url(@fontsource/nunito/files/nunito-latin-600-italic.woff2) format('woff2'),
     url(@fontsource/nunito/files/nunito-latin-600-italic.woff) format('woff');
   unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* nunito-latin-700-italic */
@@ -98,9 +92,8 @@
     url(@fontsource/nunito/files/nunito-latin-700-italic.woff2) format('woff2'),
     url(@fontsource/nunito/files/nunito-latin-700-italic.woff) format('woff');
   unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* nunito-latin-900-italic */
@@ -113,9 +106,8 @@
     url(@fontsource/nunito/files/nunito-latin-900-italic.woff2) format('woff2'),
     url(@fontsource/nunito/files/nunito-latin-900-italic.woff) format('woff');
   unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* inter-latin-400-normal */
@@ -128,9 +120,8 @@
     url(@fontsource/inter/files/inter-latin-400-normal.woff2) format('woff2'),
     url(@fontsource/inter/files/inter-latin-400-normal.woff) format('woff');
   unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* inter-latin-400-italic */
@@ -143,9 +134,8 @@
     url(@fontsource/inter/files/inter-latin-400-italic.woff2) format('woff2'),
     url(@fontsource/inter/files/inter-latin-400-italic.woff) format('woff');
   unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* pt-sans-narrow-latin-400-normal */
@@ -155,14 +145,11 @@
   font-display: swap;
   font-weight: 400;
   src:
-    url(@fontsource/pt-sans-narrow/files/pt-sans-narrow-latin-400-normal.woff2)
-      format('woff2'),
-    url(@fontsource/pt-sans-narrow/files/pt-sans-narrow-latin-400-normal.woff)
-      format('woff');
+    url(@fontsource/pt-sans-narrow/files/pt-sans-narrow-latin-400-normal.woff2) format('woff2'),
+    url(@fontsource/pt-sans-narrow/files/pt-sans-narrow-latin-400-normal.woff) format('woff');
   unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* pt-sans-narrow-latin-700-normal */
@@ -172,14 +159,11 @@
   font-display: swap;
   font-weight: 700;
   src:
-    url(@fontsource/pt-sans-narrow/files/pt-sans-narrow-latin-700-normal.woff2)
-      format('woff2'),
-    url(@fontsource/pt-sans-narrow/files/pt-sans-narrow-latin-700-normal.woff)
-      format('woff');
+    url(@fontsource/pt-sans-narrow/files/pt-sans-narrow-latin-700-normal.woff2) format('woff2'),
+    url(@fontsource/pt-sans-narrow/files/pt-sans-narrow-latin-700-normal.woff) format('woff');
   unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* noto-mono-latin-400-normal */
@@ -189,10 +173,8 @@
   font-display: swap;
   font-weight: 400;
   src:
-    url(@fontsource/noto-mono/files/noto-mono-latin-400-normal.woff2)
-      format('woff2'),
-    url(@fontsource/noto-mono/files/noto-mono-latin-400-normal.woff)
-      format('woff');
+    url(@fontsource/noto-mono/files/noto-mono-latin-400-normal.woff2) format('woff2'),
+    url(@fontsource/noto-mono/files/noto-mono-latin-400-normal.woff) format('woff');
 }
 
 /* the-girl-next-door-latin-400-normal */

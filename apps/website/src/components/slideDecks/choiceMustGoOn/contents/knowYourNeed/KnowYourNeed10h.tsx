@@ -1,11 +1,7 @@
 import { Box, Stack, Text } from '@chakra-ui/react';
 
 import { ThumbsUp } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
   <SlideContent
@@ -13,13 +9,7 @@ export const content = (
     title="Réponse au besoin"
     alignContent="flex-start"
   >
-    <Stack
-      width="100%"
-      height="100%"
-      direction="row"
-      gap="brand.200"
-      alignItems="stretch"
-    >
+    <Stack width="100%" height="100%" direction="row" gap="brand.200" alignItems="stretch">
       <Stack width="40%" gap="brand.100">
         <Box>
           <Text fontWeight="bold">Page WEB</Text>
@@ -44,9 +34,7 @@ export const content = (
   </SlideContent>
 );
 
-export const note = (
-  <SlideNote>Il y a eu un bonus pour les stakeholders</SlideNote>
-);
+export const note = <SlideNote>Il y a eu un bonus pour les stakeholders</SlideNote>;
 
 const slide = { content, note };
 export default slide;

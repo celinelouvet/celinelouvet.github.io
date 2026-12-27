@@ -12,12 +12,7 @@ export const Header: React.FC<{
 }> = function Header({ podcast }) {
   const { name, episode, language, when } = podcast;
   return (
-    <Flex
-      gap="2"
-      alignItems="baseline"
-      direction={{ base: 'column', xl: 'row' }}
-      flexWrap="wrap"
-    >
+    <Flex gap="2" alignItems="baseline" direction={{ base: 'column', xl: 'row' }} flexWrap="wrap">
       <H3Heading>{name}</H3Heading>
       <EpisodeText episode={episode} />
       <DateLanguage language={language} when={when} />

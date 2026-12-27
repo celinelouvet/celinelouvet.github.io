@@ -1,10 +1,6 @@
 import { Stack, Text } from '@chakra-ui/react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { ProgressiveList } from '../../../components/progressiveList';
 
@@ -22,18 +18,14 @@ export const content = (
     alignContent="flex-start"
   >
     <Stack width="100%" height="100%" gap="brand.100">
-      <Text>
-        Comment mesurer qu’on valide les critères d’acceptation définis ?
-      </Text>
+      <Text>Comment mesurer qu’on valide les critères d’acceptation définis ?</Text>
 
       <ProgressiveList items={items} />
     </Stack>
   </SlideContent>
 );
 
-export const note = (
-  <SlideNote>Ça va dépendre de ce qui est en place chez vous</SlideNote>
-);
+export const note = <SlideNote>Ça va dépendre de ce qui est en place chez vous</SlideNote>;
 
 const slide = { content, note };
 export default slide;

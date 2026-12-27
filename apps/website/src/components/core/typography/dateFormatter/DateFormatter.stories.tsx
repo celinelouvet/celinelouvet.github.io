@@ -50,36 +50,16 @@ export const DateFormatters: Story = {
           <DateFormatter size={size} variant={variant} type="date" {...date} />
         </GridItem>
         <GridItem>
-          <DateFormatter
-            size={size}
-            variant={variant}
-            type="period"
-            period={{ from }}
-          />
+          <DateFormatter size={size} variant={variant} type="period" period={{ from }} />
         </GridItem>
         <GridItem>
-          <DateFormatter
-            size={size}
-            variant={variant}
-            type="period"
-            period={{ from, to }}
-          />
+          <DateFormatter size={size} variant={variant} type="period" period={{ from, to }} />
         </GridItem>
         <GridItem>
-          <DateFormatter
-            size={size}
-            variant={variant}
-            type="duration"
-            period={{ from }}
-          />
+          <DateFormatter size={size} variant={variant} type="duration" period={{ from }} />
         </GridItem>
         <GridItem>
-          <DateFormatter
-            size={size}
-            variant={variant}
-            type="duration"
-            period={{ from, to }}
-          />
+          <DateFormatter size={size} variant={variant} type="duration" period={{ from, to }} />
         </GridItem>
       </>
     );
@@ -103,9 +83,7 @@ export const DateFormatters: Story = {
               <GridItem>Period</GridItem>
               <GridItem>Duration (today)</GridItem>
               <GridItem>Duration</GridItem>
-              <For each={sizes}>
-                {(size) => <Item key={size} title={size} size={size} />}
-              </For>
+              <For each={sizes}>{(size) => <Item key={size} title={size} size={size} />}</For>
             </Grid>
           </Card.Body>
         </Card.Root>

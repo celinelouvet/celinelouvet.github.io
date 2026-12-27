@@ -40,9 +40,7 @@ export const Tag: Story = {
           <Card.Body>
             <Wrap columnGap="8" rowGap="4">
               <For each={variants}>
-                {(variant: Variant) => (
-                  <Item key={variant} label={variant} variant={variant} />
-                )}
+                {(variant: Variant) => <Item key={variant} label={variant} variant={variant} />}
               </For>
             </Wrap>
           </Card.Body>
@@ -54,9 +52,7 @@ export const Tag: Story = {
           </Card.Header>
           <Card.Body>
             <Wrap columnGap="8" rowGap="4">
-              <For each={sizes}>
-                {(size: Size) => <Item key={size} label={size} size={size} />}
-              </For>
+              <For each={sizes}>{(size: Size) => <Item key={size} label={size} size={size} />}</For>
             </Wrap>
           </Card.Body>
         </Card.Root>

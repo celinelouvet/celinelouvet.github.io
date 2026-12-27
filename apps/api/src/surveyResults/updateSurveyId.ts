@@ -15,9 +15,7 @@ type RawSurveyResult = {
 };
 
 const update = async ({ oldSurveyId, newSurveyId }: UpdateInput) => {
-  console.log(
-    `[${KIND}] Updating surveyId from "${oldSurveyId}" to "${newSurveyId}"`,
-  );
+  console.log(`[${KIND}] Updating surveyId from "${oldSurveyId}" to "${newSurveyId}"`);
 
   try {
     const datastore = new Datastore();
@@ -33,9 +31,7 @@ const update = async ({ oldSurveyId, newSurveyId }: UpdateInput) => {
 
     const [data] = await datastore.runQuery(query);
 
-    console.log(
-      `[${KIND}] Found ${data.length} results for surveyId "${oldSurveyId}"`,
-    );
+    console.log(`[${KIND}] Found ${data.length} results for surveyId "${oldSurveyId}"`);
 
     const updatedData = data.map((result: RawSurveyResult) => {
       const key = datastore.key([KIND, result.id]);
@@ -49,14 +45,11 @@ const update = async ({ oldSurveyId, newSurveyId }: UpdateInput) => {
     });
     await datastore.save(updatedData);
 
-    console.log(
-      `[${KIND}] Updated surveyId from "${oldSurveyId}" to "${newSurveyId}"`,
-    );
+    console.log(`[${KIND}] Updated surveyId from "${oldSurveyId}" to "${newSurveyId}"`);
   } catch (error) {
-    console.error(
-      `[${KIND}] Error updating surveyId from "${oldSurveyId}" to "${newSurveyId}"`,
-      { error },
-    );
+    console.error(`[${KIND}] Error updating surveyId from "${oldSurveyId}" to "${newSurveyId}"`, {
+      error,
+    });
     throw new Error('Error updating surveyId', { cause: error });
   }
 };

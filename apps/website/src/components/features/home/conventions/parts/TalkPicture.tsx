@@ -7,10 +7,7 @@ const lgWidth = '200px';
 
 type TalkPictureProps = Pick<TalkWithSubject, 'topic' | 'pictureId'>;
 
-export const TalkPicture: React.FC<TalkPictureProps> = function TalkPicture({
-  topic,
-  pictureId,
-}) {
+export const TalkPicture: React.FC<TalkPictureProps> = function TalkPicture({ topic, pictureId }) {
   if (!pictureId) {
     return null;
   }

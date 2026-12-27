@@ -1,11 +1,7 @@
 import { Box, Center, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -47,9 +43,9 @@ export const note = (
   <SlideNote>
     <Text>Je viens de passer 1 an avec un rythme de vie déplorable.</Text>
     <Text>
-      Je me lève le matin pour le départ de mon fils à l’école. Je code toute la
-      journée. A son retour, je m’arrête pour reprendre après son coucher et ça
-      jusqu’à 2-3h du matin. Les nuits sont courtes et peu reposantes.
+      Je me lève le matin pour le départ de mon fils à l’école. Je code toute la journée. A son
+      retour, je m’arrête pour reprendre après son coucher et ça jusqu’à 2-3h du matin. Les nuits
+      sont courtes et peu reposantes.
     </Text>
   </SlideNote>
 );

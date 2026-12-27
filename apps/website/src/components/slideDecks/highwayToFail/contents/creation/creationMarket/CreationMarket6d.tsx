@@ -1,11 +1,7 @@
 import { List, Stack, Text, chakra } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -44,8 +40,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Comme on veut toucher les TPE et PME, le plus simple est de s’intégrer
-      directement à leur site, via un plugin de leur plateforme d’e-commerce.
+      Comme on veut toucher les TPE et PME, le plus simple est de s’intégrer directement à leur
+      site, via un plugin de leur plateforme d’e-commerce.
     </Text>
   </SlideNote>
 );

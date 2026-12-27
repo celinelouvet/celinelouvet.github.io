@@ -2,11 +2,7 @@ import { Center, HStack, Icon, Stack, Text } from '@chakra-ui/react';
 import { LuArrowRightLeft } from 'react-icons/lu';
 
 import { H3Heading } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
   <SlideContent

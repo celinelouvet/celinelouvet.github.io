@@ -1,11 +1,7 @@
 import { HStack, Stack, Text } from '@chakra-ui/react';
 
 import { H3Heading } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 import { ProgressiveList } from 'src/components/slideDecks/components';
 
 const items = [
@@ -24,13 +20,7 @@ export const content = (
       <Stack height="100%" flex="1" gap="brand.100" justifyContent="center">
         <Text>Suppression des droits d’un utilisateur</Text>
       </Stack>
-      <Stack
-        height="100%"
-        flex="1"
-        gap="brand.150"
-        justifyContent="center"
-        opacity={0}
-      >
+      <Stack height="100%" flex="1" gap="brand.150" justifyContent="center" opacity={0}>
         <H3Heading variant="slide">Pourquoi ?</H3Heading>
         <ProgressiveList items={items} />
       </Stack>
@@ -40,9 +30,7 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    <Text>
-      Qu’est ce que c’est ? C’est la suppression des droits d’un utilisateur.
-    </Text>
+    <Text>Qu’est ce que c’est ? C’est la suppression des droits d’un utilisateur.</Text>
   </SlideNote>
 );
 

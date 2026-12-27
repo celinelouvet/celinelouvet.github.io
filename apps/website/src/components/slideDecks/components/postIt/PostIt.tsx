@@ -23,9 +23,7 @@ const styles: Record<PostItProps['color'], BoxProps> = {
   },
 };
 
-export const PostIt: React.FC<PostItProps> = function PostIt(
-  props: PostItProps,
-) {
+export const PostIt: React.FC<PostItProps> = function PostIt(props: PostItProps) {
   const { children, color, ...style } = props;
 
   const colorStyles = styles[color];

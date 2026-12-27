@@ -2,11 +2,7 @@ import { Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { ThumbsDown } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -37,8 +33,7 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Le plus dur à ce moment-là, c’est de garder la motivation et de continuer
-      à avancer.
+      Le plus dur à ce moment-là, c’est de garder la motivation et de continuer à avancer.
     </Text>
   </SlideNote>
 );

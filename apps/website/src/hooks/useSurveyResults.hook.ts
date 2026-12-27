@@ -16,9 +16,7 @@ type QuestionToShow = {
   question: SurveyPollChoiceQuestion;
 };
 
-export const filterQuestionsToShow = (
-  questions: SurveyPoll['questions'],
-): QuestionToShow[] =>
+export const filterQuestionsToShow = (questions: SurveyPoll['questions']): QuestionToShow[] =>
   [...questions.entries()]
     .filter(([, question]) => question.type === 'choice')
     .map(([id, question]) => ({
@@ -66,10 +64,7 @@ export function useSurveyResults(
     surveyId,
     surveyPoll,
   });
-  if (
-    surveyId !== requestedSurvey.surveyId ||
-    surveyPoll !== requestedSurvey.surveyPoll
-  ) {
+  if (surveyId !== requestedSurvey.surveyId || surveyPoll !== requestedSurvey.surveyPoll) {
     setRequestedSurvey({ surveyId, surveyPoll });
     setResults({});
     setLoading(true);

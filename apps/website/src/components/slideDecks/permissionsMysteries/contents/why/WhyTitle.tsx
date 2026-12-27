@@ -1,10 +1,6 @@
 import { Text } from '@chakra-ui/react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
   <SlideContent
@@ -17,8 +13,8 @@ export const content = (
 export const note = (
   <SlideNote minutes={5}>
     <Text>
-      Avant de chercher à mettre en place de la gestion de permissions,
-      demandons-nous pourquoi nous souhaiterions le faire ?
+      Avant de chercher à mettre en place de la gestion de permissions, demandons-nous pourquoi nous
+      souhaiterions le faire ?
     </Text>
   </SlideNote>
 );

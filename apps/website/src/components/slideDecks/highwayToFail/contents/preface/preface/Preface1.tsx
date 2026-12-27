@@ -1,11 +1,7 @@
 import { Center, Icon } from '@chakra-ui/react';
 import { FaQuestion } from 'react-icons/fa';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
   <SlideContent
@@ -21,8 +17,8 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    Si je vous demande des noms de success stories, je pense que vous en aurez
-    rapidement en tête et ce sera potentiellement des startups françaises.
+    Si je vous demande des noms de success stories, je pense que vous en aurez rapidement en tête et
+    ce sera potentiellement des startups françaises.
   </SlideNote>
 );
 

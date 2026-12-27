@@ -1,22 +1,10 @@
-import {
-  Center,
-  Flex,
-  HStack,
-  Icon,
-  Stack,
-  Text,
-  chakra,
-} from '@chakra-ui/react';
+import { Center, Flex, HStack, Icon, Stack, Text, chakra } from '@chakra-ui/react';
 import React, { Suspense } from 'react';
 import { BsArrowReturnRight } from 'react-icons/bs';
 
 import { H3Heading, List } from 'src/components/core';
 import { Loading } from 'src/components/features';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const Brace = React.lazy(() =>
   import('./components/Brace').then((module) => ({
@@ -31,13 +19,7 @@ export const content = (
     topRightCorner="Exemple"
     alignContent="flex-start"
   >
-    <HStack
-      gap="brand.200"
-      width="100%"
-      height="100%"
-      alignItems="center"
-      opacity={0}
-    >
+    <HStack gap="brand.200" width="100%" height="100%" alignItems="center" opacity={0}>
       <Stack flex="1">
         <List.Root gap="brand.200">
           <List.Item>

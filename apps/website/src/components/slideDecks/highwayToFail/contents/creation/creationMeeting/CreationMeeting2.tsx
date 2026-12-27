@@ -2,11 +2,7 @@ import { Box, List, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { ThumbsUp } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -50,12 +46,10 @@ export const content = (
 
 export const note = (
   <SlideNote>
+    <Text>Ça tombe bien, car c’est des connaissances que je n’ai absolument pas.</Text>
     <Text>
-      Ça tombe bien, car c’est des connaissances que je n’ai absolument pas.
-    </Text>
-    <Text>
-      Je suis issue d’une école d’ingénieurs spécialisée en dev. Je sais faire
-      du dev, du système, et de la compta 😁
+      Je suis issue d’une école d’ingénieurs spécialisée en dev. Je sais faire du dev, du système,
+      et de la compta 😁
     </Text>
   </SlideNote>
 );

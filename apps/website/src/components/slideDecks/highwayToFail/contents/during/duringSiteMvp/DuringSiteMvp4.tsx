@@ -1,11 +1,7 @@
 import { Box, Center, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -44,13 +40,10 @@ export const content = (
 
 export const note = (
   <SlideNote>
+    <Text>2-3 semaines sur une version simplifiée, puis 2 mois sur la version complète.</Text>
     <Text>
-      2-3 semaines sur une version simplifiée, puis 2 mois sur la version
-      complète.
-    </Text>
-    <Text>
-      Je ne sais pas si vous reconnaissez ce graph, mais il est assez proche de
-      celui du principe de Pareto ou dit des 80-20.
+      Je ne sais pas si vous reconnaissez ce graph, mais il est assez proche de celui du principe de
+      Pareto ou dit des 80-20.
     </Text>
   </SlideNote>
 );

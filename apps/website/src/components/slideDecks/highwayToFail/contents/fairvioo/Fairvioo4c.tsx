@@ -1,10 +1,6 @@
 import { Center, HStack, Text } from '@chakra-ui/react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const boxStyle = {
   width: '20%',
@@ -23,12 +19,7 @@ const reasons = [
 
 export const content = (
   <SlideContent type={SlideContentTypes.titleWithContent} title="La raison ?">
-    <HStack
-      width="100%"
-      height="100%"
-      alignItems="center"
-      justifyContent="space-evenly"
-    >
+    <HStack width="100%" height="100%" alignItems="center" justifyContent="space-evenly">
       {reasons.map(({ color, text }) => (
         <Center key={color} {...boxStyle} backgroundColor={color}>
           {text}

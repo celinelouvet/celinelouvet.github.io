@@ -11,9 +11,7 @@ export type ExperiencesProps = {
   experiences: Experience[];
 };
 
-export const Experiences: React.FC<ExperiencesProps> = function Experiences({
-  experiences,
-}) {
+export const Experiences: React.FC<ExperiencesProps> = function Experiences({ experiences }) {
   const { t } = useTranslation('resume', { keyPrefix: 'experiences' });
   return (
     <Stack id="experiences" gap="4">
@@ -21,11 +19,7 @@ export const Experiences: React.FC<ExperiencesProps> = function Experiences({
 
       <Stack gap="8">
         {experiences.map((job) => (
-          <ExperienceDetails
-            key={`${job.company}-${job.from}`}
-            job={job}
-            level={'main'}
-          />
+          <ExperienceDetails key={`${job.company}-${job.from}`} job={job} level={'main'} />
         ))}
       </Stack>
     </Stack>

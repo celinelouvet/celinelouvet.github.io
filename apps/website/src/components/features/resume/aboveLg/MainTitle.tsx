@@ -8,9 +8,7 @@ type MainTitleProps = {
   resume: Resume;
 };
 
-export const MainTitle: React.FC<MainTitleProps> = function MainTitle({
-  resume,
-}) {
+export const MainTitle: React.FC<MainTitleProps> = function MainTitle({ resume }) {
   const fullname = `${resume.firstname} ${resume.lastname}`;
 
   return (

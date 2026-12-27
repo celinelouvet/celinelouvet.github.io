@@ -1,10 +1,6 @@
 import { Box, List, Stack, Text } from '@chakra-ui/react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { VerticalTimelineBefore } from '../components';
 
@@ -19,12 +15,8 @@ export const content = (
     <Stack width="100%" gap="brand.100">
       <Box>
         <List.Root variant="slide">
-          <List.Item>
-            ESN toute ma carrière, beaucoup de régie (chez le client)
-          </List.Item>
-          <List.Item>
-            Marre des gros clients et des cahiers des charges
-          </List.Item>
+          <List.Item>ESN toute ma carrière, beaucoup de régie (chez le client)</List.Item>
+          <List.Item>Marre des gros clients et des cahiers des charges</List.Item>
         </List.Root>
       </Box>
     </Stack>
@@ -34,8 +26,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Chez beaucoup de gros clients. Ils ont de l’argent et des cahiers des
-      charges parfois monstrueux.
+      Chez beaucoup de gros clients. Ils ont de l’argent et des cahiers des charges parfois
+      monstrueux.
     </Text>
   </SlideNote>
 );

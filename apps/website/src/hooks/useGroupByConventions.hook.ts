@@ -1,11 +1,6 @@
 import { compareDesc, isAfter, isBefore } from 'date-fns';
 
-import {
-  type Convention,
-  type ConventionWithTalks,
-  type Talk,
-  type TalkSubject,
-} from 'src/data';
+import { type Convention, type ConventionWithTalks, type Talk, type TalkSubject } from 'src/data';
 
 type HookType = {
   conventions: Map<string, Convention>;
@@ -13,20 +8,14 @@ type HookType = {
   talkSubjects: Map<string, TalkSubject>;
 };
 
-export const useGroupByConventions = ({
-  conventions,
-  talks,
-  talkSubjects,
-}: HookType) => {
+export const useGroupByConventions = ({ conventions, talks, talkSubjects }: HookType) => {
   const today = new Date();
-  const enrichedConventions = [...conventions.entries()].map(
-    ([conventionId, convention]) => ({
-      ...convention,
-      talks: talks
-        .filter((talk) => talk.conventionId === conventionId)
-        .map((talk) => ({ ...talk, ...talkSubjects.get(talk.subjectId) })),
-    }),
-  );
+  const enrichedConventions = [...conventions.entries()].map(([conventionId, convention]) => ({
+    ...convention,
+    talks: talks
+      .filter((talk) => talk.conventionId === conventionId)
+      .map((talk) => ({ ...talk, ...talkSubjects.get(talk.subjectId) })),
+  }));
   const sortedConventions = [...enrichedConventions.values()].sort((a, b) =>
     compareDesc(a.start, b.start),
   ) as ConventionWithTalks[];

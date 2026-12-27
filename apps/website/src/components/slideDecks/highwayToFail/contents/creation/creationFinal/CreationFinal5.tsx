@@ -2,11 +2,7 @@ import { Box, Flex, Icon, Text } from '@chakra-ui/react';
 import * as React from 'react';
 import { FaFlag } from 'react-icons/fa';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -39,9 +35,7 @@ export const content = (
         lineHeight="brand.200"
         textAlign="center"
       >
-        <Text>
-          Une répartition inégale amènera souvent un rapport de force inégal.
-        </Text>
+        <Text>Une répartition inégale amènera souvent un rapport de force inégal.</Text>
       </Flex>
     </Flex>
   </SlideContent>
@@ -50,9 +44,7 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>En y repensant, je suis persuadée que</Text>
-    <Text>
-      Une répartition inégale amènera souvent un rapport de force inégal.
-    </Text>
+    <Text>Une répartition inégale amènera souvent un rapport de force inégal.</Text>
     <Text>Pensez-y en vous associant.</Text>
   </SlideNote>
 );

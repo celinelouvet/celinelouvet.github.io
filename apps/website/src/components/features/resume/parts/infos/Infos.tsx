@@ -2,13 +2,7 @@ import { Stack } from '@chakra-ui/react';
 import { formatDuration, intervalToDuration } from 'date-fns';
 import type * as React from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  BsBicycle,
-  BsEnvelopeFill,
-  BsGeoAltFill,
-  BsGlobe,
-  BsHourglassSplit,
-} from 'react-icons/bs';
+import { BsBicycle, BsEnvelopeFill, BsGeoAltFill, BsGlobe, BsHourglassSplit } from 'react-icons/bs';
 
 import { H2Heading, List } from 'src/components/core';
 import { type Resume } from 'src/data';
@@ -59,11 +53,7 @@ export const Infos: React.FC<InfosProps> = function Infos({ resume }) {
           text={t('yearsOfExperience', { experience: yearsOfExperience })}
         />
 
-        <List.TextItem
-          icon={BsBicycle}
-          ariaLabel={t('hobbies')}
-          text={resume.hobbies}
-        />
+        <List.TextItem icon={BsBicycle} ariaLabel={t('hobbies')} text={resume.hobbies} />
       </List.Root>
     </Stack>
   );

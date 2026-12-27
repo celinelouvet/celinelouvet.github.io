@@ -1,11 +1,7 @@
 import { Box, Center, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -46,8 +42,7 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Coté base de données, je pars du PostgreSQL, qui permet de faire beaucoup
-      de choses.
+      Coté base de données, je pars du PostgreSQL, qui permet de faire beaucoup de choses.
     </Text>
   </SlideNote>
 );

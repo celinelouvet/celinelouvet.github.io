@@ -5,10 +5,10 @@ import { readResumeArgs } from './args.ts';
 
 describe('readResumeArgs', () => {
   it('reads the page URL and output folder', () => {
-    assert.deepEqual(
-      readResumeArgs(['--pageUrl', 'http://localhost:4173', '--out', 'pdfs']),
-      { pageUrl: 'http://localhost:4173', outFolder: 'pdfs' },
-    );
+    assert.deepEqual(readResumeArgs(['--pageUrl', 'http://localhost:4173', '--out', 'pdfs']), {
+      pageUrl: 'http://localhost:4173',
+      outFolder: 'pdfs',
+    });
   });
 
   it('defaults to the Vite dev server and _generated', () => {
@@ -26,9 +26,6 @@ describe('readResumeArgs', () => {
   });
 
   it('rejects unknown options, showing the usage', () => {
-    assert.throws(
-      () => readResumeArgs(['--help']),
-      /Unknown option '--help'.*\nUsage: resume/s,
-    );
+    assert.throws(() => readResumeArgs(['--help']), /Unknown option '--help'.*\nUsage: resume/s);
   });
 });

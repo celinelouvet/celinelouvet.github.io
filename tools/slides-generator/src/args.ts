@@ -6,8 +6,7 @@ export type SlidesArgs = {
   talkSubjectId: string;
 };
 
-const USAGE =
-  'Usage: slides [--pageUrl <url>] [--out <folder>] <talkSubjectId>';
+const USAGE = 'Usage: slides [--pageUrl <url>] [--out <folder>] <talkSubjectId>';
 
 export class SlidesArgsError extends Error {
   constructor(reason: string) {
@@ -27,9 +26,7 @@ function parseSlidesArgs(args: string[]) {
       allowPositionals: true,
     });
   } catch (error) {
-    throw new SlidesArgsError(
-      error instanceof Error ? error.message : String(error),
-    );
+    throw new SlidesArgsError(error instanceof Error ? error.message : String(error));
   }
 }
 
@@ -43,9 +40,7 @@ export function readSlidesArgs(args: string[]): SlidesArgs {
   }
   const [talkSubjectId] = positionals;
   if (!talkSubjectId) {
-    throw new SlidesArgsError(
-      'Please provide a talk subject id, e.g. highway-to-fail',
-    );
+    throw new SlidesArgsError('Please provide a talk subject id, e.g. highway-to-fail');
   }
 
   return { pageUrl: values.pageUrl, outFolder: values.out, talkSubjectId };

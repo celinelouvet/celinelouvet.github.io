@@ -2,11 +2,7 @@ import { Center, Text } from '@chakra-ui/react';
 import React, { Suspense } from 'react';
 
 import { Loading } from 'src/components/features';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const AcceptedFlow2 = React.lazy(() =>
   import('./components/AcceptedFlow2').then((module) => ({
@@ -33,8 +29,7 @@ export const note = (
   <SlideNote>
     <Text>Qui lui appellera la couche de décision.</Text>
     <Text>
-      Là, une règle correspondante sera évaluée: seul un administrateur peut
-      lister les brouillons.
+      Là, une règle correspondante sera évaluée: seul un administrateur peut lister les brouillons.
     </Text>
   </SlideNote>
 );

@@ -9,13 +9,4 @@ import Why2b from './Why2b';
 import Why2c from './Why2c';
 import WhyTitle from './WhyTitle';
 
-export default [
-  WhyTitle,
-  Why1a,
-  Why1b,
-  Why1c,
-  Why1d,
-  Why2a,
-  Why2b,
-  Why2c,
-] satisfies Slide[];
+export default [WhyTitle, Why1a, Why1b, Why1c, Why1d, Why2a, Why2b, Why2c] satisfies Slide[];

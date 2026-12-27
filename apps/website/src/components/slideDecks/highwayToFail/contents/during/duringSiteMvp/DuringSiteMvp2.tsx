@@ -1,11 +1,7 @@
 import { Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -34,13 +30,10 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>En effet, la version simplifiée ne leur suffira pas.</Text>
+    <Text>Je prévoyais faire la version simplifiée, puis passer au développement du produit.</Text>
     <Text>
-      Je prévoyais faire la version simplifiée, puis passer au développement du
-      produit.
-    </Text>
-    <Text>
-      Mais, pour eux, j’allais enchaîner sur la version complète du site, juste
-      après avoir fini la version simplifiée.
+      Mais, pour eux, j’allais enchaîner sur la version complète du site, juste après avoir fini la
+      version simplifiée.
     </Text>
   </SlideNote>
 );

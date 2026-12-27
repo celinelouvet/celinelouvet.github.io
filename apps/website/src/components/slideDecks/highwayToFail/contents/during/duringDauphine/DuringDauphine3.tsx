@@ -3,11 +3,7 @@ import * as React from 'react';
 import { BsArrowReturnRight } from 'react-icons/bs';
 
 import { ThumbsUp } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -45,21 +41,17 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    <Text>
-      On va pouvoir s’installer à partir d’avril 2018 à la FAC de Dauphine.
-    </Text>
+    <Text>On va pouvoir s’installer à partir d’avril 2018 à la FAC de Dauphine.</Text>
     <Text>Ça sera un changement très apprécié.</Text>
-    <Text>
-      On quitte le canapé et on va pouvoir discuter avec d’autres gens.
-    </Text>
+    <Text>On quitte le canapé et on va pouvoir discuter avec d’autres gens.</Text>
     <Text>On bénéficie aussi de l’accès à divers experts.</Text>
     <Text>
-      Les locaux sont dans la FAC de Dauphine. Me voici donc de retour au milieu
-      des étudiants à 38 ans. Je me suis sentie vieille 👵🏻
+      Les locaux sont dans la FAC de Dauphine. Me voici donc de retour au milieu des étudiants à 38
+      ans. Je me suis sentie vieille 👵🏻
     </Text>
     <Text>
-      Et on a pu profiter du resto U au tarif étudiant. Ce n’est pas rien en
-      termes de budget global.
+      Et on a pu profiter du resto U au tarif étudiant. Ce n’est pas rien en termes de budget
+      global.
     </Text>
   </SlideNote>
 );

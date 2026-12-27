@@ -1,8 +1,4 @@
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { type Tile, Tiles } from '../../../components/tiles';
 
@@ -14,11 +10,7 @@ const data = [
 ] satisfies Tile[];
 
 export const content = (
-  <SlideContent
-    type={SlideContentTypes.titleWithContent}
-    title="MoSCoW"
-    alignContent="flex-start"
-  >
+  <SlideContent type={SlideContentTypes.titleWithContent} title="MoSCoW" alignContent="flex-start">
     <Tiles data={data} />
   </SlideContent>
 );

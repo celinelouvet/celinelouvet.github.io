@@ -1,11 +1,7 @@
 import { List, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -35,8 +31,8 @@ export const content = (
     </List.Root>
 
     <Text paddingLeft="brand.300">
-      Google Analytics, SEO, prerendering, événements Facebook, événements
-      LinkedIn, événements Segment, Zapier, Prefinery, Draft, etc.
+      Google Analytics, SEO, prerendering, événements Facebook, événements LinkedIn, événements
+      Segment, Zapier, Prefinery, Draft, etc.
     </Text>
   </SlideContent>
 );
@@ -46,8 +42,8 @@ export const note = (
     <Text>Et ça va nous amener à mi-mars 2018.</Text>
     <Text>Je ne vous fais pas la liste détaillée.</Text>
     <Text>
-      Si on essayait de représenter le temps que j’ai passé sur ces
-      fonctionnalités, ça ressemblerait à ça.
+      Si on essayait de représenter le temps que j’ai passé sur ces fonctionnalités, ça
+      ressemblerait à ça.
     </Text>
   </SlideNote>
 );

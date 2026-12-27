@@ -22,9 +22,7 @@ const listBySurveyId = async (surveyId: string) => {
     const [data] = await datastore.runQuery(query);
     const results = asSurveyResults(data);
 
-    console.log(
-      `[${KIND}] Found ${results.length} results for surveyId "${surveyId}"`,
-    );
+    console.log(`[${KIND}] Found ${results.length} results for surveyId "${surveyId}"`);
 
     return results;
   } catch (error) {

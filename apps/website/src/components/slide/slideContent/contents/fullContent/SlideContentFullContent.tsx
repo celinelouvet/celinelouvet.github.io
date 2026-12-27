@@ -10,8 +10,7 @@ export const SlideContentFullContent: React.FC<SlideContentFullContentProps> =
   function SlideContentFullContent(props) {
     const { colormode = colorMode.light, children, ...restProps } = props;
 
-    const backgroundColor =
-      colormode === colorMode.light ? 'brand.900' : 'brand.300';
+    const backgroundColor = colormode === colorMode.light ? 'brand.900' : 'brand.300';
     const color = colormode === colorMode.light ? 'brand.100' : 'brand.900';
 
     return (

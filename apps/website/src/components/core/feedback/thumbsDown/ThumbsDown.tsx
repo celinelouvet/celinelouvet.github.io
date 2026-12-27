@@ -1,9 +1,4 @@
-import {
-  Alert,
-  type SlotRecipeProps,
-  Stack,
-  useSlotRecipe,
-} from '@chakra-ui/react';
+import { Alert, type SlotRecipeProps, Stack, useSlotRecipe } from '@chakra-ui/react';
 import * as React from 'react';
 import { FaThumbsDown } from 'react-icons/fa';
 
@@ -12,8 +7,7 @@ type ThumbsDownVariantProps = SlotRecipeProps<'thumbsDown'> & {
 };
 
 export interface ThumbsDownProps
-  extends Alert.RootProps,
-    React.PropsWithChildren<ThumbsDownVariantProps> {}
+  extends Alert.RootProps, React.PropsWithChildren<ThumbsDownVariantProps> {}
 
 export const ThumbsDown = React.forwardRef<HTMLDivElement, ThumbsDownProps>(
   function ThumbsDown(props, ref) {
@@ -27,9 +21,7 @@ export const ThumbsDown = React.forwardRef<HTMLDivElement, ThumbsDownProps>(
         <Alert.Indicator css={styles.indicator} as={FaThumbsDown} />
         <Stack width="100%" height="100%">
           {title ? <Alert.Title css={styles.title}>{title}</Alert.Title> : null}
-          <Alert.Description css={styles.description}>
-            {children}
-          </Alert.Description>
+          <Alert.Description css={styles.description}>{children}</Alert.Description>
         </Stack>
       </Alert.Root>
     );

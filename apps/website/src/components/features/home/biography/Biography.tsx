@@ -9,9 +9,7 @@ export type BiographyProps = {
   biographies: string[];
 };
 
-export const Biography: React.FC<BiographyProps> = function Biography({
-  biographies,
-}) {
+export const Biography: React.FC<BiographyProps> = function Biography({ biographies }) {
   const { t } = useTranslation('home', { keyPrefix: 'biography' });
   const { log } = useLogger();
 
@@ -26,11 +24,7 @@ export const Biography: React.FC<BiographyProps> = function Biography({
       </Box>
 
       <Center>
-        <Link.Internal
-          to="/resume"
-          variant="underline"
-          onClick={() => log('See full resume')}
-        >
+        <Link.Internal to="/resume" variant="underline" onClick={() => log('See full resume')}>
           {t('seeDetails')}
         </Link.Internal>
       </Center>

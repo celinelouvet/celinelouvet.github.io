@@ -2,11 +2,7 @@ import { Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { ThumbsUp } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -38,8 +34,7 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Ce qui va me permettre de profiter de crédits gratuits pour toute la durée
-      du projet.
+      Ce qui va me permettre de profiter de crédits gratuits pour toute la durée du projet.
     </Text>
   </SlideNote>
 );

@@ -1,11 +1,7 @@
 import { HStack, Stack, Text } from '@chakra-ui/react';
 
 import { H3Heading } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 import { ProgressiveList } from 'src/components/slideDecks/components';
 
 const items = [
@@ -34,9 +30,7 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    <Text>
-      Suite à quelque chose de plus critique, une fuite d’identifiants.
-    </Text>
+    <Text>Suite à quelque chose de plus critique, une fuite d’identifiants.</Text>
   </SlideNote>
 );
 

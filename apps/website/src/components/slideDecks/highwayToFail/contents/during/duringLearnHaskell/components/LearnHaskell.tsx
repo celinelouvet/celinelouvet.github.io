@@ -17,10 +17,7 @@ export const LearnHaskell: React.FC = () => (
         width="1"
         height="1"
       >
-        <use
-          xlinkHref="#LearnHaskellImage"
-          transform="scale(0.00166667 0.00201613)"
-        />
+        <use xlinkHref="#LearnHaskellImage" transform="scale(0.00166667 0.00201613)" />
       </pattern>
       <image
         id="LearnHaskellImage"

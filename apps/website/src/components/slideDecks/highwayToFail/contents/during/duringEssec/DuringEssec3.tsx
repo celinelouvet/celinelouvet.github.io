@@ -3,11 +3,7 @@ import * as React from 'react';
 import { BsArrowReturnRight } from 'react-icons/bs';
 
 import { ThumbsUp } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -37,9 +33,7 @@ export const content = (
         </Flex>
       </Box>
       <Box>
-        <ThumbsUp variant="slide">
-          Accès à des formations entreprenariat
-        </ThumbsUp>
+        <ThumbsUp variant="slide">Accès à des formations entreprenariat</ThumbsUp>
       </Box>
     </Stack>
   </SlideContent>
@@ -48,13 +42,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>J’aime beaucoup.</Text>
-    <Text>
-      Je ne connais rien à l’entreprenariat, au marketing, aux levées de fonds.
-    </Text>
-    <Text>
-      Ces formations vont être l’occasion pour moi d’apprendre énormément sur
-      ces sujets.
-    </Text>
+    <Text>Je ne connais rien à l’entreprenariat, au marketing, aux levées de fonds.</Text>
+    <Text>Ces formations vont être l’occasion pour moi d’apprendre énormément sur ces sujets.</Text>
   </SlideNote>
 );
 

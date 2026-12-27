@@ -1,10 +1,6 @@
 import { Text } from '@chakra-ui/react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 import { Tiles } from 'src/components/slideDecks/components';
 
 const items = [

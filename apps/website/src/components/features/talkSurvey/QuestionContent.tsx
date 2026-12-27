@@ -14,30 +14,32 @@ type QuestionContentProps = {
   onSubmit: () => void;
 };
 
-export const QuestionContent: React.FC<QuestionContentProps> =
-  function QuestionContent({ id, question, onAnswer, onSubmit }) {
-    const { type } = question;
+export const QuestionContent: React.FC<QuestionContentProps> = function QuestionContent({
+  id,
+  question,
+  onAnswer,
+  onSubmit,
+}) {
+  const { type } = question;
 
-    switch (type) {
-      case 'choice':
-        return (
-          <SurveyPollChoiceQuestion
-            question={question}
-            onAnswer={(value: string, next: string, oldNext?: string) =>
-              onAnswer(id, value, next, oldNext)
-            }
-          />
-        );
-      case 'text':
-        return (
-          <SurveyPollTextQuestion
-            question={question}
-            onAnswer={(value: string, next: string) =>
-              onAnswer(id, value, next)
-            }
-          />
-        );
-      case 'submit':
-        return <SurveyPollSubmit onSubmit={onSubmit} />;
-    }
-  };
+  switch (type) {
+    case 'choice':
+      return (
+        <SurveyPollChoiceQuestion
+          question={question}
+          onAnswer={(value: string, next: string, oldNext?: string) =>
+            onAnswer(id, value, next, oldNext)
+          }
+        />
+      );
+    case 'text':
+      return (
+        <SurveyPollTextQuestion
+          question={question}
+          onAnswer={(value: string, next: string) => onAnswer(id, value, next)}
+        />
+      );
+    case 'submit':
+      return <SurveyPollSubmit onSubmit={onSubmit} />;
+  }
+};

@@ -2,11 +2,7 @@ import { Box, Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { ThumbsUp } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -30,9 +26,7 @@ export const content = (
   >
     <Stack width="100%" gap="brand.100">
       <Box>
-        <ThumbsUp variant="slide">
-          Ils apportent l’idée, ça me paraît OK.
-        </ThumbsUp>
+        <ThumbsUp variant="slide">Ils apportent l’idée, ça me paraît OK.</ThumbsUp>
       </Box>
     </Stack>
   </SlideContent>

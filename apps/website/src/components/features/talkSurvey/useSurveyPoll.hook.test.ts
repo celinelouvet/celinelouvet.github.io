@@ -8,8 +8,7 @@ import { survey as highwayToFailSurvey } from 'src/data/talks/highwayToFail/surv
 
 import { type SurveyAnswer, useSurveyPoll } from './useSurveyPoll.hook';
 
-const renderSurveyPoll = () =>
-  renderHook(() => useSurveyPoll('highway_to_fail', 'lyoncraft_2024'));
+const renderSurveyPoll = () => renderHook(() => useSurveyPoll('highway_to_fail', 'lyoncraft_2024'));
 
 const renderSurveyPollFor = (conventionId?: string) =>
   renderHook((props) => useSurveyPoll('highway_to_fail', props.conventionId), {
@@ -18,10 +17,7 @@ const renderSurveyPollFor = (conventionId?: string) =>
 
 const answersOf = (survey: Map<string, SurveyAnswer>) =>
   Object.fromEntries(
-    [...survey.entries()].map(([id, { answer, shown }]) => [
-      id,
-      { answer, shown },
-    ]),
+    [...survey.entries()].map(([id, { answer, shown }]) => [id, { answer, shown }]),
   );
 
 afterEach(() => {

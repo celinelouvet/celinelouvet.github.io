@@ -443,13 +443,7 @@ export const Commits: React.FC = () => (
       fill="#1F435A"
       stroke="#D5E5F0"
     />
-    <circle
-      cx="459"
-      cy="301"
-      r="1"
-      transform="rotate(-90 459 301)"
-      fill="#1F435A"
-    />
+    <circle cx="459" cy="301" r="1" transform="rotate(-90 459 301)" fill="#1F435A" />
     <circle
       cx="539"
       cy="301"
@@ -650,13 +644,7 @@ export const Commits: React.FC = () => (
       fill="#1F435A"
       stroke="#F3F8FB"
     />
-    <circle
-      cx="938"
-      cy="402"
-      r="1"
-      transform="rotate(-90 938 402)"
-      fill="#1F435A"
-    />
+    <circle cx="938" cy="402" r="1" transform="rotate(-90 938 402)" fill="#1F435A" />
     <circle
       cx="859"
       cy="401"
@@ -737,20 +725,8 @@ export const Commits: React.FC = () => (
       fill="#1F435A"
       stroke="#F3F8FB"
     />
-    <circle
-      cx="379"
-      cy="501"
-      r="2"
-      transform="rotate(-90 379 501)"
-      fill="#1F435A"
-    />
-    <circle
-      cx="499"
-      cy="501"
-      r="2"
-      transform="rotate(-90 499 501)"
-      fill="#1F435A"
-    />
+    <circle cx="379" cy="501" r="2" transform="rotate(-90 379 501)" fill="#1F435A" />
+    <circle cx="499" cy="501" r="2" transform="rotate(-90 499 501)" fill="#1F435A" />
     <circle
       cx="539"
       cy="501"
@@ -983,13 +959,7 @@ export const Commits: React.FC = () => (
       fill="#1F435A"
       stroke="#F3F8FB"
     />
-    <circle
-      cx="619"
-      cy="702"
-      r="1"
-      transform="rotate(-90 619 702)"
-      fill="#1F435A"
-    />
+    <circle cx="619" cy="702" r="1" transform="rotate(-90 619 702)" fill="#1F435A" />
     <circle
       cx="659"
       cy="701"

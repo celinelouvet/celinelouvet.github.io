@@ -1,11 +1,7 @@
 import { List, Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -38,8 +34,8 @@ export const note = (
   <SlideNote>
     <Text>Au delà de la blague,</Text>
     <Text>
-      Je poserai nettement plus de questions lors de la rencontre de façon à les
-      challenger sur l’idée et ses limites.
+      Je poserai nettement plus de questions lors de la rencontre de façon à les challenger sur
+      l’idée et ses limites.
     </Text>
   </SlideNote>
 );

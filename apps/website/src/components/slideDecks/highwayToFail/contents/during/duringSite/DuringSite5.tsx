@@ -2,11 +2,7 @@ import { Box, List, Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { ThumbsUp } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -50,8 +46,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Avantage important, le système de quota de Firebase et notre utilisation
-      fait que c’est gratuit pour le moment.
+      Avantage important, le système de quota de Firebase et notre utilisation fait que c’est
+      gratuit pour le moment.
     </Text>
     <Text>Parfait.</Text>
   </SlideNote>

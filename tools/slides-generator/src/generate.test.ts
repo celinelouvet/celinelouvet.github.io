@@ -15,8 +15,8 @@ const PAGE_WITH_RESUME_PRINT_STYLESHEET = `<!doctype html><html><head><title>Dec
 </style></head><body><section></section><section></section></body></html>`;
 
 function mediaBoxes(pdf: Buffer): number[][] {
-  return [...pdf.toString('latin1').matchAll(/\/MediaBox\s*\[([^\]]+)\]/g)].map(
-    ([, box]) => (box ?? '').trim().split(/\s+/).map(Number),
+  return [...pdf.toString('latin1').matchAll(/\/MediaBox\s*\[([^\]]+)\]/g)].map(([, box]) =>
+    (box ?? '').trim().split(/\s+/).map(Number),
   );
 }
 
@@ -59,9 +59,6 @@ describe('printPdf', () => {
     const unreachableUrl = `http://localhost:${(closedServer.address() as AddressInfo).port}`;
     closedServer.close();
 
-    await assert.rejects(
-      printPdf(unreachableUrl, 'deck', outFolder),
-      /ERR_CONNECTION_REFUSED/,
-    );
+    await assert.rejects(printPdf(unreachableUrl, 'deck', outFolder), /ERR_CONNECTION_REFUSED/);
   });
 });

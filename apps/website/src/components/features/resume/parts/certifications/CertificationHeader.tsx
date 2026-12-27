@@ -10,11 +10,7 @@ export const CertificationHeader: React.FC<{
   return (
     <Flex alignItems="baseline" gap="2">
       <H3Heading>{certification.topic}</H3Heading>
-      <DateFormatter
-        type="date"
-        when={certification.when}
-        dateFormat="MMM yyyy"
-      />
+      <DateFormatter type="date" when={certification.when} dateFormat="MMM yyyy" />
     </Flex>
   );
 };

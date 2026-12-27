@@ -130,12 +130,7 @@ const experiences = {
         technos: [
           {
             type: 'GCP',
-            technos: [
-              'AppEngine',
-              'Datastore',
-              'FileStorage',
-              'Compute Engine',
-            ],
+            technos: ['AppEngine', 'Datastore', 'FileStorage', 'Compute Engine'],
           },
         ],
       },
@@ -152,13 +147,7 @@ const experiences = {
       },
       {
         type: 'Backend',
-        technos: [
-          'Node',
-          'Typescript',
-          'REST',
-          'Express',
-          'GraphQL (Apollo Server)',
-        ],
+        technos: ['Node', 'Typescript', 'REST', 'Express', 'GraphQL (Apollo Server)'],
       },
     ],
   },
@@ -257,14 +246,7 @@ const experiences = {
       { type: 'Socle technique', technos: ['JEE5', 'Tomcat'] },
       {
         type: 'POC Liferay',
-        technos: [
-          'Liferay 6.1',
-          'HTML5',
-          'Javascript',
-          'JQuery',
-          'Twitter Bootstrap',
-          'JEE5',
-        ],
+        technos: ['Liferay 6.1', 'HTML5', 'Javascript', 'JQuery', 'Twitter Bootstrap', 'JEE5'],
       },
       {
         type: 'IHM admin',
@@ -289,10 +271,7 @@ const experiences = {
     stacks: [
       {
         type: '',
-        technos: [
-          'GWT2.3',
-          { type: 'GCP', technos: ['AppEngine', 'Datastore'] },
-        ],
+        technos: ['GWT2.3', { type: 'GCP', technos: ['AppEngine', 'Datastore'] }],
       },
     ],
   },
@@ -354,10 +333,7 @@ const experiences = {
       },
     ],
   },
-} satisfies Record<
-  string,
-  Omit<Experience, 'role' | 'descriptions' | 'projects' | 'tasks'>
->;
+} satisfies Record<string, Omit<Experience, 'role' | 'descriptions' | 'projects' | 'tasks'>>;
 
 export const experiences_fr = [
   // Shine
@@ -373,8 +349,7 @@ export const experiences_fr = [
     projects: [
       {
         name: 'Team User Success',
-        description:
-          'Mise en place de solutions pour rendre le support client plus efficace.',
+        description: 'Mise en place de solutions pour rendre le support client plus efficace.',
       },
       {
         name: 'Team Core Banking',
@@ -503,9 +478,7 @@ export const experiences_fr = [
       {
         ...experiences.freelance_foncia_stark,
         role: 'Back‑end developer',
-        descriptions: [
-          'Développeuse backend sur des traitements asynchrones récurrents.',
-        ],
+        descriptions: ['Développeuse backend sur des traitements asynchrones récurrents.'],
         projects: [
           {
             name: 'Foncia Stark',
@@ -528,31 +501,22 @@ export const experiences_fr = [
     projects: [
       {
         name: 'Vitrine',
-        description:
-          'Site B2B de présentation du produit à destination des commerçants',
+        description: 'Site B2B de présentation du produit à destination des commerçants',
       },
       {
         name: 'Solution',
-        description:
-          'Application web B2C pour visualiser les avis déposés et en ajouter',
+        description: 'Application web B2C pour visualiser les avis déposés et en ajouter',
       },
       {
         name: 'AddOn Prestashop',
-        description:
-          'AddOn permettant à un commerçant d’afficher et administrer les avis reçus',
+        description: 'AddOn permettant à un commerçant d’afficher et administrer les avis reçus',
       },
     ],
     stacks: [
       { type: 'Vitrine', technos: ['VueJS', 'Firebase'] },
       {
         type: 'Solution',
-        technos: [
-          'VueJS',
-          'Haskell',
-          'PostgreSQL',
-          'Clever Cloud',
-          'SendInBlue',
-        ],
+        technos: ['VueJS', 'Haskell', 'PostgreSQL', 'Clever Cloud', 'SendInBlue'],
       },
       { type: 'AddOn Prestashop', technos: ['PHP', 'Prestashop 1.6.x'] },
     ],
@@ -651,8 +615,7 @@ export const experiences_fr = [
         projects: [
           {
             name: 'Roadmap',
-            description:
-              'Outil de suivi de la progression de la maturité des processus',
+            description: 'Outil de suivi de la progression de la maturité des processus',
           },
           {
             name: 'ISPM',
@@ -664,8 +627,7 @@ export const experiences_fr = [
           },
           {
             name: 'Newscenter',
-            description:
-              'Outil de publication de news à destination des employés',
+            description: 'Outil de publication de news à destination des employés',
           },
           {
             name: 'QnP',
@@ -678,13 +640,11 @@ export const experiences_fr = [
           },
           {
             name: 'Organization Search',
-            description:
-              'Outil de recherche des informations d’organisation Valeo',
+            description: 'Outil de recherche des informations d’organisation Valeo',
           },
           {
             name: 'Roles Search',
-            description:
-              'Outil de recherche des personnes ayant un rôle spécifique',
+            description: 'Outil de recherche des personnes ayant un rôle spécifique',
           },
         ],
       },
@@ -771,14 +731,7 @@ export const experiences_fr = [
         stacks: [
           {
             type: 'BACARDI',
-            technos: [
-              'Java JEE 6',
-              'Oracle 10g',
-              'Sybase',
-              'PL/SQL',
-              'Scripts',
-              'ClearCase',
-            ],
+            technos: ['Java JEE 6', 'Oracle 10g', 'Sybase', 'PL/SQL', 'Scripts', 'ClearCase'],
           },
           {
             type: 'Autres',
@@ -797,8 +750,7 @@ export const experiences_fr = [
         projects: [
           {
             name: 'EPROM',
-            description:
-              'Application Back‑Office servant de référentiel des produits dérivés',
+            description: 'Application Back‑Office servant de référentiel des produits dérivés',
           },
         ],
       },
@@ -821,8 +773,7 @@ export const experiences_fr = [
         projects: [
           {
             name: 'Gestion du Client',
-            description:
-              'Système de gestion des dossiers mobiles des clients (Forfaits, options…)',
+            description: 'Système de gestion des dossiers mobiles des clients (Forfaits, options…)',
           },
         ],
       },
@@ -861,8 +812,7 @@ export const experiences_en = [
     projects: [
       {
         name: 'Team User Success',
-        description:
-          'Implementation of solutions to make customer support more efficient.',
+        description: 'Implementation of solutions to make customer support more efficient.',
       },
       {
         name: 'Team Core Banking',
@@ -986,9 +936,7 @@ export const experiences_en = [
       {
         ...experiences.freelance_foncia_stark,
         role: 'Backend developer',
-        descriptions: [
-          'Backend developer on recurring asynchronous processes.',
-        ],
+        descriptions: ['Backend developer on recurring asynchronous processes.'],
         projects: [
           {
             name: 'Foncia Stark',
@@ -1011,8 +959,7 @@ export const experiences_en = [
     projects: [
       {
         name: 'Showcase site',
-        description:
-          'B2B site dedicated to showcasing the product to the retailers',
+        description: 'B2B site dedicated to showcasing the product to the retailers',
       },
       {
         name: 'Solution',
@@ -1029,13 +976,7 @@ export const experiences_en = [
       { type: 'Showcase site', technos: ['VueJS', 'Firebase'] },
       {
         type: 'Solution',
-        technos: [
-          'VueJS',
-          'Haskell',
-          'PostgreSQL',
-          'Clever Cloud',
-          'SendInBlue',
-        ],
+        technos: ['VueJS', 'Haskell', 'PostgreSQL', 'Clever Cloud', 'SendInBlue'],
       },
       { type: 'AddOn Prestashop', technos: ['PHP', 'Prestashop 1.6.x'] },
     ],
@@ -1052,8 +993,7 @@ export const experiences_en = [
     projects: [
       {
         name: 'Captain contrat',
-        description:
-          'B2C site dedicated to creating legal documents with forms help',
+        description: 'B2C site dedicated to creating legal documents with forms help',
       },
     ],
     stacks: [
@@ -1114,13 +1054,11 @@ export const experiences_en = [
           },
           {
             name: 'Goals',
-            description:
-              'B2B web application dedicated to manage and follow all budget forecasts',
+            description: 'B2B web application dedicated to manage and follow all budget forecasts',
           },
           {
             name: 'CMS',
-            description:
-              'B2B web application dedicated to respond to calls to tenders',
+            description: 'B2B web application dedicated to respond to calls to tenders',
           },
         ],
       },
@@ -1169,13 +1107,11 @@ export const experiences_en = [
           },
           {
             name: 'Organization Search',
-            description:
-              'Microservice dedicated to search for Valeo organization informations',
+            description: 'Microservice dedicated to search for Valeo organization informations',
           },
           {
             name: 'Roles Search',
-            description:
-              'Microservice dedicated to search for employees with a specific role',
+            description: 'Microservice dedicated to search for employees with a specific role',
           },
         ],
       },
@@ -1260,14 +1196,7 @@ export const experiences_en = [
         stacks: [
           {
             type: 'BACARDI',
-            technos: [
-              'Java JEE 6',
-              'Oracle 10g',
-              'Sybase',
-              'PL/SQL',
-              'Scripts',
-              'ClearCase',
-            ],
+            technos: ['Java JEE 6', 'Oracle 10g', 'Sybase', 'PL/SQL', 'Scripts', 'ClearCase'],
           },
           {
             type: 'Others',
@@ -1324,9 +1253,7 @@ export const experiences_en = [
       {
         ...experiences.altran_france_telecom,
         role: 'QA engineer',
-        descriptions: [
-          'For the merger between Wanadoo and Orange. Functional testing.',
-        ],
+        descriptions: ['For the merger between Wanadoo and Orange. Functional testing.'],
         projects: [
           {
             name: 'Gestion du Client',

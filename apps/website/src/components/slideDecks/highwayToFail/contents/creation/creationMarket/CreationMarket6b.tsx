@@ -1,11 +1,7 @@
 import { Stack, Text, chakra } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -39,9 +35,9 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Déjà, qu’est-ce que le MVP ? C’est le minimum viable product, c’est-à-dire
-      la version du produit qui demande le minimum de fonctionnalités pour
-      obtenir le maximim de feedbacks des clients.
+      Déjà, qu’est-ce que le MVP ? C’est le minimum viable product, c’est-à-dire la version du
+      produit qui demande le minimum de fonctionnalités pour obtenir le maximim de feedbacks des
+      clients.
     </Text>
     <Text></Text>
   </SlideNote>

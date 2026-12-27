@@ -67,9 +67,7 @@ export const Line: React.FC<Item> = ({
       borderRightRadius="md"
       justifyContent="center"
     >
-      <chakra.span opacity={shown.includes('priority') ? 1 : 0}>
-        {priority}
-      </chakra.span>
+      <chakra.span opacity={shown.includes('priority') ? 1 : 0}>{priority}</chakra.span>
     </GridItem>
   </>
 );

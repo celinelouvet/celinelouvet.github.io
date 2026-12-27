@@ -1,11 +1,7 @@
 import { Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -33,8 +29,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Par contre, ça a été l’occasion de découvrir un truc qui m’est toujours
-      utile aujourd’hui, le Type Driven Development.
+      Par contre, ça a été l’occasion de découvrir un truc qui m’est toujours utile aujourd’hui, le
+      Type Driven Development.
     </Text>
     <Text>En quoi ça consiste ?</Text>
   </SlideNote>

@@ -1,11 +1,7 @@
 import { Grid, GridItem, HStack, List, Text, chakra } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -97,8 +93,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Il en est ressorti qu’il y avait déjà de nombreux concurrents, dont parmi
-      les plus connus actuellement, Avis vérifiés, Trustpilot et Yotpo.
+      Il en est ressorti qu’il y avait déjà de nombreux concurrents, dont parmi les plus connus
+      actuellement, Avis vérifiés, Trustpilot et Yotpo.
     </Text>
   </SlideNote>
 );

@@ -27,9 +27,7 @@ export const PodcastList: React.FC<PodcastListProps> = function PodcastList({
     return null;
   }
 
-  const sortedPodcasts = [...podcasts].sort((p1, p2) =>
-    compareDesc(p1.when, p2.when),
-  );
+  const sortedPodcasts = [...podcasts].sort((p1, p2) => compareDesc(p1.when, p2.when));
 
   return (
     <Box>
@@ -41,11 +39,7 @@ export const PodcastList: React.FC<PodcastListProps> = function PodcastList({
         ))}
 
         <Center>
-          <Link.Internal
-            variant="underline"
-            to="/talks"
-            onClick={() => log('See podcasts')}
-          >
+          <Link.Internal variant="underline" to="/talks" onClick={() => log('See podcasts')}>
             {t('seeAll')}
           </Link.Internal>
         </Center>

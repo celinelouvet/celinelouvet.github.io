@@ -16,12 +16,7 @@ type SurveyResultsChoiceProps = {
 };
 
 export const SurveyResultsChoice: React.FC<SurveyResultsChoiceProps> =
-  function SurveyResultsChoice({
-    question,
-    results,
-    currentIndex,
-    questionCount,
-  }) {
+  function SurveyResultsChoice({ question, results, currentIndex, questionCount }) {
     const { t } = useTranslation('components', { keyPrefix: 'survey' });
 
     const { total } = useQuestionResults(question, results);
@@ -40,12 +35,7 @@ export const SurveyResultsChoice: React.FC<SurveyResultsChoiceProps> =
             <SurveyResultsPie question={question} results={results} />
           </Box>
 
-          <Stack
-            width="45%"
-            height="100%"
-            justifyContent="center"
-            gap="brand.200"
-          >
+          <Stack width="45%" height="100%" justifyContent="center" gap="brand.200">
             <Flex flexDirection="row" gap="brand.100" fontSize="brand.125">
               <Text fontWeight="700">{t('allVotes')}</Text>
               <Text>{total}</Text>

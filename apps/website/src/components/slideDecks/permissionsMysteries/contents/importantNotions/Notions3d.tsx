@@ -1,11 +1,7 @@
 import { HStack, Stack, Text } from '@chakra-ui/react';
 
 import { H3Heading } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 import { ProgressiveList } from 'src/components/slideDecks/components';
 
 const examples = [
@@ -34,8 +30,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Quand on fait de la délégation d’identité, avec un `su` ou `sudo`. On va
-      pouvoir prendre l’identité d’un autre utilisateur.
+      Quand on fait de la délégation d’identité, avec un `su` ou `sudo`. On va pouvoir prendre
+      l’identité d’un autre utilisateur.
     </Text>
   </SlideNote>
 );

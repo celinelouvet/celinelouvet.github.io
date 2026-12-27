@@ -5,8 +5,7 @@ import { BsFileEarmarkPdfFill } from 'react-icons/bs';
 import { Link, Tooltip } from 'src/components/core';
 import { useLogger } from 'src/hooks';
 
-const root =
-  'https://storage.googleapis.com/celinelouvet-cv.appspot.com/resume';
+const root = 'https://storage.googleapis.com/celinelouvet-cv.appspot.com/resume';
 
 export const PdfDownloader: React.FC = function PdfDownloader() {
   const { log } = useLogger();

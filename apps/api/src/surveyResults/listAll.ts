@@ -10,9 +10,7 @@ const listAll = async () => {
   try {
     const datastore = new Datastore();
 
-    const query = datastore
-      .createQuery(KIND)
-      .filter('version', process.env.VERSION_NAME);
+    const query = datastore.createQuery(KIND).filter('version', process.env.VERSION_NAME);
 
     const [data] = await datastore.runQuery(query);
     const results = asSurveyResults(data);

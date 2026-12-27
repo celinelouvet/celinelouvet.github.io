@@ -1,10 +1,6 @@
 import { Text } from '@chakra-ui/react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { type Tile, Tiles } from '../../../components/tiles';
 
@@ -26,9 +22,7 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    <Text>
-      Si on prend le point de vue des décideurs, il y a souvent ces 3 critères.
-    </Text>
+    <Text>Si on prend le point de vue des décideurs, il y a souvent ces 3 critères.</Text>
   </SlideNote>
 );
 

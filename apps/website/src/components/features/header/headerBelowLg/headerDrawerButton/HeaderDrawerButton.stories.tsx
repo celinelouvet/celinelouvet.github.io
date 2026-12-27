@@ -22,9 +22,7 @@ export const MenuButton: Story = {
   render: () => (
     <Stack gap="8">
       <HeaderDrawerButtonComponent section={{ to: '/', slug: 'home' }} />
-      <HeaderDrawerButtonComponent
-        section={{ to: '/resume', slug: 'resume' }}
-      />
+      <HeaderDrawerButtonComponent section={{ to: '/resume', slug: 'resume' }} />
     </Stack>
   ),
   globals: { viewport: { value: 'mobile2' } },

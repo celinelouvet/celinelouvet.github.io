@@ -2,11 +2,7 @@ import { Box, HStack, Icon, Stack, Text } from '@chakra-ui/react';
 import { TbArrowBigRightFilled } from 'react-icons/tb';
 
 import { H3Heading } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 import { ProgressiveList } from 'src/components/slideDecks/components';
 
 const decisions = [
@@ -25,13 +21,7 @@ export const content = (
     title="Décision & Exécution"
     alignContent="flex-start"
   >
-    <HStack
-      gap="brand.200"
-      width="100%"
-      height="100%"
-      alignItems="flex-start"
-      opacity={0}
-    >
+    <HStack gap="brand.200" width="100%" height="100%" alignItems="flex-start" opacity={0}>
       <Stack flex="2" gap="brand.100">
         <H3Heading variant="slide">Décision</H3Heading>
         <Stack gap="brand.100" marginLeft="brand.100">

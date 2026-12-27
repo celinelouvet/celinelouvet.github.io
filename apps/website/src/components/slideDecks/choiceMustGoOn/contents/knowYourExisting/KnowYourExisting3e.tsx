@@ -1,10 +1,6 @@
 import { Stack, Text } from '@chakra-ui/react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { ProgressiveList } from '../../../components/progressiveList';
 
@@ -22,8 +18,8 @@ export const content = (
   >
     <Stack gap="brand.100" height="100%" width="100%">
       <Text>
-        Liste des technos (ou méthodes) qui sont utilisées (ou ont été
-        utilisées) avec leur niveau de maîtrise.
+        Liste des technos (ou méthodes) qui sont utilisées (ou ont été utilisées) avec leur niveau
+        de maîtrise.
       </Text>
       <ProgressiveList items={items} />
     </Stack>

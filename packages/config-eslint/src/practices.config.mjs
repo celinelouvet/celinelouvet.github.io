@@ -62,8 +62,7 @@ const websiteSyntaxRules = [
     message: `Write \`FC\` components as named functions: \`= function X() {}\`. ${see('website/feature-component-named-function')}`,
   },
   {
-    selector:
-      'VariableDeclarator[id.name=/^use[A-Z]/] > ArrowFunctionExpression.init',
+    selector: 'VariableDeclarator[id.name=/^use[A-Z]/] > ArrowFunctionExpression.init',
     message: `Declare hooks with \`export function useX()\`. ${see('website/hook-function-declaration')}`,
   },
   restSelector,

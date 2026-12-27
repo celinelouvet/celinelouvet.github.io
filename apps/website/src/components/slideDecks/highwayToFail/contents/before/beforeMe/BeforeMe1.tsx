@@ -1,10 +1,6 @@
 import { Box, List, Stack, Text } from '@chakra-ui/react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { VerticalTimelineBefore } from '../components';
 
@@ -28,12 +24,8 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    <Text>
-      Je vais commencer par mon historique, car il va avoir un impact.
-    </Text>
-    <Text>
-      J’étais en couple, avec un enfant et un crédit bancaire à rembourser.
-    </Text>
+    <Text>Je vais commencer par mon historique, car il va avoir un impact.</Text>
+    <Text>J’étais en couple, avec un enfant et un crédit bancaire à rembourser.</Text>
   </SlideNote>
 );
 

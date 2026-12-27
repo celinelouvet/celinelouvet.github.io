@@ -3,11 +3,7 @@ import React, { Suspense } from 'react';
 
 import { List } from 'src/components/core';
 import { Loading } from 'src/components/features';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const Monolith2 = React.lazy(() =>
   import('./components/Monolith2').then((module) => ({

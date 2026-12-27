@@ -2,11 +2,7 @@ import { Center, Text } from '@chakra-ui/react';
 import React, { Suspense } from 'react';
 
 import { Loading } from 'src/components/features';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const AcceptedFlow1 = React.lazy(() =>
   import('./components/AcceptedFlow1').then((module) => ({
@@ -31,9 +27,7 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    <Text>
-      L’appel va donc être transmis à l’enforcer pour lister les brouillons.
-    </Text>
+    <Text>L’appel va donc être transmis à l’enforcer pour lister les brouillons.</Text>
   </SlideNote>
 );
 

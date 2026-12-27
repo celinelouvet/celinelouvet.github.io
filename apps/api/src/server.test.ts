@@ -64,9 +64,7 @@ describe('survey results', () => {
   });
 
   it('POST /survey rejects an invalid result', async () => {
-    const response = await request(app)
-      .post('/survey')
-      .send({ surveyId: 's1' });
+    const response = await request(app).post('/survey').send({ surveyId: 's1' });
 
     expect(response.status).toBe(400);
   });
@@ -78,9 +76,7 @@ describe('survey results', () => {
     );
 
     expect(response.status).toBe(200);
-    expect(response.body).toEqual(
-      expect.arrayContaining([expect.objectContaining(result)]),
-    );
+    expect(response.body).toEqual(expect.arrayContaining([expect.objectContaining(result)]));
   });
 
   it('POST /survey/update rejects a body without ids', async () => {

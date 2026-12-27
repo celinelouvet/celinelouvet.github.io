@@ -1,10 +1,6 @@
 import { Text } from '@chakra-ui/react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 import { Tiles } from 'src/components/slideDecks/components';
 
 const items = [
@@ -24,10 +20,7 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    <Text>
-      Il existe deux types d’architectures possibles pour des systèmes
-      distribués :
-    </Text>
+    <Text>Il existe deux types d’architectures possibles pour des systèmes distribués :</Text>
   </SlideNote>
 );
 

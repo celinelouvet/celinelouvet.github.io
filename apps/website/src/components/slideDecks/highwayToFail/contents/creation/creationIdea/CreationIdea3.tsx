@@ -1,11 +1,7 @@
 import { Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -35,8 +31,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      De plus, pour chaque avis laissé par un client, un micro-don est
-      enregistré pour une association.
+      De plus, pour chaque avis laissé par un client, un micro-don est enregistré pour une
+      association.
     </Text>
     <Text>Les dons seront reversés régulièrement.</Text>
   </SlideNote>

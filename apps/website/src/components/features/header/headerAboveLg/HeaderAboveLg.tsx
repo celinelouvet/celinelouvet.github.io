@@ -16,9 +16,7 @@ export const HeaderAboveLg = React.forwardRef<HTMLDivElement, BoxProps>(
           <HeaderContainer>
             <ButtonGroup gap="4">
               <For each={sections}>
-                {(section: Section) => (
-                  <HeaderButton key={section.slug} section={section} />
-                )}
+                {(section: Section) => <HeaderButton key={section.slug} section={section} />}
               </For>
             </ButtonGroup>
           </HeaderContainer>

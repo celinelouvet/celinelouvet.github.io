@@ -1,8 +1,4 @@
-import {
-  Collapsible,
-  type CollapsibleRootProps,
-  useCollapsible,
-} from '@chakra-ui/react';
+import { Collapsible, type CollapsibleRootProps, useCollapsible } from '@chakra-ui/react';
 import type * as React from 'react';
 
 import { useLogger } from 'src/hooks';

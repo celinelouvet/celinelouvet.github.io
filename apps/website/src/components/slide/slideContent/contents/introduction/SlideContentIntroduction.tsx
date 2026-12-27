@@ -5,11 +5,7 @@ import { BsArrowRight } from 'react-icons/bs';
 import { H2Heading, List, Picture } from 'src/components/core';
 import { socialIcon } from 'src/lib';
 
-import {
-  type ContentIntroduction,
-  SlideContentTypes,
-  colorMode,
-} from '../../types';
+import { type ContentIntroduction, SlideContentTypes, colorMode } from '../../types';
 import { SlideContentWith2Columns } from '../content2Columns';
 
 type SlideContentIntroductionProps = Omit<BoxProps, 'children'> &
@@ -39,12 +35,7 @@ export const SlideContentIntroduction: React.FC<SlideContentIntroductionProps> =
         {...restProps}
         type={SlideContentTypes.content2Columns}
       >
-        <Stack
-          height="100%"
-          alignItems="stretch"
-          justifyContent="center"
-          gap="brand.200"
-        >
+        <Stack height="100%" alignItems="stretch" justifyContent="center" gap="brand.200">
           <Box>
             <H2Heading variant="slide">{author}</H2Heading>
           </Box>

@@ -2,18 +2,10 @@ import { Center, HStack, Icon, Stack, Text } from '@chakra-ui/react';
 import { PiSparkleFill } from 'react-icons/pi';
 
 import { H3Heading } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
-  <SlideContent
-    type={SlideContentTypes.titleWithContent}
-    title=""
-    alignContent="flex-start"
-  >
+  <SlideContent type={SlideContentTypes.titleWithContent} title="" alignContent="flex-start">
     <HStack
       height="100%"
       width="100%"
@@ -33,9 +25,7 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    <Text>
-      Si vous devez vous rappeler d’une chose aujourd’hui, c’est celle-ci.
-    </Text>
+    <Text>Si vous devez vous rappeler d’une chose aujourd’hui, c’est celle-ci.</Text>
     <Text>Différenciez bien les 2 dans votre manière les d’implémenter.</Text>
   </SlideNote>
 );

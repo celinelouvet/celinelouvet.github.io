@@ -9,18 +9,8 @@ export const ThatsAllFolks: React.FC = () => (
     xmlns="http://www.w3.org/2000/svg"
   >
     <g clipPath="url(#clip0_160_344)">
-      <mask
-        id="mask0_160_344"
-        maskUnits="userSpaceOnUse"
-        x="1"
-        y="0"
-        width="1300"
-        height="980"
-      >
-        <path
-          d="M1300.57 0.934082H1.55334V979.949H1300.57V0.934082Z"
-          fill="white"
-        />
+      <mask id="mask0_160_344" maskUnits="userSpaceOnUse" x="1" y="0" width="1300" height="980">
+        <path d="M1300.57 0.934082H1.55334V979.949H1300.57V0.934082Z" fill="white" />
       </mask>
       <g mask="url(#mask0_160_344)">
         <path

@@ -12,10 +12,7 @@ type SurveysProps = {
   talkSubject: TalkSubject;
 };
 
-export const Surveys: React.FC<SurveysProps> = function Surveys({
-  talkSubjectId,
-  talkSubject,
-}) {
+export const Surveys: React.FC<SurveysProps> = function Surveys({ talkSubjectId, talkSubject }) {
   const { t } = useTranslation('talks', { keyPrefix: 'talk.surveys' });
 
   const talkLink = `/talks/${talkSubjectId}`;

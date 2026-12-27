@@ -22,8 +22,5 @@ const platformStack2 = {
 } satisfies Stack;
 
 export const simpleStacks = [simpleStack1, simpleStack2] satisfies Stack[];
-export const platformStacks = [
-  platformStack1,
-  platformStack2,
-] satisfies Stack[];
+export const platformStacks = [platformStack1, platformStack2] satisfies Stack[];
 export const allStacks = [...simpleStacks, ...platformStacks] satisfies Stack[];

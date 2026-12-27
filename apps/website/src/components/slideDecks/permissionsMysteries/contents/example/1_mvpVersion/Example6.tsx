@@ -3,11 +3,7 @@ import React, { Suspense } from 'react';
 
 import { List } from 'src/components/core';
 import { Loading } from 'src/components/features';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const MvpUseCase3 = React.lazy(() =>
   import('./components/MvpUseCase3').then((module) => ({
@@ -36,12 +32,9 @@ export const note = (
 
     <List.Root as="ol">
       <List.Item>
-        Marc sera administrateur et aura le droit d’utiliser l’interface
-        d’administration.
+        Marc sera administrateur et aura le droit d’utiliser l’interface d’administration.
       </List.Item>
-      <List.Item>
-        Lucie, elle n’aura que le droit d’utiliser l’interface publique.
-      </List.Item>
+      <List.Item>Lucie, elle n’aura que le droit d’utiliser l’interface publique.</List.Item>
     </List.Root>
   </SlideNote>
 );

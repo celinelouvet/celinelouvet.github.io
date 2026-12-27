@@ -1,8 +1,4 @@
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { VerticalTimelineBefore } from './components';
 
@@ -14,11 +10,7 @@ export const content = (
   />
 );
 
-export const note = (
-  <SlideNote>
-    Commençons par le contexte qui a amené à cette création.
-  </SlideNote>
-);
+export const note = <SlideNote>Commençons par le contexte qui a amené à cette création.</SlideNote>;
 
 const slide = { content, note };
 export default slide;

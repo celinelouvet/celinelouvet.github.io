@@ -23,8 +23,10 @@ export const TalkSurveyPoll = React.forwardRef<HTMLDivElement, SurveyPollProps>(
     const { log } = useLogger();
     const { t } = useTranslation('components', { keyPrefix: 'survey' });
 
-    const { surveyId, surveyPoll, surveyState, survey, setAnswer, getResults } =
-      useSurveyPoll(talkSubjectId, conventionId);
+    const { surveyId, surveyPoll, surveyState, survey, setAnswer, getResults } = useSurveyPoll(
+      talkSubjectId,
+      conventionId,
+    );
 
     if (surveyPoll === null || surveyId === null) {
       return <Box>{t('noSurvey')}</Box>;
@@ -39,8 +41,7 @@ export const TalkSurveyPoll = React.forwardRef<HTMLDivElement, SurveyPollProps>(
       }
 
       const questionTitle =
-        ('title' in questionState.question && questionState.question.title) ??
-        'unknown question';
+        ('title' in questionState.question && questionState.question.title) ?? 'unknown question';
 
       await log('Answer selected', { title, question: questionTitle });
     }

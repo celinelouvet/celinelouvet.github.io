@@ -26,10 +26,7 @@ export const QrCode: Story = {
           <Text fontWeight="700">{variant}</Text>
         </GridItem>
 
-        <GridItem
-          width="300px"
-          bgColor={variant === 'light' ? 'brand.200' : 'white'}
-        >
+        <GridItem width="300px" bgColor={variant === 'light' ? 'brand.200' : 'white'}>
           <QrCodeComponent value={value} variant={variant} padding="4" />
         </GridItem>
       </>

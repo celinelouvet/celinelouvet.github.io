@@ -1,11 +1,7 @@
 import { Center } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -30,9 +26,7 @@ export const content = (
 );
 
 export const note = (
-  <SlideNote>
-    C’est Ok de se tromper, ce qui est important c’est de revenir dessus.
-  </SlideNote>
+  <SlideNote>C’est Ok de se tromper, ce qui est important c’est de revenir dessus.</SlideNote>
 );
 
 const slide = { content, note };

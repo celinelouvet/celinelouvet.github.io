@@ -2,11 +2,7 @@ import { Box, List, Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { ThumbsDown, ThumbsUp } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -47,9 +43,7 @@ export const content = (
         <ThumbsUp variant="slide">J’avance vite.</ThumbsUp>
       </Box>
       <Box>
-        <ThumbsDown variant="slide">
-          Besoin d’avoir des connaissances en développement.
-        </ThumbsDown>
+        <ThumbsDown variant="slide">Besoin d’avoir des connaissances en développement.</ThumbsDown>
       </Box>
     </Stack>
   </SlideContent>
@@ -59,12 +53,9 @@ export const note = (
   <SlideNote>
     <Text>Et là, gros piège.</Text>
     <Text>
-      En effet, il faut avoir des connaissances en dev pour faire la moindre
-      modification dessus.
+      En effet, il faut avoir des connaissances en dev pour faire la moindre modification dessus.
     </Text>
-    <Text>
-      Corriger une typo, changer une couleur, ajouter un bouton, bref.
-    </Text>
+    <Text>Corriger une typo, changer une couleur, ajouter un bouton, bref.</Text>
     <Text>Donc ça va être à moi de les faire.</Text>
   </SlideNote>
 );

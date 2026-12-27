@@ -10,13 +10,7 @@ type SlideContentTitleWithThinColumnProps = Omit<BoxProps, 'children'> &
 
 export const SlideContentTitleWithThinColumn: React.FC<SlideContentTitleWithThinColumnProps> =
   function SlideContentTitleWithThinColumn(props) {
-    const {
-      title,
-      column1,
-      topRightCorner: topRightCornerContent,
-      children,
-      ...restProps
-    } = props;
+    const { title, column1, topRightCorner: topRightCornerContent, children, ...restProps } = props;
     const titleWithCorner = topRightCornerContent ? (
       <HStack gap="brand.100" alignItems="baseline">
         <H2Heading variant="slide" flex="1">
@@ -29,20 +23,8 @@ export const SlideContentTitleWithThinColumn: React.FC<SlideContentTitleWithThin
     );
 
     return (
-      <Box
-        width="100%"
-        height="100%"
-        backgroundColor="brand.900"
-        color="brand.100"
-        {...restProps}
-      >
-        <HStack
-          width="100%"
-          height="100%"
-          alignItems="stretch"
-          gap="0"
-          overflow="hidden"
-        >
+      <Box width="100%" height="100%" backgroundColor="brand.900" color="brand.100" {...restProps}>
+        <HStack width="100%" height="100%" alignItems="stretch" gap="0" overflow="hidden">
           <Box
             width="23%"
             height="100%"

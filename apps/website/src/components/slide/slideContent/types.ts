@@ -157,18 +157,10 @@ export type ContentSectionTitle = z.infer<typeof ContentSectionTitleSchema>;
 export type ContentSectionTitleWithThinColumn = z.infer<
   typeof ContentSectionTitleWithThinColumnSchema
 >;
-export type ContentTitleWithContent = z.infer<
-  typeof ContentTitleWithContentSchema
->;
-export type ContentTitleWith2Columns = z.infer<
-  typeof ContentTitleWith2ColumnsSchema
->;
-export type ContentTitleWithThinColumn = z.infer<
-  typeof ContentTitleWithThinColumnSchema
->;
-export type ContentTitleWithThin2Columns = z.infer<
-  typeof ContentTitleWithThin2ColumnsSchema
->;
+export type ContentTitleWithContent = z.infer<typeof ContentTitleWithContentSchema>;
+export type ContentTitleWith2Columns = z.infer<typeof ContentTitleWith2ColumnsSchema>;
+export type ContentTitleWithThinColumn = z.infer<typeof ContentTitleWithThinColumnSchema>;
+export type ContentTitleWithThin2Columns = z.infer<typeof ContentTitleWithThin2ColumnsSchema>;
 export type ContentEndTitle = z.infer<typeof ContentEndTitleSchema>;
 export type ContentPromotion = z.infer<typeof ContentPromotionSchema>;
 export type ContentAbstract = z.infer<typeof ContentAbstractSchema>;

@@ -2,11 +2,7 @@ import { Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { ThumbsDown } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -29,9 +25,7 @@ export const content = (
     topRightCorner="Mi-Décembre 2017"
   >
     <Stack height="100%" gap="brand.100">
-      <ThumbsDown variant="slide">
-        Manque de volonté de les challenger sur leur vision
-      </ThumbsDown>
+      <ThumbsDown variant="slide">Manque de volonté de les challenger sur leur vision</ThumbsDown>
       <ThumbsDown variant="slide">
         Je ne me suis pas demandée si je voulais travailler avec eux.
       </ThumbsDown>
@@ -42,8 +36,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Je voulais travailler sur l’idée, mais je ne me suis pas posée la question
-      de si je voulais travailler avec eux.
+      Je voulais travailler sur l’idée, mais je ne me suis pas posée la question de si je voulais
+      travailler avec eux.
     </Text>
   </SlideNote>
 );

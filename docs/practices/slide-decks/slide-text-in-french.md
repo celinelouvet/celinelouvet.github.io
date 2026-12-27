@@ -55,6 +55,6 @@ Flag any violations with a reference to this practice and a suggestion for how t
 
 ## Stage History
 
-| Stage    | Date       | Notes              |
-|----------|------------|--------------------|
+| Stage    | Date       | Notes               |
+| -------- | ---------- | ------------------- |
 | Standard | 2026-12-22 | Extracted from code |

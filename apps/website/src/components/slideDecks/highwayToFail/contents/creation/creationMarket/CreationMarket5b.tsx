@@ -1,11 +1,7 @@
 import { Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -37,8 +33,8 @@ export const note = (
   <SlideNote>
     <Text>Fairvioo va viser les TPE et les PME</Text>
     <Text>
-      Les concurrents fonctionnent par abonnement mensuel qui sont hors de prix
-      pour les petits commerçants.
+      Les concurrents fonctionnent par abonnement mensuel qui sont hors de prix pour les petits
+      commerçants.
     </Text>
   </SlideNote>
 );

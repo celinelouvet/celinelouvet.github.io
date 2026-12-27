@@ -1,15 +1,8 @@
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { type Tile, Tiles } from '../../../components/tiles';
 
-const data = [
-  { text: 'Méthode définie' },
-  { text: 'Moyens de mesure' },
-] satisfies Tile[];
+const data = [{ text: 'Méthode définie' }, { text: 'Moyens de mesure' }] satisfies Tile[];
 
 export const content = (
   <SlideContent

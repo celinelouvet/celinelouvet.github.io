@@ -2,11 +2,7 @@ import { Box, HStack, Icon, Stack, Text } from '@chakra-ui/react';
 import { TbArrowBigRightFilled } from 'react-icons/tb';
 
 import { H3Heading } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 import { ProgressiveList } from 'src/components/slideDecks/components';
 
 const decisions = [
@@ -50,10 +46,7 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    <Text>
-      L’exécution, qui se dit “enforcement” en anglais, sera faite par
-      l’enforcer.
-    </Text>
+    <Text>L’exécution, qui se dit “enforcement” en anglais, sera faite par l’enforcer.</Text>
     <Text>Son role sera d’appliquer la décision.</Text>
     <Text>C’est lui qui doit savoir comment la traiter.</Text>
   </SlideNote>

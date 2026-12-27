@@ -1,11 +1,7 @@
 import { Code, List, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -29,12 +25,10 @@ export const content = (
     <List.Root variant="slide">
       <List.Item>
         Syntaxe particulière (<Code variant="inlineSlide">{`->`}</Code>,{' '}
-        <Code variant="inlineSlide">{`<-`}</Code>,{' '}
-        <Code variant="inlineSlide">{`=>`}</Code>,{' '}
-        <Code variant="inlineSlide">{`>>=`}</Code>,{' '}
-        <Code variant="inlineSlide">{`<$>`}</Code>,{' '}
-        <Code variant="inlineSlide">{`:>`}</Code>,{' '}
-        <Code variant="inlineSlide">{`:<|>`}</Code>, etc.),
+        <Code variant="inlineSlide">{`<-`}</Code>, <Code variant="inlineSlide">{`=>`}</Code>,{' '}
+        <Code variant="inlineSlide">{`>>=`}</Code>, <Code variant="inlineSlide">{`<$>`}</Code>,{' '}
+        <Code variant="inlineSlide">{`:>`}</Code>, <Code variant="inlineSlide">{`:<|>`}</Code>,
+        etc.),
       </List.Item>
     </List.Root>
   </SlideContent>
@@ -43,8 +37,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Alors oui, la syntaxe est vraiment différente, avec ce que je vais appeler
-      des symboles cabalistiques.
+      Alors oui, la syntaxe est vraiment différente, avec ce que je vais appeler des symboles
+      cabalistiques.
     </Text>
   </SlideNote>
 );

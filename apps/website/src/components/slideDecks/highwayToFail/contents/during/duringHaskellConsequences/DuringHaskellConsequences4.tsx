@@ -1,11 +1,7 @@
 import { Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -35,12 +31,11 @@ export const note = (
   <SlideNote>
     <Text>Ce que j’aurais dû faire ?</Text>
     <Text>
-      La réponse est très simple : changer la stack dès que j’ai vu les
-      difficultés que j’avais.
+      La réponse est très simple : changer la stack dès que j’ai vu les difficultés que j’avais.
     </Text>
     <Text>
-      J’ai voulu mettre la charrue avant les bœufs, et j’ai ignoré le besoin de
-      productivité et les signaux de mes collègues.
+      J’ai voulu mettre la charrue avant les bœufs, et j’ai ignoré le besoin de productivité et les
+      signaux de mes collègues.
     </Text>
     <Text>On a tous le droit de se planter.</Text>
   </SlideNote>

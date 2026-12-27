@@ -1,11 +1,7 @@
 import { Center, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const TalkFairvioo2 = React.lazy(() =>
   import('./components/TalkFairvioo2').then((module) => ({
@@ -42,9 +38,8 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    En 2018 et 2019, je présente en conférence un talk « votre mission ?
-    Découvrir Haskell et le mettre en prod » en m’appuyant sur l’exemple
-    Fairvioo.
+    En 2018 et 2019, je présente en conférence un talk « votre mission ? Découvrir Haskell et le
+    mettre en prod » en m’appuyant sur l’exemple Fairvioo.
   </SlideNote>
 );
 

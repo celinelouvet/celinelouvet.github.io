@@ -2,11 +2,7 @@ import { Box, HStack, Icon, Stack, Text } from '@chakra-ui/react';
 import { TbArrowBigRightFilled } from 'react-icons/tb';
 
 import { H3Heading } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 import { ProgressiveList } from 'src/components/slideDecks/components';
 
 const decisions = [

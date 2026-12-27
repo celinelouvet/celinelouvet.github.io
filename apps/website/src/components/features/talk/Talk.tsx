@@ -13,15 +13,9 @@ type TalkProps = {
   talkSubjectId?: string | string[];
 };
 
-export const Talk: React.FC<TalkProps> = function Talk({
-  resume,
-  talkSubjectId,
-}) {
+export const Talk: React.FC<TalkProps> = function Talk({ resume, talkSubjectId }) {
   const { t } = useTranslation('talks', { keyPrefix: 'talk' });
-  const { talkSubject, talkSubjectId: subjectId } = useTalk(
-    resume,
-    talkSubjectId,
-  );
+  const { talkSubject, talkSubjectId: subjectId } = useTalk(resume, talkSubjectId);
 
   if (!talkSubject) {
     return <Text>{t('notFound')}</Text>;

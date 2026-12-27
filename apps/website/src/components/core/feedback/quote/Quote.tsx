@@ -1,9 +1,4 @@
-import {
-  Alert,
-  type SlotRecipeProps,
-  Stack,
-  useSlotRecipe,
-} from '@chakra-ui/react';
+import { Alert, type SlotRecipeProps, Stack, useSlotRecipe } from '@chakra-ui/react';
 import * as React from 'react';
 import { FaQuoteRight } from 'react-icons/fa';
 
@@ -11,27 +6,21 @@ type QuoteVariantProps = SlotRecipeProps<'quote'> & {
   title?: string;
 };
 
-export interface QuoteProps
-  extends Alert.RootProps,
-    React.PropsWithChildren<QuoteVariantProps> {}
+export interface QuoteProps extends Alert.RootProps, React.PropsWithChildren<QuoteVariantProps> {}
 
-export const Quote = React.forwardRef<HTMLDivElement, QuoteProps>(
-  function Quote(props, ref) {
-    const { title, children, ...restProps } = props;
+export const Quote = React.forwardRef<HTMLDivElement, QuoteProps>(function Quote(props, ref) {
+  const { title, children, ...restProps } = props;
 
-    const recipe = useSlotRecipe({ key: 'quote' });
-    const styles = recipe(restProps);
+  const recipe = useSlotRecipe({ key: 'quote' });
+  const styles = recipe(restProps);
 
-    return (
-      <Alert.Root status="info" css={styles.root} ref={ref} {...restProps}>
-        <Alert.Indicator css={styles.indicator} as={FaQuoteRight} />
-        <Stack width="100%" height="100%">
-          {title ? <Alert.Title css={styles.title}>{title}</Alert.Title> : null}
-          <Alert.Description css={styles.description}>
-            {children}
-          </Alert.Description>
-        </Stack>
-      </Alert.Root>
-    );
-  },
-);
+  return (
+    <Alert.Root status="info" css={styles.root} ref={ref} {...restProps}>
+      <Alert.Indicator css={styles.indicator} as={FaQuoteRight} />
+      <Stack width="100%" height="100%">
+        {title ? <Alert.Title css={styles.title}>{title}</Alert.Title> : null}
+        <Alert.Description css={styles.description}>{children}</Alert.Description>
+      </Stack>
+    </Alert.Root>
+  );
+});

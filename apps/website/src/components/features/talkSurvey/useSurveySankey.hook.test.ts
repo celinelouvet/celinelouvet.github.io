@@ -30,9 +30,7 @@ describe('useSurveySankeyData', () => {
       ),
     );
 
-    const { result } = renderHook(() =>
-      useSurveySankeyData('highway_to_fail', 'lyoncraft_2024'),
-    );
+    const { result } = renderHook(() => useSurveySankeyData('highway_to_fail', 'lyoncraft_2024'));
 
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current).toEqual({
@@ -72,10 +70,7 @@ describe('useSurveySankeyData', () => {
     const renders: { title: string; rowCount: number }[] = [];
 
     renderHook(() => {
-      const { title, data } = useSurveySankeyData(
-        'highway_to_fail',
-        'lyoncraft_2024',
-      );
+      const { title, data } = useSurveySankeyData('highway_to_fail', 'lyoncraft_2024');
       renders.push({ title, rowCount: data.length });
     });
 

@@ -6,17 +6,15 @@ import { HeaderBelowLg } from './headerBelowLg';
 
 export type HeaderProps = Omit<BoxProps, 'children'>;
 
-export const Header = React.forwardRef<HTMLDivElement, HeaderProps>(
-  function Header(props, ref) {
-    return (
-      <>
-        <Box display={{ base: 'none', lg: 'block' }} ref={ref} {...props}>
-          <HeaderAboveLg />
-        </Box>
-        <Box display={{ base: 'block', lg: 'none' }} ref={ref} {...props}>
-          <HeaderBelowLg />
-        </Box>
-      </>
-    );
-  },
-);
+export const Header = React.forwardRef<HTMLDivElement, HeaderProps>(function Header(props, ref) {
+  return (
+    <>
+      <Box display={{ base: 'none', lg: 'block' }} ref={ref} {...props}>
+        <HeaderAboveLg />
+      </Box>
+      <Box display={{ base: 'block', lg: 'none' }} ref={ref} {...props}>
+        <HeaderBelowLg />
+      </Box>
+    </>
+  );
+});

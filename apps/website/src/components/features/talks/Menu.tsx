@@ -2,11 +2,7 @@ import { Box, Button, Wrap } from '@chakra-ui/react';
 import type * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import {
-  type ConventionWithTalks,
-  type Podcast,
-  type TalkSubject,
-} from 'src/data';
+import { type ConventionWithTalks, type Podcast, type TalkSubject } from 'src/data';
 
 type MenuProps = {
   subjects: Map<string, TalkSubject>;
@@ -36,12 +32,7 @@ export const Menu: React.FC<MenuProps> = function Menu({
     <Box>
       <Wrap gap="6" justify="center">
         {links.map((id) => (
-          <Button
-            key={id}
-            variant="outline"
-            size="sm"
-            onClick={() => onClick(id)}
-          >
+          <Button key={id} variant="outline" size="sm" onClick={() => onClick(id)}>
             {t(id)}
           </Button>
         ))}

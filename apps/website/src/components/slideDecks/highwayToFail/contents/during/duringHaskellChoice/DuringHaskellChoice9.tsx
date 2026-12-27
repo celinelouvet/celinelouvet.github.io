@@ -1,11 +1,7 @@
 import { Grid, GridItem, Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -92,8 +88,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Et « magiquement », j’atterris sur Haskell, c’est-à-dire précisément ce
-      que j’avais en tête, car le language m’attirait.
+      Et « magiquement », j’atterris sur Haskell, c’est-à-dire précisément ce que j’avais en tête,
+      car le language m’attirait.
     </Text>
     <Text>C’est là qu’on voit que mon choix était totalement biaisé.</Text>
     <Text>J’ai choisi un langage juste parce qu’il m’intéressait.</Text>

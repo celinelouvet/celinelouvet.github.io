@@ -23,15 +23,13 @@ export const useCurrentPosition = (root: string, length: number) => {
     };
 
     const next = () => {
-      const newPosition =
-        currentPosition === maxPosition ? maxPosition : currentPosition + 1;
+      const newPosition = currentPosition === maxPosition ? maxPosition : currentPosition + 1;
 
       sendPosition(newPosition);
     };
 
     const back = () => {
-      const newPosition =
-        currentPosition === 0 ? currentPosition : currentPosition - 1;
+      const newPosition = currentPosition === 0 ? currentPosition : currentPosition - 1;
 
       sendPosition(newPosition);
     };

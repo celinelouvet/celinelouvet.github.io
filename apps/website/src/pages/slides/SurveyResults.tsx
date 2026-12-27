@@ -17,10 +17,7 @@ export const SlidesSurveyResultsPage: React.FC = () => {
       backgroundColor="gray.900"
       color="white"
     >
-      <SurveyResults
-        talkSubjectId={talkSubjectId}
-        conventionId={conventionId}
-      />
+      <SurveyResults talkSubjectId={talkSubjectId} conventionId={conventionId} />
     </Box>
   );
 };

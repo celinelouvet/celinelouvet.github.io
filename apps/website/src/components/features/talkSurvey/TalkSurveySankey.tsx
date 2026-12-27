@@ -1,10 +1,4 @@
-import {
-  Box,
-  Skeleton,
-  Stack,
-  type StackProps,
-  useToken,
-} from '@chakra-ui/react';
+import { Box, Skeleton, Stack, type StackProps, useToken } from '@chakra-ui/react';
 import * as React from 'react';
 import { Chart, type ReactGoogleChartProps } from 'react-google-charts';
 import { useTranslation } from 'react-i18next';
@@ -21,69 +15,68 @@ export interface TalkSurveySankeyProps
       conventionId?: string | string[];
     }> {}
 
-export const TalkSurveySankey = React.forwardRef<
-  HTMLDivElement,
-  TalkSurveySankeyProps
->(function TalkSurveySankey({ talkSubjectId, conventionId }, ref) {
-  const { t } = useTranslation('components', { keyPrefix: 'survey' });
+export const TalkSurveySankey = React.forwardRef<HTMLDivElement, TalkSurveySankeyProps>(
+  function TalkSurveySankey({ talkSubjectId, conventionId }, ref) {
+    const { t } = useTranslation('components', { keyPrefix: 'survey' });
 
-  const { hasFoundSurvey, title, loading, error, data } = useSurveySankeyData(
-    talkSubjectId,
-    conventionId,
-  );
-  const [brand_200, brand_500, brand_600] = useToken('colors', [
-    'brand.200',
-    'brand.500',
-    'brand.600',
-  ]);
+    const { hasFoundSurvey, title, loading, error, data } = useSurveySankeyData(
+      talkSubjectId,
+      conventionId,
+    );
+    const [brand_200, brand_500, brand_600] = useToken('colors', [
+      'brand.200',
+      'brand.500',
+      'brand.600',
+    ]);
 
-  if (loading) return <Box>{t('loading')}</Box>;
-  if (!hasFoundSurvey) return <Box>{t('noSurvey')}</Box>;
-  if (error) return <Box>{t('error')}</Box>;
+    if (loading) return <Box>{t('loading')}</Box>;
+    if (!hasFoundSurvey) return <Box>{t('noSurvey')}</Box>;
+    if (error) return <Box>{t('error')}</Box>;
 
-  const options = {
-    title,
-    sankey: {
-      iterations: 3000,
-      link: { color: { fill: brand_600 } },
-      node: {
-        nodePadding: 20,
-        width: 30,
-        colors: [brand_500],
+    const options = {
+      title,
+      sankey: {
+        iterations: 3000,
+        link: { color: { fill: brand_600 } },
+        node: {
+          nodePadding: 20,
+          width: 30,
+          colors: [brand_500],
 
-        label: {
-          fontName: 'Nunito',
-          fontSize: 14,
-          color: brand_200,
-          bold: true,
-          italic: false,
+          label: {
+            fontName: 'Nunito',
+            fontSize: 14,
+            color: brand_200,
+            bold: true,
+            italic: false,
+          },
         },
       },
-    },
-  } satisfies ReactGoogleChartProps['options'];
+    } satisfies ReactGoogleChartProps['options'];
 
-  return (
-    <Stack gap="8" ref={ref}>
-      <Box>
-        <H2Heading size="lg" textAlign="center">
-          {title}
-        </H2Heading>
-      </Box>
+    return (
+      <Stack gap="8" ref={ref}>
+        <Box>
+          <H2Heading size="lg" textAlign="center">
+            {title}
+          </H2Heading>
+        </Box>
 
-      <Box>
-        <Skeleton loading={loading} minHeight="brand.500">
-          <Box textAlign="center">
-            <Chart
-              chartVersion="51"
-              chartType="Sankey"
-              width="100%"
-              height="500px"
-              data={data}
-              options={options}
-            />
-          </Box>
-        </Skeleton>
-      </Box>
-    </Stack>
-  );
-});
+        <Box>
+          <Skeleton loading={loading} minHeight="brand.500">
+            <Box textAlign="center">
+              <Chart
+                chartVersion="51"
+                chartType="Sankey"
+                width="100%"
+                height="500px"
+                data={data}
+                options={options}
+              />
+            </Box>
+          </Skeleton>
+        </Box>
+      </Stack>
+    );
+  },
+);

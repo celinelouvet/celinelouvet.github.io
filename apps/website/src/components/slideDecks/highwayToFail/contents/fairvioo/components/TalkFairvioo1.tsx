@@ -11,12 +11,7 @@ export const TalkFairvioo1: React.FC = () => (
   >
     <rect y="32" width="960" height="540" fill="url(#fairvioo1Pattern)" />
     <defs>
-      <pattern
-        id="fairvioo1Pattern"
-        patternContentUnits="objectBoundingBox"
-        width="1"
-        height="1"
-      >
+      <pattern id="fairvioo1Pattern" patternContentUnits="objectBoundingBox" width="1" height="1">
         <use
           xlinkHref="#fairvioo1Image"
           transform="matrix(0.00104167 0 0 0.00185185 0 -0.0583333)"

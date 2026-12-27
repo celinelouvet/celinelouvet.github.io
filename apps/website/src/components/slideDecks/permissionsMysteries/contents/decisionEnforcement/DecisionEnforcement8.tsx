@@ -2,11 +2,7 @@ import { Center, HStack, Icon, Stack, Text } from '@chakra-ui/react';
 import { LuListChecks } from 'react-icons/lu';
 
 import { H3Heading } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
   <SlideContent
@@ -34,8 +30,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Retenez ceci : pensez à bien tester l’enforcer, à minima. C’est dessus que
-      repose votre sécurité.
+      Retenez ceci : pensez à bien tester l’enforcer, à minima. C’est dessus que repose votre
+      sécurité.
     </Text>
   </SlideNote>
 );

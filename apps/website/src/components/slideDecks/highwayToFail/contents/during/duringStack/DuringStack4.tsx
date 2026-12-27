@@ -1,11 +1,7 @@
 import { Box, Center, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -45,9 +41,7 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>L’API est réalisée en Haskell.</Text>
-    <Text>
-      C’est là où je me suis un peu emballée. Je vais revenir dessus après.
-    </Text>
+    <Text>C’est là où je me suis un peu emballée. Je vais revenir dessus après.</Text>
   </SlideNote>
 );
 

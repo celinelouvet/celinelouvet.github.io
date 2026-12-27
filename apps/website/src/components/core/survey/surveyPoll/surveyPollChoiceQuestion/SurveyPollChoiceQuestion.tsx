@@ -12,16 +12,13 @@ import { useTranslation } from 'react-i18next';
 
 import { H2Heading } from 'src/components/core';
 
-type SurveyPollChoiceQuestionVariantProps =
-  SlotRecipeProps<'surveyPollChoiceQuestion'> & {
-    question: SurveyPollChoiceQuestionModel;
-    onAnswer: (value: string, next: string, oldNext?: string) => void;
-  };
+type SurveyPollChoiceQuestionVariantProps = SlotRecipeProps<'surveyPollChoiceQuestion'> & {
+  question: SurveyPollChoiceQuestionModel;
+  onAnswer: (value: string, next: string, oldNext?: string) => void;
+};
 
 export interface SurveyPollChoiceQuestionProps
-  extends
-    Card.RootProps,
-    React.PropsWithChildren<SurveyPollChoiceQuestionVariantProps> {}
+  extends Card.RootProps, React.PropsWithChildren<SurveyPollChoiceQuestionVariantProps> {}
 
 export const SurveyPollChoiceQuestion = React.forwardRef<
   HTMLDivElement,
@@ -62,17 +59,10 @@ export const SurveyPollChoiceQuestion = React.forwardRef<
         {optional ? <Text>{t('optional')}</Text> : null}
       </Card.Header>
       <Card.Body css={styles.body}>
-        <RadioGroup.Root
-          onValueChange={(details) => onSelect(details.value)}
-          value={value}
-        >
+        <RadioGroup.Root onValueChange={(details) => onSelect(details.value)} value={value}>
           <HStack gap="4">
             {choices.map((choice) => (
-              <RadioGroup.Item
-                key={choice.value}
-                value={choice.value}
-                css={styles.item}
-              >
+              <RadioGroup.Item key={choice.value} value={choice.value} css={styles.item}>
                 <RadioGroup.ItemHiddenInput />
                 <RadioGroup.ItemIndicator css={styles.indicator} />
                 <RadioGroup.ItemText>{choice.text}</RadioGroup.ItemText>

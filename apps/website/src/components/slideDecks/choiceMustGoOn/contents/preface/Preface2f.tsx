@@ -1,10 +1,6 @@
 import { Stack, Text } from '@chakra-ui/react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { ProgressiveList } from '../../../components/progressiveList';
 
@@ -33,9 +29,7 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>les ingrédients-clé permettant de les réduire.</Text>
-    <Text>
-      Malheureusement, les dernières versions étant payantes, Hum 400€...
-    </Text>
+    <Text>Malheureusement, les dernières versions étant payantes, Hum 400€...</Text>
   </SlideNote>
 );
 

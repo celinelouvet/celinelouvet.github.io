@@ -70,7 +70,7 @@ Flag any violations with a reference to this practice and a suggestion for how t
 
 ## Stage History
 
-| Stage    | Date       | Notes                        |
-|----------|------------|------------------------------|
-| Standard | 2026-12-22 | Added after a failed deploy  |
+| Stage    | Date       | Notes                                  |
+| -------- | ---------- | -------------------------------------- |
+| Standard | 2026-12-22 | Added after a failed deploy            |
 | Standard | 2026-12-26 | Limit lowered from 63 to 35 after #188 |

@@ -13,9 +13,7 @@ export function useLanguage({ onChange }: UseLanguageProps) {
 
   const changeLanguage = React.useCallback(
     (newValue?: string) => {
-      const isLanguageAvailable = AVAILABLE_LANGUAGES.some(
-        ({ key }) => key === newValue,
-      );
+      const isLanguageAvailable = AVAILABLE_LANGUAGES.some(({ key }) => key === newValue);
 
       if (newValue && newValue !== language && isLanguageAvailable) {
         i18n.changeLanguage(newValue);
