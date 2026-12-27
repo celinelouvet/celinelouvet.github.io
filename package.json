@@ -17,7 +17,8 @@
     "build": "turbo run build",
     "clean": "turbo run clean",
     "dev": "turbo run dev",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",
     "test": "turbo run test",
@@ -30,6 +31,7 @@
     "turbo": "2.11.17"
   },
   "devDependencies": {
+    "oxfmt": "0.84.0",
     "prettier": "3.10.3"
   },
   "engines": {
