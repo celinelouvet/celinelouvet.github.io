@@ -32,7 +32,7 @@ in sync.
 ```json
 // illustrative
 "devDependencies": {
-  "@repo/eslint-config": "1.0.0",
+  "@repo/oxlint-config": "1.0.0",
   "@repo/typescript-config": "*"
 }
 ```
@@ -42,7 +42,7 @@ in sync.
 ```json
 // apps/api/package.json
 "devDependencies": {
-  "@repo/eslint-config": "workspace:*",
+  "@repo/oxlint-config": "workspace:*",
   "@repo/typescript-config": "workspace:*",
   // …
 }

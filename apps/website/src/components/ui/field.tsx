@@ -9,9 +9,9 @@ export interface FieldProps extends Omit<ChakraField.RootProps, 'label'> {
 }
 
 export const Field = React.forwardRef<HTMLDivElement, FieldProps>(function Field(props, ref) {
-  const { label, children, helperText, errorText, optionalText, ...rest } = props;
+  const { label, children, helperText, errorText, optionalText, ...restProps } = props;
   return (
-    <ChakraField.Root ref={ref} {...rest}>
+    <ChakraField.Root ref={ref} {...restProps}>
       {label && (
         <ChakraField.Label>
           {label}

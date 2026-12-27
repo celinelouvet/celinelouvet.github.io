@@ -11,13 +11,13 @@ interface DialogContentProps extends ChakraDialog.ContentProps {
 
 export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
   function DialogContent(props, ref) {
-    const { children, portalled = true, portalRef, backdrop = true, ...rest } = props;
+    const { children, portalled = true, portalRef, backdrop = true, ...restProps } = props;
 
     return (
       <Portal disabled={!portalled} container={portalRef}>
         {backdrop && <ChakraDialog.Backdrop />}
         <ChakraDialog.Positioner>
-          <ChakraDialog.Content ref={ref} {...rest} asChild={false}>
+          <ChakraDialog.Content ref={ref} {...restProps} asChild={false}>
             {children}
           </ChakraDialog.Content>
         </ChakraDialog.Positioner>

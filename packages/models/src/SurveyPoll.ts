@@ -48,7 +48,6 @@ const SurveyByConventionSchema = z.object({
   show: z.boolean(),
 });
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const SurveyPollSchema = z.object({
   title: z.string(),
   questions: z.map(z.string(), SurveyPollQuestionSchema),

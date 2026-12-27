@@ -47,7 +47,7 @@ the readable convention for URLs.
 
 ### Automated
 
-- Linter rule: `none`: route paths are not checked by ESLint
+- Linter rule: `none`: route paths are not checked by oxlint
 
 ### AI Review Instructions
 

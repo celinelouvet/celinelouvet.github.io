@@ -1,4 +1,4 @@
-/* eslint-disable import-x/no-named-as-default-member */
+/* oxlint-disable import/no-named-as-default-member */
 
 import cors from 'cors';
 import express, { type Express, type Request, type Response } from 'express';

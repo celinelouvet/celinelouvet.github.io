@@ -51,7 +51,7 @@ outline: {
 
 ### Automated
 
-- Linter rule: `none`: color values are not checked by ESLint
+- Linter rule: `none`: color values are not checked by oxlint
 
 ### AI Review Instructions
 

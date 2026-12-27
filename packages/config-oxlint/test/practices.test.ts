@@ -1,49 +1,52 @@
-//@ts-check
-
 import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-
-import { ESLint } from 'eslint';
+import { promisify } from 'node:util';
 
 const websiteDir = resolve(dirname(fileURLToPath(import.meta.url)), '../../../apps/website');
 
-/**
- * Writes `code` to `apps/website/<relPath>`, lints it with the website's
- * ESLint config, then deletes the fixture.
- *
- * @param {string} relPath
- * @param {string} code
- */
-const lintFixture = async (relPath, code) => {
+interface Diagnostic {
+  code: string;
+  severity: string;
+  message: string;
+  help?: string;
+}
+
+interface Message {
+  ruleId: string;
+  severity: string;
+  message: string;
+}
+
+const runOxlint = async (relPath: string): Promise<string> => {
+  try {
+    const { stdout } = await promisify(execFile)(
+      'pnpm',
+      ['exec', 'oxlint', '--type-aware', '--format', 'json', relPath],
+      { cwd: websiteDir },
+    );
+    return stdout;
+  } catch (error) {
+    const { stdout } = error as { stdout?: string };
+    if (!stdout) throw error;
+    return stdout;
+  }
+};
+
+const lintFixture = async (relPath: string, code: string): Promise<Message[]> => {
   const filePath = join(websiteDir, relPath);
-  const fixtureDir = join(websiteDir, relPath.split('/__fx__')[0], '__fx__');
+  const fixtureDir = join(websiteDir, relPath.split('/__fx__')[0] ?? '', '__fx__');
   await mkdir(dirname(filePath), { recursive: true });
   try {
     await writeFile(filePath, code);
-    // The website config uses `parserOptions.project`, whose cached program
-    // relies on a file watcher that misses files in freshly created folders on
-    // Linux CI. The project service opens each file on demand instead.
-    const eslint = new ESLint({
-      cwd: websiteDir,
-      overrideConfig: {
-        files: ['**/*.{ts,tsx,mts}'],
-        languageOptions: {
-          parserOptions: {
-            project: false,
-            projectService: true,
-            tsconfigRootDir: websiteDir,
-          },
-        },
-      },
-    });
-    const [result] = await eslint.lintFiles([filePath]);
-    return result.messages.map(({ ruleId, severity, message }) => ({
-      ruleId,
-      severity,
-      message,
+    const { diagnostics } = JSON.parse(await runOxlint(relPath)) as { diagnostics: Diagnostic[] };
+    return diagnostics.map((d) => ({
+      ruleId: d.code,
+      severity: d.severity,
+      message: `${d.message} ${d.help ?? ''}`,
     }));
   } finally {
     await rm(relPath.includes('/__fx__') ? fixtureDir : filePath, {
@@ -53,12 +56,8 @@ const lintFixture = async (relPath, code) => {
   }
 };
 
-/**
- * @param {{ ruleId: string | null, severity: number, message: string }[]} messages
- * @param {string} docPath
- */
-const warningsFor = (messages, docPath) =>
-  messages.filter((m) => m.severity === 1 && m.message.includes(docPath));
+const warningsFor = (messages: Message[], docPath: string) =>
+  messages.filter((m) => m.severity === 'warning' && m.message.includes(docPath));
 
 describe('no-default-exports', () => {
   test('default export errors in a component', async () => {
@@ -67,7 +66,7 @@ describe('no-default-exports', () => {
       'const X = 1;\nexport default X;\n',
     );
     assert.ok(
-      messages.some((m) => m.ruleId === 'import-x/no-default-export' && m.severity === 2),
+      messages.some((m) => m.ruleId === 'import(no-default-export)' && m.severity === 'error'),
       JSON.stringify(messages),
     );
   });
@@ -78,7 +77,7 @@ describe('no-default-exports', () => {
       'const X = 1;\nexport default X;\n',
     );
     assert.ok(
-      !messages.some((m) => m.ruleId === 'import-x/no-default-export'),
+      !messages.some((m) => m.ruleId === 'import(no-default-export)'),
       JSON.stringify(messages),
     );
   });
@@ -89,7 +88,54 @@ describe('no-default-exports', () => {
       'const X = 1;\nexport default X;\n',
     );
     assert.ok(
-      !messages.some((m) => m.ruleId === 'import-x/no-default-export'),
+      !messages.some((m) => m.ruleId === 'import(no-default-export)'),
+      JSON.stringify(messages),
+    );
+  });
+});
+
+describe('storybook', () => {
+  test('story without a default export errors', async () => {
+    const messages = await lintFixture(
+      'src/components/core/__fx__/Fx.stories.tsx',
+      'export const Primary = {};\n',
+    );
+    assert.ok(
+      messages.some((m) => m.ruleId === 'storybook(default-exports)' && m.severity === 'error'),
+      JSON.stringify(messages),
+    );
+  });
+});
+
+const ignorePatternsOf = async (packageDir: string): Promise<string[]> => {
+  const { stdout } = await promisify(execFile)('pnpm', ['exec', 'oxlint', '--print-config'], {
+    cwd: resolve(websiteDir, '../..', packageDir),
+  });
+  return (JSON.parse(stdout) as { ignorePatterns: string[] }).ignorePatterns;
+};
+
+describe('ignore patterns', () => {
+  for (const packageDir of ['apps/website', 'apps/api', 'packages/models']) {
+    test(`${packageDir} ignores dist`, async () => {
+      assert.ok((await ignorePatternsOf(packageDir)).includes('dist'));
+    });
+  }
+
+  test('apps/website ignores .storybook', async () => {
+    assert.ok((await ignorePatternsOf('apps/website')).includes('.storybook'));
+  });
+});
+
+describe('disable directives', () => {
+  test('unused disable directive warns', async () => {
+    const messages = await lintFixture(
+      'src/components/core/__fx__/fx.ts',
+      '// oxlint-disable-next-line no-debugger\nexport const x = 1;\n',
+    );
+    assert.ok(
+      messages.some(
+        (m) => m.severity === 'warning' && m.message.includes('Unused oxlint-disable directive'),
+      ),
       JSON.stringify(messages),
     );
   });
@@ -98,14 +144,12 @@ describe('no-default-exports', () => {
 const FEATURE = 'src/components/features/__fx__/Fx.tsx';
 const UI = 'src/components/ui/__fx__/fx.tsx';
 
-/** @param {string} relPath @param {string} code @param {string} docPath */
-const expectWarning = async (relPath, code, docPath) => {
+const expectWarning = async (relPath: string, code: string, docPath: string) => {
   const messages = await lintFixture(relPath, code);
   assert.ok(warningsFor(messages, docPath).length > 0, JSON.stringify(messages));
 };
 
-/** @param {string} relPath @param {string} code @param {string} docPath */
-const expectNoWarning = async (relPath, code, docPath) => {
+const expectNoWarning = async (relPath: string, code: string, docPath: string) => {
   const messages = await lintFixture(relPath, code);
   assert.equal(warningsFor(messages, docPath).length, 0, JSON.stringify(messages));
 };
@@ -174,8 +218,8 @@ describe('website practices (warnings)', () => {
       'website/name-rest-props-rest-props.md',
     ));
 
-  test('no rest warning in components/ui', () =>
-    expectNoWarning(
+  test('warns on ...rest in components/ui', () =>
+    expectWarning(
       UI,
       'export function f({ a, ...rest }: { a: number; b: number }) {\n  return [a, rest];\n}\n',
       'website/name-rest-props-rest-props.md',

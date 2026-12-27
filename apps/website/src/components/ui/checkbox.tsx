@@ -9,9 +9,9 @@ export interface CheckboxProps extends ChakraCheckbox.RootProps {
 
 export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
   function Checkbox(props, ref) {
-    const { icon, children, inputProps, rootRef, ...rest } = props;
+    const { icon, children, inputProps, rootRef, ...restProps } = props;
     return (
-      <ChakraCheckbox.Root ref={rootRef} {...rest}>
+      <ChakraCheckbox.Root ref={rootRef} {...restProps}>
         <ChakraCheckbox.HiddenInput ref={ref} {...inputProps} />
         <ChakraCheckbox.Control>{icon || <ChakraCheckbox.Indicator />}</ChakraCheckbox.Control>
         {children != null && <ChakraCheckbox.Label>{children}</ChakraCheckbox.Label>}

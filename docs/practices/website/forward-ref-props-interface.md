@@ -49,7 +49,7 @@ export interface PageContainerProps
 
 ### Automated
 
-- Linter rule: `none`: `@typescript-eslint/consistent-type-definitions` is not enabled
+- Linter rule: `none`: `typescript/consistent-type-definitions` is not enabled
 
 ### AI Review Instructions
 

@@ -43,7 +43,7 @@ import { Loading } from 'src/components/features';
 
 ### Automated
 
-- Linter rule: `no-restricted-imports` (warn) on imports ending in `components/loading`, in `packages/config-eslint/src/practices.config.mjs`. Warning only, because existing code still violates it; fix it in code you touch. The lint-on-edit hook (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
+- Linter rule: `no-restricted-imports` (warn) on imports ending in `components/loading`, in `packages/config-oxlint/src/practices.config.ts`. Warning only, because existing code still violates it; fix it in code you touch. The lint-on-edit hook (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
 
 ### AI Review Instructions
 

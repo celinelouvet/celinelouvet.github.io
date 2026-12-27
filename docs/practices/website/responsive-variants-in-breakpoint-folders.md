@@ -52,7 +52,7 @@ const ResumeContent = useBreakpointValue({
 
 ### Automated
 
-- Linter rule: `none`: not expressible as an ESLint rule
+- Linter rule: `none`: not expressible as an oxlint rule
 
 ### AI Review Instructions
 

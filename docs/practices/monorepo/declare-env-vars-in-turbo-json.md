@@ -54,8 +54,8 @@ version: process.env.VERSION_NAME,
 
 ### Automated
 
-- Linter rule: `none`: `eslint-config-turbo` is a dependency of `@repo/eslint-config` but its
-  `turbo/no-undeclared-env-vars` rule is not enabled
+- Linter rule: `none`: oxlint has no equivalent of `eslint-config-turbo`'s
+  `turbo/no-undeclared-env-vars`
 
 ### AI Review Instructions
 

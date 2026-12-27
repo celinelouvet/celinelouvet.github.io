@@ -10,11 +10,11 @@ interface PopoverContentProps extends ChakraPopover.ContentProps {
 
 export const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentProps>(
   function PopoverContent(props, ref) {
-    const { portalled = true, portalRef, ...rest } = props;
+    const { portalled = true, portalRef, ...restProps } = props;
     return (
       <Portal disabled={!portalled} container={portalRef}>
         <ChakraPopover.Positioner>
-          <ChakraPopover.Content ref={ref} {...rest} />
+          <ChakraPopover.Content ref={ref} {...restProps} />
         </ChakraPopover.Positioner>
       </Portal>
     );

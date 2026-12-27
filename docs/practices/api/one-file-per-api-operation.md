@@ -58,7 +58,7 @@ export const createSurveyResult: APIHandler = async (req, res) => {
 
 ### Automated
 
-- Linter rule: `none`: file layout is not checked by ESLint
+- Linter rule: `none`: file layout is not checked by oxlint
 
 ### AI Review Instructions
 

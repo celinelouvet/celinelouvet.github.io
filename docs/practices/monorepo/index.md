@@ -1,6 +1,6 @@
 # Monorepo & tooling
 
-Applies to: any `package.json`, `turbo.json`, `tsconfig*.json`, `eslint.config.mjs`, `tsup.config.ts`, `vitest.config.*`, and `tools/**`.
+Applies to: any `package.json`, `turbo.json`, `tsconfig*.json`, `oxlint.config.ts`, `tsup.config.ts`, `vitest.config.*`, and `tools/**`.
 
 Read the practices relevant to your change.
 
@@ -11,7 +11,7 @@ Read the practices relevant to your change.
 | [repo-scope-for-shared-packages](repo-scope-for-shared-packages.md)                     | Shared packages and tools are named `@repo/<name>`; apps have bare names (`website`, `api`)                                                                                                                       |
 | [internal-dependencies-workspace-protocol](internal-dependencies-workspace-protocol.md) | Internal dependencies are `"@repo/<name>": "workspace:*"`                                                                                                                                                         |
 | [packages-declare-type-module](packages-declare-type-module.md)                         | Every package declares `"type": "module"`                                                                                                                                                                         |
-| [standard-package-config-files](standard-package-config-files.md)                       | Each package has `eslint.config.mjs`, `tsconfig.json` extending `@repo/typescript-config`, `tsconfig.eslint.json` and `turbo.json` with `"extends": ["//"]`                                                       |
+| [standard-package-config-files](standard-package-config-files.md)                       | Each package has `oxlint.config.ts` extending `@repo/oxlint-config`, `tsconfig.json` extending `@repo/typescript-config` and `turbo.json` with `"extends": ["//"]`                                                |
 | [standard-package-scripts](standard-package-scripts.md)                                 | Standard scripts: `build`, `lint`, `lint:fix`, `typecheck`, `test`, `clean`, plus `dev` in apps and `build:watch` in libraries; tools define `clean`, `typecheck` and their own task, and test with `node --test` |
 | [tsup-config-shape](tsup-config-shape.md)                                               | `defineConfig((options) => ({ …, clean, sourcemap, target: 'node26', ...options }))`; apps CJS only, libraries CJS + ESM with `dts`                                                                               |
 | [declare-env-vars-in-turbo-json](declare-env-vars-in-turbo-json.md)                     | Declare runtime env vars in the package's `turbo.json` `env`                                                                                                                                                      |

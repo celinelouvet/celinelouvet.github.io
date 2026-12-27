@@ -18,6 +18,7 @@ export const Infos: React.FC<InfosProps> = function Infos({ resume }) {
 
   const experience = intervalToDuration({
     start: resume.firstExperience,
+    // oxlint-disable-next-line react/purity
     end: new Date(),
   });
   const yearsOfExperience = formatDuration(experience, { format: ['years'] });

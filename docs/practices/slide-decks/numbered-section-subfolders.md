@@ -53,7 +53,7 @@ export default [
 
 ### Automated
 
-- Linter rule: `none`: ESLint does not check folder names
+- Linter rule: `none`: oxlint does not check folder names
 
 ### AI Review Instructions
 

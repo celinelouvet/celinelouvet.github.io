@@ -61,7 +61,7 @@ server.listen(port, () => {
 
 ### Automated
 
-- Linter rule: `none`: file layout is not something ESLint checks
+- Linter rule: `none`: file layout is not something oxlint checks
 
 ### AI Review Instructions
 

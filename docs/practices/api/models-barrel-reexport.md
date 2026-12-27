@@ -47,7 +47,7 @@ export * from './SurveyState';
 
 ### Automated
 
-- Linter rule: `none`: missing re-exports are not checked by ESLint
+- Linter rule: `none`: missing re-exports are not checked by oxlint
 
 ### AI Review Instructions
 

@@ -58,7 +58,8 @@ export const PageContainer: Story = {
 
 ### Automated
 
-- Linter rule: `eslint-plugin-storybook` (`flat/recommended`) partly covers it: it requires a default
+- Linter rule: `eslint-plugin-storybook` (its `flat/recommended` rules, run as an oxlint JS plugin in
+  `packages/config-oxlint/src/storybook.config.ts`) partly covers it: it requires a default
   export with a meta, but not `satisfies` or the `Story` type
 
 ### AI Review Instructions

@@ -30,6 +30,7 @@ export const ResumeLayout = React.forwardRef<HTMLDivElement, ResumeProps>(
 
     return (
       <Box ref={ref} {...restProps}>
+        {/* oxlint-disable-next-line react/static-components */}
         <ResumeContent resume={resume} />
       </Box>
     );

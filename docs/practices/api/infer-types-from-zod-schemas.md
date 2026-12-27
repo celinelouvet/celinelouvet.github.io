@@ -54,7 +54,7 @@ export type SurveyResult = z.infer<typeof surveySchema>;
 
 ### Automated
 
-- Linter rule: `none`: duplicated shapes are not detectable by ESLint
+- Linter rule: `none`: duplicated shapes are not detectable by oxlint
 
 ### AI Review Instructions
 

@@ -8,7 +8,7 @@ export interface SliderProps extends ChakraSlider.RootProps {
 }
 
 export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(function Slider(props, ref) {
-  const { marks: marksProp, label, showValue, ...rest } = props;
+  const { marks: marksProp, label, showValue, ...restProps } = props;
   const value = props.defaultValue ?? props.value;
 
   const marks = marksProp?.map((mark) => {
@@ -19,7 +19,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(function Sli
   const hasMarkLabel = !!marks?.some((mark) => mark.label);
 
   return (
-    <ChakraSlider.Root ref={ref} thumbAlignment="center" {...rest}>
+    <ChakraSlider.Root ref={ref} thumbAlignment="center" {...restProps}>
       {label && !showValue && <ChakraSlider.Label>{label}</ChakraSlider.Label>}
       {label && showValue && (
         <HStack justify="space-between">

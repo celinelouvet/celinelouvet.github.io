@@ -6,7 +6,7 @@ applies_to: [typescript]
 file_patterns: ["apps/website/src/**/*.ts", "apps/website/src/**/*.tsx"]
 created: 2026-12-22
 enforcement: review
-lint: no-restricted-syntax
+lint: eslint-js/no-restricted-syntax
 paths:
   - "apps/website/src/**/*.ts"
   - "apps/website/src/**/*.tsx"
@@ -53,7 +53,7 @@ export function isColorMode(value: string): value is ColorMode {
 
 ### Automated
 
-- Linter rule: `no-restricted-syntax` (warn) on `enum` declarations in `apps/website/src`, in `packages/config-eslint/src/practices.config.mjs`. Warning only, because existing code still violates it; fix it in code you touch. The lint-on-edit hook (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
+- Linter rule: `eslint-js/no-restricted-syntax` (warn; ESLint's rule run through `oxlint-plugin-eslint`) on `enum` declarations in `apps/website/src`, in `packages/config-oxlint/src/practices.config.ts`. Warning only, because existing code still violates it; fix it in code you touch. The lint-on-edit hook (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
 
 ### AI Review Instructions
 

@@ -1,5 +1,0 @@
-{
-  "extends": "./tsconfig.json",
-
-  "include": ["src", "tsup.config.ts", "eslint.config.mjs"]
-}

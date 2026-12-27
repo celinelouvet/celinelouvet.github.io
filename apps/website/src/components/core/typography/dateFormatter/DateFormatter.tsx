@@ -92,6 +92,7 @@ const DurationText: React.FC<{ period?: Period }> = ({ period }) => {
 
   const duration = intervalToDuration({
     start: period.from,
+    // oxlint-disable-next-line react/purity
     end: period.to ?? new Date(),
   });
   return (

@@ -43,7 +43,7 @@ const port = process.env.PORT ?? 5001;
 
 ### Automated
 
-- Linter rule: `none`: `@typescript-eslint/prefer-nullish-coalescing` is not enabled
+- Linter rule: `none`: `typescript/prefer-nullish-coalescing` is not enabled
 
 ### AI Review Instructions
 

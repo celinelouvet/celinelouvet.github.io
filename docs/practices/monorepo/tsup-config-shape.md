@@ -68,8 +68,6 @@ check for:
       or not last
 - [ ] Missing `clean: true`, `sourcemap: true` or `target: 'node26'`
 - [ ] An app building ESM or `dts`, or a library missing `esm` or `dts: true`
-- [ ] Do not flag the existing missing `sourcemap` in `packages/config-eslint/tsup.config.ts` unless
-      the PR touches that file
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 

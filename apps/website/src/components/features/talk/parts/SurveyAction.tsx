@@ -19,6 +19,7 @@ export const SurveyAction: React.FC<SurveyActionProps> = function SurveyAction({
 }) {
   const { t } = useTranslation('talks', { keyPrefix: 'talk.surveys' });
 
+  // oxlint-disable-next-line react/purity
   const now = new Date();
   const opensAtDate = new Date(opensAt);
   const closesAtDate = new Date(closesAt);

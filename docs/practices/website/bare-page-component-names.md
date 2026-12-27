@@ -48,7 +48,7 @@ export const Home: React.FC = () => {
 
 ### Automated
 
-- Linter rule: `none`: export names are not checked by ESLint
+- Linter rule: `none`: export names are not checked by oxlint
 
 ### AI Review Instructions
 

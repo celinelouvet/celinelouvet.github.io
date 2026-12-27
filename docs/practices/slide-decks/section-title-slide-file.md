@@ -45,7 +45,7 @@ architectures/Title.tsx
 
 ### Automated
 
-- Linter rule: `none`: ESLint does not check file names here
+- Linter rule: `none`: oxlint does not check file names here
 
 ### AI Review Instructions
 

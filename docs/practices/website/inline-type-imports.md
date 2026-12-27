@@ -6,7 +6,7 @@ applies_to: [typescript]
 file_patterns: ["apps/website/src/**/*.ts", "apps/website/src/**/*.tsx"]
 created: 2026-12-22
 enforcement: review
-lint: "@typescript-eslint/consistent-type-imports"
+lint: typescript/consistent-type-imports
 paths:
   - "apps/website/src/**/*.ts"
   - "apps/website/src/**/*.tsx"
@@ -45,7 +45,7 @@ import { type Resume } from 'src/data';
 
 ### Automated
 
-- Linter rule: `@typescript-eslint/consistent-type-imports` (partial): its auto-fix produces the
+- Linter rule: `typescript/consistent-type-imports` (partial): its auto-fix produces the
   inline style, but separate `import type` statements are not reported
 
 ### AI Review Instructions

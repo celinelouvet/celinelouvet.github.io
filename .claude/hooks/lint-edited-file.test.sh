@@ -42,13 +42,23 @@ else
   fail "bad file" "status=$status output=$out"
 fi
 
-# FORCE_COLOR (set by CI) must not colour ESLint's output and hide the problems
+# FORCE_COLOR (set by CI) must not colour oxlint's output and hide the problems
 FORCE_COLOR=true run_hook "$REPO" "$FX_DIR/Bad.tsx"
 if [ "$status" -eq 0 ] && printf '%s' "$out" |
   jq -e '.hookSpecificOutput.additionalContext | contains("hook-function-declaration") and (contains("\u001b[") | not)' >/dev/null 2>&1; then
   pass "bad file with FORCE_COLOR"
 else
   fail "bad file with FORCE_COLOR" "status=$status output=$out"
+fi
+
+# unused disable directive only → reported
+printf '// oxlint-disable-next-line no-debugger\nexport function useFx() {\n  return 1;\n}\n' > "$FX_DIR/Unused.tsx"
+run_hook "$REPO" "$FX_DIR/Unused.tsx"
+if [ "$status" -eq 0 ] && printf '%s' "$out" |
+  jq -e '.hookSpecificOutput.additionalContext | contains("Unused oxlint-disable directive")' >/dev/null 2>&1; then
+  pass "unused disable directive"
+else
+  fail "unused disable directive" "status=$status output=$out"
 fi
 
 # clean file → nothing
@@ -65,15 +75,15 @@ expect_empty "outside repo" "$REPO" "$TMP/x.ts"
 # missing file → nothing
 expect_empty "missing file" "$REPO" "$FX_DIR/Missing.tsx"
 
-# file ignored by the ESLint config → nothing
+# file ignored by the oxlint config → nothing
 expect_empty "ignored file" "$REPO" "$REPO/apps/website/.storybook/main.ts"
 
 # no node_modules → nothing
 SKEL="$TMP/skel"
 mkdir -p "$SKEL/apps/website/src"
-cp "$REPO/apps/website/package.json" "$REPO/apps/website/eslint.config.mjs" "$SKEL/apps/website/"
+cp "$REPO/apps/website/package.json" "$REPO/apps/website/oxlint.config.ts" "$SKEL/apps/website/"
 printf 'export const useFx = () => 1;\n' > "$SKEL/apps/website/src/Bad.tsx"
-expect_empty "silent without eslint" "$SKEL" "$SKEL/apps/website/src/Bad.tsx"
+expect_empty "silent without oxlint" "$SKEL" "$SKEL/apps/website/src/Bad.tsx"
 
 echo
 if [ "$failures" -eq 0 ]; then echo "all passed"; else echo "$failures failed"; fi

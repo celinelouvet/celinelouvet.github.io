@@ -84,7 +84,7 @@ describe('useSurveyResults', () => {
 
 ### Automated
 
-- Linter rule: `none`: test setup is not checked by ESLint
+- Linter rule: `none`: test setup is not checked by oxlint
 
 ### AI Review Instructions
 

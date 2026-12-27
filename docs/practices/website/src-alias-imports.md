@@ -47,7 +47,7 @@ import { TalkLink } from './TalkLink';
 
 ### Automated
 
-- Linter rule: `no-restricted-imports` (warn) on imports starting with `../` in `apps/website/src`, in `packages/config-eslint/src/practices.config.mjs`. Warning only, because existing code still violates it; fix it in code you touch. The lint-on-edit hook (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
+- Linter rule: `no-restricted-imports` (warn) on imports starting with `../` in `apps/website/src`, in `packages/config-oxlint/src/practices.config.ts`. Warning only, because existing code still violates it; fix it in code you touch. The lint-on-edit hook (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
 
 ### AI Review Instructions
 

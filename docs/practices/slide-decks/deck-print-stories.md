@@ -60,7 +60,7 @@ export const AllSlides: Story = {
 
 ### Automated
 
-- Linter rule: `eslint-plugin-storybook`: checks story file basics, not their location, title or content
+- Linter rule: `eslint-plugin-storybook` (oxlint JS plugin, `packages/config-oxlint/src/storybook.config.ts`): checks story file basics, not their location, title or content
 
 ### AI Review Instructions
 

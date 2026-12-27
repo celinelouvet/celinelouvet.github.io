@@ -50,7 +50,7 @@ export { useLogger } from './useLogger.hook';
 
 ### Automated
 
-- Linter rule: `none`: file names are not checked by ESLint
+- Linter rule: `none`: file names are not checked by oxlint
 
 ### AI Review Instructions
 

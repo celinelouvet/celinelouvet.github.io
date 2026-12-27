@@ -57,7 +57,7 @@ export const ColorModeMenu: Story = {
 
 ### Automated
 
-- Linter rule: `none`: component structure is not checked by ESLint
+- Linter rule: `none`: component structure is not checked by oxlint
 
 ### AI Review Instructions
 

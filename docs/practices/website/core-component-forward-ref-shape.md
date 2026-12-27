@@ -59,7 +59,7 @@ export const PageContainer = React.forwardRef<
 
 ### Automated
 
-- Linter rule: `none`: component shape is not checked by ESLint
+- Linter rule: `none`: component shape is not checked by oxlint
 
 ### AI Review Instructions
 

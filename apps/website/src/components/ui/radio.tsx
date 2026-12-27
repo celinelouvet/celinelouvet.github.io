@@ -7,9 +7,9 @@ export interface RadioProps extends ChakraRadioGroup.ItemProps {
 }
 
 export const Radio = React.forwardRef<HTMLInputElement, RadioProps>(function Radio(props, ref) {
-  const { children, inputProps, rootRef, ...rest } = props;
+  const { children, inputProps, rootRef, ...restProps } = props;
   return (
-    <ChakraRadioGroup.Item ref={rootRef} {...rest}>
+    <ChakraRadioGroup.Item ref={rootRef} {...restProps}>
       <ChakraRadioGroup.ItemHiddenInput ref={ref} {...inputProps} />
       <ChakraRadioGroup.ItemIndicator />
       {children && <ChakraRadioGroup.ItemText>{children}</ChakraRadioGroup.ItemText>}
