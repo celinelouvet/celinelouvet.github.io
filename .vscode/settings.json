@@ -1,13 +1,11 @@
 {
-  "eslint.useFlatConfig": true,
-  "eslint.format.enable": false,
   "editor.defaultFormatter": "oxc.oxc-vscode",
-  "eslint.useESLintClass": true,
   "files.autoSave": "onFocusChange",
   "editor.formatOnSave": true,
   "js/ts.inlayHints.parameterNames.enabled": "none",
   "js/ts.preferences.preferTypeOnlyAutoImports": true,
   "vite.autoStart": false,
   "editor.hover.showLongLineWarning": false,
-  "js/ts.tsdk.path": "node_modules/typescript/lib"
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "oxc.typeAware": true
 }

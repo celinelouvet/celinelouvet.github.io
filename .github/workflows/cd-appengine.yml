@@ -58,7 +58,6 @@ jobs:
 
       - name: Build packages
         run: |
-          pnpm exec turbo @repo/eslint-config#build
           pnpm exec turbo @repo/typescript-config#build
           pnpm exec turbo @repo/models#build
 
