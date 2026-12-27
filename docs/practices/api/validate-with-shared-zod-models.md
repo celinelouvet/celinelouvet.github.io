@@ -67,7 +67,7 @@ const body = asSurveyResult(req.body);
 
 ### Automated
 
-- Linter rule: `none`: ESLint cannot tell untrusted data from trusted data
+- Linter rule: `none`: oxlint cannot tell untrusted data from trusted data
 
 ### AI Review Instructions
 

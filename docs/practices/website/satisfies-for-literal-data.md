@@ -53,7 +53,7 @@ export const talks = [
 
 ### Automated
 
-- Linter rule: `none`: no ESLint rule prefers `satisfies` over annotations
+- Linter rule: `none`: no oxlint rule prefers `satisfies` over annotations
 
 ### AI Review Instructions
 

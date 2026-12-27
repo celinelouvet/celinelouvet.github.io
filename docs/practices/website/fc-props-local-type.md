@@ -47,7 +47,7 @@ export const Header: React.FC<HeaderProps> = function Header({ convention }) {
 
 ### Automated
 
-- Linter rule: `none`: `@typescript-eslint/consistent-type-definitions` is not enabled
+- Linter rule: `none`: `typescript/consistent-type-definitions` is not enabled
 
 ### AI Review Instructions
 

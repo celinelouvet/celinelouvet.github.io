@@ -57,7 +57,7 @@ slotRecipes: { ...coreSlotRecipes },
 
 ### Automated
 
-- Linter rule: `none`: theme registration is not checked by ESLint
+- Linter rule: `none`: theme registration is not checked by oxlint
 
 ### AI Review Instructions
 

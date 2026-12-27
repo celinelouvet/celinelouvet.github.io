@@ -48,7 +48,7 @@ export function useLanguage({ onChange }: UseLanguageProps) {
 
 ### Automated
 
-- Linter rule: `none`: return shapes are not checked by ESLint
+- Linter rule: `none`: return shapes are not checked by oxlint
 
 ### AI Review Instructions
 

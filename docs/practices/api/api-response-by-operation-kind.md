@@ -50,7 +50,7 @@ res.status(200).json(results);
 
 ### Automated
 
-- Linter rule: `none`: response shape is not checked by ESLint
+- Linter rule: `none`: response shape is not checked by oxlint
 
 ### AI Review Instructions
 

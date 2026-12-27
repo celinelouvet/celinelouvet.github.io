@@ -6,7 +6,7 @@ applies_to: [typescript]
 file_patterns: ["apps/website/src/components/**/*.tsx"]
 created: 2026-12-22
 enforcement: review
-lint: no-restricted-syntax
+lint: eslint-js/no-restricted-syntax
 paths:
   - "apps/website/src/components/**/*.tsx"
 ---
@@ -46,7 +46,7 @@ const { title, children, ...restProps } = props;
 
 ### Automated
 
-- Linter rule: `no-restricted-syntax` (warn) on destructured object rest named `rest` (`{ a, ...rest }`), in `packages/config-eslint/src/practices.config.mjs`. Warning only, because existing code still violates it; fix it in code you touch. The lint-on-edit hook (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
+- Linter rule: `eslint-js/no-restricted-syntax` (warn; ESLint's rule run through `oxlint-plugin-eslint`) on destructured object rest named `rest` (`{ a, ...rest }`), in `packages/config-oxlint/src/practices.config.ts`. Warning only, because existing code still violates it; fix it in code you touch. The lint-on-edit hook (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
 
 ### AI Review Instructions
 

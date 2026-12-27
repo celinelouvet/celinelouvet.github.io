@@ -54,7 +54,7 @@ apps/api/src/surveyResults/
 When reviewing a PR that touches files matching `apps/**/*.ts` or `apps/**/*.tsx` or `packages/**/*.ts` or `tools/**/*.ts`, check for:
 
 - [ ] A new or renamed folder that is kebab-case, snake_case or PascalCase
-- [ ] Do not flag `apps/website/src/components/ui` (vendored, kebab-case), number-prefixed ordered folders (`1_mvpVersion`, see [numbered-section-subfolders](../slide-decks/numbered-section-subfolders.md)), or workspace folders such as `packages/config-eslint`
+- [ ] Do not flag `apps/website/src/components/ui` (vendored, kebab-case), number-prefixed ordered folders (`1_mvpVersion`, see [numbered-section-subfolders](../slide-decks/numbered-section-subfolders.md)), or workspace folders such as `packages/config-oxlint`
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 

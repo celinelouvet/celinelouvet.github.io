@@ -62,7 +62,7 @@ export const Talks: React.FC = () => {
 
 ### Automated
 
-- Linter rule: `none`: page structure is not checked by ESLint
+- Linter rule: `none`: page structure is not checked by oxlint
 
 ### AI Review Instructions
 

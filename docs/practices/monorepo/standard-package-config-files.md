@@ -3,13 +3,13 @@ id: standard-package-config-files
 title: Give each package the standard config files
 stage: standard
 applies_to: [typescript, json]
-file_patterns: ["apps/*/eslint.config.mjs", "packages/*/eslint.config.mjs", "apps/*/tsconfig*.json", "packages/*/tsconfig*.json", "apps/*/turbo.json", "packages/*/turbo.json", "tools/*/turbo.json"]
+file_patterns: ["apps/*/oxlint.config.ts", "packages/*/oxlint.config.ts", "apps/*/tsconfig*.json", "packages/*/tsconfig*.json", "apps/*/turbo.json", "packages/*/turbo.json", "tools/*/turbo.json"]
 created: 2026-12-22
 enforcement: review
 lint: none
 paths:
-  - "apps/*/eslint.config.mjs"
-  - "packages/*/eslint.config.mjs"
+  - "apps/*/oxlint.config.ts"
+  - "packages/*/oxlint.config.ts"
   - "apps/*/tsconfig*.json"
   - "packages/*/tsconfig*.json"
   - "apps/*/turbo.json"
@@ -21,9 +21,10 @@ paths:
 
 ## Rule
 
-Each package has `eslint.config.mjs` importing `@repo/eslint-config`, `tsconfig.json` extending
-`@repo/typescript-config/{base|react-app}.json`, `tsconfig.eslint.json`, and `turbo.json` with
-`"extends": ["//"]`.
+Each package has `oxlint.config.ts` extending the `@repo/oxlint-config` exports, `tsconfig.json`
+extending `@repo/typescript-config/{base|react-app}.json`, and `turbo.json` with `"extends": ["//"]`.
+No `tsconfig.eslint.json`: type-aware oxlint also lints files outside the `tsconfig.json` `include`.
+`ignorePatterns` are not inherited through `extends`: each `oxlint.config.ts` lists its own (`dist`).
 
 ## Rationale
 
@@ -55,11 +56,14 @@ Lint rules, compiler options and Turbo task definitions live once in the shared 
 ```
 
 ```typescript
-// apps/api/eslint.config.mjs
-import { tsConfig } from '@repo/eslint-config';
-import tseslint from 'typescript-eslint';
+// apps/api/oxlint.config.ts
+import { tsConfig } from '@repo/oxlint-config';
+import { defineConfig } from 'oxlint';
 
-export default tseslint.config(tsConfig /* , … */);
+export default defineConfig({
+  extends: [tsConfig],
+  ignorePatterns: ['dist'],
+});
 ```
 
 ## Enforcement
@@ -70,22 +74,24 @@ export default tseslint.config(tsConfig /* , … */);
 
 ### AI Review Instructions
 
-When reviewing a PR that touches files matching `apps/*/eslint.config.mjs`,
-`packages/*/eslint.config.mjs`, `apps/*/tsconfig*.json`, `packages/*/tsconfig*.json`,
+When reviewing a PR that touches files matching `apps/*/oxlint.config.ts`,
+`packages/*/oxlint.config.ts`, `apps/*/tsconfig*.json`, `packages/*/tsconfig*.json`,
 `apps/*/turbo.json`, `packages/*/turbo.json` or `tools/*/turbo.json`, check for:
 
-- [ ] A new app or package missing one of `eslint.config.mjs`, `tsconfig.json`, `tsconfig.eslint.json`,
-      `turbo.json`
+- [ ] A new app or package missing one of `oxlint.config.ts`, `tsconfig.json`, `turbo.json`, or
+      adding a `tsconfig.eslint.json`
 - [ ] A `tsconfig.json` that does not extend `@repo/typescript-config/base.json` or `react-app.json`
-- [ ] An `eslint.config.mjs` that does not build on `@repo/eslint-config` exports
+- [ ] An `oxlint.config.ts` that does not `extends` the `@repo/oxlint-config` exports, or that does not ignore
+      its build output (`ignorePatterns: ['dist']`)
 - [ ] A package `turbo.json` without `"extends": ["//"]`
-- [ ] Do not flag `tools/*` (no ESLint, standalone tsconfig), nor the config-only
+- [ ] Do not flag `tools/*` (no oxlint, standalone tsconfig), nor the config-only
       `packages/config-typescript`
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 
 ## Stage History
 
-| Stage    | Date       | Notes               |
-| -------- | ---------- | ------------------- |
-| Standard | 2026-12-22 | Extracted from code |
+| Stage    | Date       | Notes                                                                      |
+| -------- | ---------- | -------------------------------------------------------------------------- |
+| Standard | 2026-12-22 | Extracted from code                                                        |
+| Standard | 2026-12-27 | `oxlint.config.ts` replaces `eslint.config.mjs` and `tsconfig.eslint.json` |

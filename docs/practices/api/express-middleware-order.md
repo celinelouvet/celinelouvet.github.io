@@ -54,7 +54,7 @@ app.get('/test', (_req: Request, res: Response) => {
 
 ### Automated
 
-- Linter rule: `none`: call order is not checked by ESLint
+- Linter rule: `none`: call order is not checked by oxlint
 
 ### AI Review Instructions
 

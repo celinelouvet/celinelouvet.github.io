@@ -4,7 +4,7 @@ Céline Louvet's personal site: resume, talks and slide decks, with audience sur
 
 - `apps/website` — React + Chakra UI + Storybook (Vite), plus a small Express server for production
 - `apps/api` — Express API on Google Cloud Datastore
-- `packages/*` — shared `@repo/models` (zod), ESLint/TypeScript configs
+- `packages/*` — shared `@repo/models` (zod), oxlint/TypeScript configs
 - `tools/*` — Puppeteer generators for slide and resume PDFs
 
 ## Commands
@@ -14,7 +14,7 @@ Prefix every command with `nvm use` (Node 26, see `.nvmrc`).
 - `nvm use && pnpm run dev` — build the libraries, then run the apps in watch mode (after editing a library, run its `build:watch` too)
 - `nvm use && pnpm run build` — build all packages
 - `nvm use && pnpm run typecheck` — `tsc --noEmit` everywhere
-- `nvm use && pnpm run lint` / `pnpm run lint:fix` — ESLint everywhere
+- `nvm use && pnpm run lint` / `pnpm run lint:fix` — oxlint everywhere (type-aware)
 - `nvm use && pnpm run format` / `pnpm run format:check` — oxfmt everywhere (writes / checks)
 - `nvm use && pnpm run test` — Vitest in apps and packages, `node --test` in tools; the API tests need the Datastore emulator on `localhost:8081` (`docker compose up -d datastore-dsui`)
 - `nvm use && pnpm run storybook` — Storybook on port 6006
@@ -25,7 +25,7 @@ After each edit, a Claude Code hook lints the file and reports problems: fix err
 
 Run `pnpm run format` before committing: CI fails on unformatted files.
 
-CI runs build, typecheck, lint and a format check. ESLint, oxfmt and TypeScript already enforce import order, type-only imports, quotes and strictness: don't restate or fight them.
+CI runs build, typecheck, lint and a format check. oxlint, oxfmt and TypeScript already enforce import order, type-only imports, quotes and strictness: don't restate or fight them.
 
 ## Always
 

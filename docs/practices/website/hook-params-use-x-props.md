@@ -49,7 +49,7 @@ export function useLanguage({ onChange }: UseLanguageProps) {
 
 ### Automated
 
-- Linter rule: `none`: type names are not checked by ESLint
+- Linter rule: `none`: type names are not checked by oxlint
 
 ### AI Review Instructions
 

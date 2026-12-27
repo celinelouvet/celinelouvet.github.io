@@ -66,7 +66,7 @@ const surveyResult = {
 
 ### Automated
 
-- Linter rule: `none`: Datastore calls are not checked by ESLint
+- Linter rule: `none`: Datastore calls are not checked by oxlint
 
 ### AI Review Instructions
 

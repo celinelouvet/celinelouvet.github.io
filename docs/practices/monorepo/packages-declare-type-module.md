@@ -21,8 +21,8 @@ Every package's `package.json` sets `"type": "module"`.
 
 ## Rationale
 
-Sources are ES modules (`import`/`export`, top-level `await` in tools, `import.meta.dirname` in ESLint
-configs); `"type": "module"` makes Node treat `.js`/`.ts` files as ESM. CommonJS output, when needed,
+Sources are ES modules (`import`/`export`, top-level `await` in tools, `import.meta.url` in the oxlint
+config tests); `"type": "module"` makes Node treat `.js`/`.ts` files as ESM. CommonJS output, when needed,
 is produced explicitly by tsup as `.cjs`.
 
 ## Examples

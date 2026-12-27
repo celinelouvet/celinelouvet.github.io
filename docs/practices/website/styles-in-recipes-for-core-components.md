@@ -59,7 +59,7 @@ export const buttonRecipe = defineRecipe({
 
 ### Automated
 
-- Linter rule: `none`: styling location is not checked by ESLint
+- Linter rule: `none`: styling location is not checked by oxlint
 
 ### AI Review Instructions
 

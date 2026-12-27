@@ -53,7 +53,7 @@ app.post('/survey', createSurveyResult);
 
 ### Automated
 
-- Linter rule: `none`: route registration is not checked by ESLint
+- Linter rule: `none`: route registration is not checked by oxlint
 
 ### AI Review Instructions
 

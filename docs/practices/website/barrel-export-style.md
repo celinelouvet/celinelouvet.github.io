@@ -51,7 +51,7 @@ export * from './home';
 
 ### Automated
 
-- Linter rule: `none`: no ESLint rule distinguishes leaf and top-level barrels
+- Linter rule: `none`: no oxlint rule distinguishes leaf and top-level barrels
 
 ### AI Review Instructions
 

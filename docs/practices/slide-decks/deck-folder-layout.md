@@ -55,7 +55,7 @@ permissionsMysteries/
 
 ### Automated
 
-- Linter rule: `none`: ESLint does not check folder structure
+- Linter rule: `none`: oxlint does not check folder structure
 
 ### AI Review Instructions
 

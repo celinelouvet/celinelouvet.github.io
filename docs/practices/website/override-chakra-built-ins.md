@@ -53,7 +53,7 @@ override/
 
 ### Automated
 
-- Linter rule: `none`: file layout is not checked by ESLint
+- Linter rule: `none`: file layout is not checked by oxlint
 
 ### AI Review Instructions
 

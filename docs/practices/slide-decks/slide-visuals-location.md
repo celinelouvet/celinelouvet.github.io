@@ -54,7 +54,7 @@ export const Monolith1: React.FC = () => {
 
 ### Automated
 
-- Linter rule: `none`: ESLint does not check where components live
+- Linter rule: `none`: oxlint does not check where components live
 
 ### AI Review Instructions
 

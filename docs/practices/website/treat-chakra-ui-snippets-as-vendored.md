@@ -29,7 +29,7 @@ house-style edits would be lost or cause conflicts on the next update.
 
 ### Automated
 
-- Linter rule: `none`: nothing distinguishes vendored files in the ESLint config
+- Linter rule: `none`: nothing distinguishes vendored files in the oxlint config
 
 ### AI Review Instructions
 
