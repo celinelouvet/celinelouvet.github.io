@@ -1,6 +1,7 @@
 {
   "eslint.useFlatConfig": true,
-  "eslint.format.enable": true,
+  "eslint.format.enable": false,
+  "editor.defaultFormatter": "oxc.oxc-vscode",
   "eslint.useESLintClass": true,
   "files.autoSave": "onFocusChange",
   "editor.formatOnSave": true,
