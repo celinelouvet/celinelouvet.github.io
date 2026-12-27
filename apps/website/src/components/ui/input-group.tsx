@@ -23,13 +23,13 @@ export const InputGroup = React.forwardRef<HTMLDivElement, InputGroupProps>(
       children,
       startOffset = '6px',
       endOffset = '6px',
-      ...rest
+      ...restProps
     } = props;
 
     const child = React.Children.only<React.ReactElement<InputElementProps>>(children);
 
     return (
-      <Group ref={ref} {...rest}>
+      <Group ref={ref} {...restProps}>
         {startElement && (
           <InputElement pointerEvents="none" {...startElementProps}>
             {startElement}

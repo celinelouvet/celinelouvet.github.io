@@ -19,8 +19,8 @@ Name the rest of destructured props `restProps`, never `rest`.
 
 ## Rationale
 
-`restProps` is used across the core and feature components; the only `rest` left are copies of Chakra
-snippets, so one name makes props forwarding easy to spot and search.
+`restProps` is used across the components, the vendored Chakra snippets included, so one name makes
+props forwarding easy to spot and search.
 
 ## Examples
 
@@ -46,19 +46,19 @@ const { title, children, ...restProps } = props;
 
 ### Automated
 
-- Linter rule: `no-restricted-syntax` (warn) on destructured object rest named `rest` (`{ a, ...rest }`), off in `src/components/ui`, in `packages/config-eslint/src/practices.config.mjs`. Warning only, because existing code still violates it; fix it in code you touch. The lint-on-edit hook (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
+- Linter rule: `no-restricted-syntax` (warn) on destructured object rest named `rest` (`{ a, ...rest }`), in `packages/config-eslint/src/practices.config.mjs`. Warning only, because existing code still violates it; fix it in code you touch. The lint-on-edit hook (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
 
 ### AI Review Instructions
 
 When reviewing a PR that touches files matching `apps/website/src/components/**/*.tsx`, check for:
 
 - [ ] `...rest`, `...others`, `...props2` or similar instead of `...restProps` in a props destructuring
-- [ ] Do not flag the vendored `apps/website/src/components/ui`
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 
 ## Stage History
 
-| Stage    | Date       | Notes               |
-| -------- | ---------- | ------------------- |
-| Standard | 2026-12-22 | Extracted from code |
+| Stage    | Date       | Notes                              |
+| -------- | ---------- | ---------------------------------- |
+| Standard | 2026-12-22 | Extracted from code                |
+| Standard | 2026-12-27 | Applies to `src/components/ui` too |
