@@ -80,7 +80,7 @@ jobs:
 
       - name: Test lint rules and lint-on-edit hook
         run: |
-          pnpm --filter @repo/eslint-config test
+          pnpm --filter @repo/oxlint-config test
           bash .claude/hooks/lint-edited-file.test.sh
 
       - id: deploy_website

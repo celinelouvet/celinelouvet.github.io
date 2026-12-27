@@ -132,7 +132,6 @@ const ContentAbstractSchema = z.object({
   descriptions: z.array(z.string()),
 });
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const ContentsSchema = z.discriminatedUnion('type', [
   Content2ColumnsSchema,
   ContentAbstractSchema,

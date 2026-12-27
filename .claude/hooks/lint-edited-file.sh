@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Claude Code PostToolUse hook: lints the file Claude just wrote or edited and
-# hands ESLint's problems back to Claude as additional context.
+# hands oxlint's problems back to Claude as additional context.
 # Never blocks: on any failure or missing tool it exits 0 with no output.
 
 set +e
@@ -34,22 +34,22 @@ if [ -s "$NVM_DIR/nvm.sh" ]; then
   cd "$project_real" && nvm use >/dev/null 2>&1
 fi
 
-# Nearest package owning an ESLint config.
+# Nearest package owning an oxlint config.
 pkg_dir="$file_dir_real"
 while [ "$pkg_dir" != "$project_real" ] && [ "$pkg_dir" != "/" ]; do
-  [ -f "$pkg_dir/package.json" ] && [ -f "$pkg_dir/eslint.config.mjs" ] && break
+  [ -f "$pkg_dir/package.json" ] && [ -f "$pkg_dir/oxlint.config.ts" ] && break
   pkg_dir=$(dirname "$pkg_dir")
 done
-[ -f "$pkg_dir/package.json" ] && [ -f "$pkg_dir/eslint.config.mjs" ] || exit 0
+[ -f "$pkg_dir/package.json" ] && [ -f "$pkg_dir/oxlint.config.ts" ] || exit 0
 
-eslint_bin=""
-for candidate in "$pkg_dir/node_modules/.bin/eslint" "$project_real/node_modules/.bin/eslint"; do
+oxlint_bin=""
+for candidate in "$pkg_dir/node_modules/.bin/oxlint" "$project_real/node_modules/.bin/oxlint"; do
   if [ -x "$candidate" ]; then
-    eslint_bin="$candidate"
+    oxlint_bin="$candidate"
     break
   fi
 done
-[ -n "$eslint_bin" ] || exit 0
+[ -n "$oxlint_bin" ] || exit 0
 
 timeout_cmd=""
 if command -v timeout >/dev/null 2>&1; then
@@ -58,14 +58,14 @@ elif command -v gtimeout >/dev/null 2>&1; then
   timeout_cmd="gtimeout 30"
 fi
 
-# FORCE_COLOR (set by CI and some terminals) overrides --no-color.
-output=$(cd "$pkg_dir" && FORCE_COLOR=0 $timeout_cmd "$eslint_bin" --no-color --no-warn-ignored --format stylish "$file_real" 2>/dev/null)
+# FORCE_COLOR (set by CI and some terminals) would colour the output.
+output=$(cd "$pkg_dir" && FORCE_COLOR=0 $timeout_cmd "$oxlint_bin" --type-aware --format agent "$file_real" 2>/dev/null)
 [ -n "$output" ] || exit 0
-# ESLint crashed or timed out rather than reporting problems.
-printf '%s' "$output" | grep -qE '[1-9][0-9]*:[0-9]+ +(error|warning)' || exit 0
+# oxlint crashed or timed out rather than reporting problems.
+printf '%s' "$output" | grep -qE ':[0-9]+:[0-9]+: (error|warning)[ :]' || exit 0
 
 relpath="${file_real#"$project_real"/}"
-context=$(printf 'ESLint on %s:\n%s\nFix errors now; fix warnings in code you touched.' \
+context=$(printf 'oxlint on %s:\n%s\nFix errors now; fix warnings in code you touched.' \
   "$relpath" "$(printf '%s' "$output" | head -c 9000)")
 
 jq -n --arg ctx "$context" \

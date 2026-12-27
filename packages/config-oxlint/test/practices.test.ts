@@ -107,6 +107,40 @@ describe('storybook', () => {
   });
 });
 
+const ignorePatternsOf = async (packageDir: string): Promise<string[]> => {
+  const { stdout } = await promisify(execFile)('pnpm', ['exec', 'oxlint', '--print-config'], {
+    cwd: resolve(websiteDir, '../..', packageDir),
+  });
+  return (JSON.parse(stdout) as { ignorePatterns: string[] }).ignorePatterns;
+};
+
+describe('ignore patterns', () => {
+  for (const packageDir of ['apps/website', 'apps/api', 'packages/models']) {
+    test(`${packageDir} ignores dist`, async () => {
+      assert.ok((await ignorePatternsOf(packageDir)).includes('dist'));
+    });
+  }
+
+  test('apps/website ignores .storybook', async () => {
+    assert.ok((await ignorePatternsOf('apps/website')).includes('.storybook'));
+  });
+});
+
+describe('disable directives', () => {
+  test('unused disable directive warns', async () => {
+    const messages = await lintFixture(
+      'src/components/core/__fx__/fx.ts',
+      '// oxlint-disable-next-line no-debugger\nexport const x = 1;\n',
+    );
+    assert.ok(
+      messages.some(
+        (m) => m.severity === 'warning' && m.message.includes('Unused oxlint-disable directive'),
+      ),
+      JSON.stringify(messages),
+    );
+  });
+});
+
 const FEATURE = 'src/components/features/__fx__/Fx.tsx';
 const UI = 'src/components/ui/__fx__/fx.tsx';
 

@@ -37,7 +37,6 @@ const PrintNotesSchema = BaseSchema.merge(
   }),
 );
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const AllSchema = z.discriminatedUnion('view', [
   ContentSchema,
   NotesSchema,

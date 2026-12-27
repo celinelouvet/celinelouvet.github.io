@@ -10,6 +10,9 @@ export const tsConfig = defineConfig({
   env: {
     builtin: true,
   },
+  options: {
+    reportUnusedDisableDirectives: 'warn',
+  },
   rules: {
     'constructor-super': 'error',
     'for-direction': 'error',

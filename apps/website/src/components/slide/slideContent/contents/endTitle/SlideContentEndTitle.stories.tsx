@@ -19,7 +19,7 @@ const meta = {
 
 export default meta;
 
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// oxlint-disable-next-line typescript/ban-ts-comment
 // @ts-ignore
 type Story = StoryObj<typeof meta>;
 

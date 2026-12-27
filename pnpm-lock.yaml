@@ -217,6 +217,9 @@ importers:
       '@repo/eslint-config':
         specifier: workspace:*
         version: link:../../packages/config-eslint
+      '@repo/oxlint-config':
+        specifier: workspace:*
+        version: link:../../packages/config-oxlint
       '@repo/typescript-config':
         specifier: workspace:*
         version: link:../../packages/config-typescript
@@ -238,9 +241,15 @@ importers:
       eslint:
         specifier: 10.17.0
         version: 10.17.0
+      oxlint:
+        specifier: 1.99.0
+        version: 1.99.0
       supertest:
         specifier: 7.3.2
         version: 7.3.2
+      tsrs:
+        specifier: 7.1.0
+        version: 7.1.0
       tsup:
         specifier: 9.0.0
         version: 9.0.0(postcss@8.5.35)(typescript@6.0.3)
@@ -490,6 +499,9 @@ importers:
       '@repo/eslint-config':
         specifier: workspace:*
         version: link:../config-eslint
+      '@repo/oxlint-config':
+        specifier: workspace:*
+        version: link:../config-oxlint
       '@repo/typescript-config':
         specifier: workspace:*
         version: link:../config-typescript
@@ -499,6 +511,12 @@ importers:
       eslint:
         specifier: 10.17.0
         version: 10.17.0
+      oxlint:
+        specifier: 1.99.0
+        version: 1.99.0
+      tsrs:
+        specifier: 7.1.0
+        version: 7.1.0
       tsup:
         specifier: 9.0.0
         version: 9.0.0(postcss@8.5.35)(typescript@6.0.3)

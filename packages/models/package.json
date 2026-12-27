@@ -22,8 +22,8 @@
   "scripts": {
     "build": "tsup",
     "build:watch": "tsup --watch",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "lint": "oxlint --type-aware",
+    "lint:fix": "oxlint --type-aware --fix",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
     "clean": "rm -rf dist && rm -rf .turbo"
@@ -33,9 +33,12 @@
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
+    "@repo/oxlint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@types/node": "26.6.12",
     "eslint": "10.17.0",
+    "oxlint": "1.99.0",
+    "tsrs": "7.1.0",
     "tsup": "9.0.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0",
