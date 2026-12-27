@@ -9,31 +9,29 @@ type CollapsibleTriggerVariantProps = {
 };
 
 export interface CollapsibleTriggerProps
-  extends ButtonProps,
-    React.PropsWithChildren<CollapsibleTriggerVariantProps> {}
+  extends ButtonProps, React.PropsWithChildren<CollapsibleTriggerVariantProps> {}
 
-export const CollapsibleTrigger = React.forwardRef<
-  HTMLButtonElement,
-  CollapsibleTriggerProps
->(function CollapsibleTrigger(props, ref) {
-  const { open, onOpenChange, ...restProps } = props;
+export const CollapsibleTrigger = React.forwardRef<HTMLButtonElement, CollapsibleTriggerProps>(
+  function CollapsibleTrigger(props, ref) {
+    const { open, onOpenChange, ...restProps } = props;
 
-  const { t } = useTranslation('components', {
-    keyPrefix: 'moreLessCollapsible',
-  });
+    const { t } = useTranslation('components', {
+      keyPrefix: 'moreLessCollapsible',
+    });
 
-  const text = open ? t('less') : t('more');
-  const icon = open ? <BsChevronContract /> : <BsChevronExpand />;
+    const text = open ? t('less') : t('more');
+    const icon = open ? <BsChevronContract /> : <BsChevronExpand />;
 
-  return (
-    <Button
-      onClick={() => onOpenChange(!open)}
-      variant="outline"
-      size="sm"
-      {...restProps}
-      ref={ref}
-    >
-      {text} {icon}
-    </Button>
-  );
-});
+    return (
+      <Button
+        onClick={() => onOpenChange(!open)}
+        variant="outline"
+        size="sm"
+        {...restProps}
+        ref={ref}
+      >
+        {text} {icon}
+      </Button>
+    );
+  },
+);

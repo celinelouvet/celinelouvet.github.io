@@ -3,11 +3,7 @@ import React, { Suspense } from 'react';
 
 import { List } from 'src/components/core';
 import { Loading } from 'src/components/features';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const MvpInfra = React.lazy(() =>
   import('./components/MvpInfra').then((module) => ({
@@ -33,18 +29,15 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      D’un point de vue technique, nous aurons un monolithe, car on n’a pas de
-      besoin spécifique de scalabilité ou autre.
+      D’un point de vue technique, nous aurons un monolithe, car on n’a pas de besoin spécifique de
+      scalabilité ou autre.
     </Text>
 
     <List.Root as="ol">
       <List.Item>
-        Marc sera administrateur et aura le droit d’utiliser l’interface
-        d’administration.
+        Marc sera administrateur et aura le droit d’utiliser l’interface d’administration.
       </List.Item>
-      <List.Item>
-        Lucie, elle n’aura que le droit d’utiliser l’interface publique.
-      </List.Item>
+      <List.Item>Lucie, elle n’aura que le droit d’utiliser l’interface publique.</List.Item>
     </List.Root>
   </SlideNote>
 );

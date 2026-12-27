@@ -1,11 +1,7 @@
 import { Box, Center, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -44,17 +40,12 @@ export const note = (
   <SlideNote>
     <Text>En fait, ce que j’ai vécu, c’est exactement ça.</Text>
     <Text>
-      Au début, tous les soirs, j’avais l’impression d’avoir tellement réfléchi
-      que mon cerveau allait imploser.
+      Au début, tous les soirs, j’avais l’impression d’avoir tellement réfléchi que mon cerveau
+      allait imploser.
     </Text>
-    <Text>
-      Puis j’ai compris les principes de base et j’ai pu avancer sérieusement.
-    </Text>
+    <Text>Puis j’ai compris les principes de base et j’ai pu avancer sérieusement.</Text>
     <Text>Puis après, bam les monades, nouveau mur à passer.</Text>
-    <Text>
-      Je n’ai pas rencontré le mur suivant, la liquiditation est arrivée avant
-      😅.
-    </Text>
+    <Text>Je n’ai pas rencontré le mur suivant, la liquiditation est arrivée avant 😅.</Text>
   </SlideNote>
 );
 

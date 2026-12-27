@@ -1,11 +1,7 @@
 import { Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -35,9 +31,7 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    <Text>
-      Au même moment, Clever Cloud cherche à en promouvoir l’hébergement.
-    </Text>
+    <Text>Au même moment, Clever Cloud cherche à en promouvoir l’hébergement.</Text>
   </SlideNote>
 );
 

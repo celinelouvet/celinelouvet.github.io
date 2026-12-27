@@ -17,10 +17,7 @@ export function useSurveySankeyData(
   talkSubjectId?: string | string[],
   conventionId?: string | string[],
 ) {
-  const { surveyPoll, loading, results, error } = useSurveyResults(
-    talkSubjectId,
-    conventionId,
-  );
+  const { surveyPoll, loading, results, error } = useSurveyResults(talkSubjectId, conventionId);
 
   const hasFoundSurvey = surveyPoll !== null;
   const data = React.useMemo(
@@ -42,8 +39,7 @@ function buildSankeyData(
   results: Record<string, Record<'yes' | 'no', number>>,
 ): DataNode[] {
   const links = questions.flatMap(({ id: sourceId, question }) => {
-    const questionResults =
-      results[sourceId] ?? ({} as Record<'yes' | 'no', number>);
+    const questionResults = results[sourceId] ?? ({} as Record<'yes' | 'no', number>);
 
     return question.choices.map(
       (choice) =>
@@ -57,9 +53,7 @@ function buildSankeyData(
   return [['From', 'To', 'Weight'], ...links];
 }
 
-function filterQuestionsToShow(
-  questions: SurveyPoll['questions'],
-): QuestionToShow[] {
+function filterQuestionsToShow(questions: SurveyPoll['questions']): QuestionToShow[] {
   return [...questions.entries()]
     .filter(([, question]) => question.type === 'choice')
     .map(([id, question]) => ({

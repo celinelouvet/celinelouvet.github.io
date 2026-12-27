@@ -1,8 +1,5 @@
 import { Box, Stack } from '@chakra-ui/react';
-import {
-  type SurveyPollChoice,
-  type SurveyPollChoiceQuestion,
-} from '@repo/models';
+import { type SurveyPollChoice, type SurveyPollChoiceQuestion } from '@repo/models';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { ColorModeButton } from 'src/components/ui';
@@ -48,15 +45,9 @@ export const SurveyQuestionResults: Story = {
           <ColorModeButton />
         </Box>
 
-        <SurveyQuestionResultsComponent
-          question={questionWithoutResults}
-          results={{}}
-        />
+        <SurveyQuestionResultsComponent question={questionWithoutResults} results={{}} />
 
-        <SurveyQuestionResultsComponent
-          question={questionWithResults}
-          results={results}
-        />
+        <SurveyQuestionResultsComponent question={questionWithResults} results={results} />
       </Stack>
     );
   },

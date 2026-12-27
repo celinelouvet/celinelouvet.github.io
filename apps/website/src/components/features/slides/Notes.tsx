@@ -17,7 +17,5 @@ export const Notes: React.FC<NotesProps> = function Notes({ talkSubjectId }) {
 
   const slides = slideDeck.slides();
 
-  return (
-    <SlideDeck slides={slides} view={ViewTypes.notes} messageRoot="talk" />
-  );
+  return <SlideDeck slides={slides} view={ViewTypes.notes} messageRoot="talk" />;
 };

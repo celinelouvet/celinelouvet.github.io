@@ -3,11 +3,7 @@ import type * as React from 'react';
 
 import { H2Heading, H3Heading } from 'src/components/core';
 
-import {
-  type ContentTitleWith2Columns,
-  SlideContentTypes,
-  colorMode,
-} from '../../types';
+import { type ContentTitleWith2Columns, SlideContentTypes, colorMode } from '../../types';
 import { SlideContentFullContent } from '../fullContent';
 
 type SlideContentTitleWith2ColumnsProps = Omit<BoxProps, 'children'> &
@@ -38,22 +34,10 @@ export const SlideContentTitleWith2Columns: React.FC<SlideContentTitleWith2Colum
         colormode={colorMode.light}
         type={SlideContentTypes.fullContent}
       >
-        <Stack
-          width="100%"
-          height="100%"
-          alignItems="stretch"
-          gap="brand.100"
-          overflow="hidden"
-        >
+        <Stack width="100%" height="100%" alignItems="stretch" gap="brand.100" overflow="hidden">
           <Box>{titleWithCorner}</Box>
 
-          <HStack
-            width="100%"
-            height="100%"
-            alignItems="flex-start"
-            gap="2%"
-            overflow="hidden"
-          >
+          <HStack width="100%" height="100%" alignItems="flex-start" gap="2%" overflow="hidden">
             <Box width="30%" height="100%">
               {column1}
             </Box>

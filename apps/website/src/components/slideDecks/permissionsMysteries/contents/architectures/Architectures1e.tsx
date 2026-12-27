@@ -3,11 +3,7 @@ import React, { Suspense } from 'react';
 
 import { H3Heading, Link } from 'src/components/core';
 import { Loading } from 'src/components/features';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 import { PostIt } from 'src/components/slideDecks/components';
 
 const Monolith3 = React.lazy(() =>
@@ -54,12 +50,12 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Ca sera l’occasion d’utiliser le pattern du monolithe modulaire pour
-      préparer un futur découpage en microservices.
+      Ca sera l’occasion d’utiliser le pattern du monolithe modulaire pour préparer un futur
+      découpage en microservices.
     </Text>
     <Text>
-      Thomas Pierrain a écrit un article sur le sujet qui explique en détail ce
-      pattern et je crois qu’il a fait un talk à Devoxx dessus.
+      Thomas Pierrain a écrit un article sur le sujet qui explique en détail ce pattern et je crois
+      qu’il a fait un talk à Devoxx dessus.
     </Text>
   </SlideNote>
 );

@@ -2,11 +2,7 @@ import { Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { ThumbsDown } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -38,9 +34,7 @@ export const note = (
   <SlideNote>
     <Text>C’est tendu, mais ça me parait jouable.</Text>
     <Text>Mais je sors d’ESN.</Text>
-    <Text>
-      Je suis habituée à ce qu’un client paie pour obtenir ce qu’il veut.
-    </Text>
+    <Text>Je suis habituée à ce qu’un client paie pour obtenir ce qu’il veut.</Text>
   </SlideNote>
 );
 

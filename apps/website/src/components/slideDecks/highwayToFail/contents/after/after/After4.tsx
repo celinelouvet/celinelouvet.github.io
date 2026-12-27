@@ -1,11 +1,7 @@
 import { List, Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -28,12 +24,8 @@ export const content = (
   >
     <Stack gap="brand.100">
       <List.Root variant="slide">
-        <List.Item>
-          Des nouvelles connaissances dans des métiers inconnus
-        </List.Item>
-        <List.Item>
-          Une nouvelle manière de penser mon code, « types first »
-        </List.Item>
+        <List.Item>Des nouvelles connaissances dans des métiers inconnus</List.Item>
+        <List.Item>Une nouvelle manière de penser mon code, « types first »</List.Item>
         <List.Item>Une sensation d’échec profonde</List.Item>
         <List.Item>Un épuisement profond</List.Item>
       </List.Root>
@@ -45,8 +37,8 @@ export const note = (
   <SlideNote>
     <Text>Et par-dessus ça, je ressens un épuisement profond.</Text>
     <Text>
-      Je viens de passer 1 an, 1 an 1/2 à me donner à 200%. Mon fils était ma
-      bouée pour m’obliger à m’arrêter.
+      Je viens de passer 1 an, 1 an 1/2 à me donner à 200%. Mon fils était ma bouée pour m’obliger à
+      m’arrêter.
     </Text>
   </SlideNote>
 );

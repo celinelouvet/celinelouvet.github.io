@@ -1,11 +1,7 @@
 import { Box, Center, HStack, Stack, Text, chakra } from '@chakra-ui/react';
 import { PieChart } from 'react-minimal-pie-chart';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const onBudget = [
   { title: 'Oui', value: 44, color: '#4990bf', labelColor: '#f3f8fb' },
@@ -35,12 +31,7 @@ export const content = (
     alignContent="flex-start"
     topRightCorner="2015"
   >
-    <HStack
-      width="100%"
-      height="100%"
-      alignItems="center"
-      justifyContent="space-evenly"
-    >
+    <HStack width="100%" height="100%" alignItems="center" justifyContent="space-evenly">
       {data.map(({ title, results, hidden }) => (
         <Center
           key={title}
@@ -53,9 +44,7 @@ export const content = (
           <Box width="90%">
             <PieChart
               data={results}
-              label={({ dataEntry }) =>
-                `${dataEntry.title} (${dataEntry.value}%)`
-              }
+              label={({ dataEntry }) => `${dataEntry.title} (${dataEntry.value}%)`}
               labelStyle={(dataIndex) => {
                 const dataEntry = results[dataIndex];
                 return {

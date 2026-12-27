@@ -1,17 +1,10 @@
 import { Center, Text } from '@chakra-ui/react';
 
 import { Link } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
-  <SlideContent
-    type={SlideContentTypes.titleWithContent}
-    title="Résultats du sondage"
-  >
+  <SlideContent type={SlideContentTypes.titleWithContent} title="Résultats du sondage">
     <Center width="100%" height="100%">
       <Link.Internal
         to="/voxxedlux/results"

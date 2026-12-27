@@ -5,13 +5,7 @@ import { join } from 'node:path';
 
 import { readRootFolderArg } from './readArgs.mjs';
 
-const content = [
-  '.gcloudignore',
-  '.gitignore',
-  'README.md',
-  '.turbo',
-  'node_modules',
-].join('\n');
+const content = ['.gcloudignore', '.gitignore', 'README.md', '.turbo', 'node_modules'].join('\n');
 
 /** @type {(root: string) => Promise<void>} */
 const createGcloudIgnore = async (root) => {

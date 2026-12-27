@@ -2,11 +2,7 @@ import { Text } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { Failure } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -36,8 +32,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Et là, le couperet : Les investisseurs nous disent de revenir après avoir
-      généré du chiffre d’affaires
+      Et là, le couperet : Les investisseurs nous disent de revenir après avoir généré du chiffre
+      d’affaires
     </Text>
   </SlideNote>
 );

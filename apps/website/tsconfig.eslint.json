@@ -1,12 +1,6 @@
 {
   "extends": "./tsconfig.json",
 
-  "include": [
-    "src",
-    "server",
-    "eslint.config.mjs",
-    "tsup.config.ts",
-    "vite.config.mts"
-  ],
+  "include": ["src", "server", "eslint.config.mjs", "tsup.config.ts", "vite.config.mts"],
   "exclude": [".storybook"]
 }

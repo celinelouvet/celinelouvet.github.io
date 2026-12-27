@@ -20,27 +20,14 @@ export const TalkFairvioo3: React.FC = () => (
       />
     </g>
     <defs>
-      <pattern
-        id="fairvioo3Pattern0"
-        patternContentUnits="objectBoundingBox"
-        width="1"
-        height="1"
-      >
+      <pattern id="fairvioo3Pattern0" patternContentUnits="objectBoundingBox" width="1" height="1">
         <use
           xlinkHref="#fairvioo3Image0"
           transform="matrix(0.00104167 0 0 0.00185185 0 -0.0583333)"
         />
       </pattern>
-      <pattern
-        id="fairvioo3Pattern1"
-        patternContentUnits="objectBoundingBox"
-        width="1"
-        height="1"
-      >
-        <use
-          xlinkHref="#fairvioo3Image1"
-          transform="scale(0.000912409 0.00111235)"
-        />
+      <pattern id="fairvioo3Pattern1" patternContentUnits="objectBoundingBox" width="1" height="1">
+        <use xlinkHref="#fairvioo3Image1" transform="scale(0.000912409 0.00111235)" />
       </pattern>
       <clipPath id="fairvioo3ClipPath">
         <rect width="960" height="603" fill="white" />

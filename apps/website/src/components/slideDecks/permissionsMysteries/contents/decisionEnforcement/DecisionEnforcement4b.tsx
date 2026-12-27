@@ -1,22 +1,10 @@
-import {
-  Center,
-  Flex,
-  HStack,
-  Icon,
-  Stack,
-  Text,
-  chakra,
-} from '@chakra-ui/react';
+import { Center, Flex, HStack, Icon, Stack, Text, chakra } from '@chakra-ui/react';
 import React, { Suspense } from 'react';
 import { BsArrowReturnRight } from 'react-icons/bs';
 
 import { H3Heading, List } from 'src/components/core';
 import { Loading } from 'src/components/features';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const Brace = React.lazy(() =>
   import('./components/Brace').then((module) => ({
@@ -36,12 +24,7 @@ export const content = (
         <List.Root gap="brand.200">
           <List.Item>
             <Text>Liste de règles</Text>
-            <Flex
-              alignItems="center"
-              gap="brand.50"
-              marginLeft="brand.100"
-              opacity={0}
-            >
+            <Flex alignItems="center" gap="brand.50" marginLeft="brand.100" opacity={0}>
               <Icon as={BsArrowReturnRight} />
               <chakra.span>
                 <strong>Logique</strong> d’autorisation

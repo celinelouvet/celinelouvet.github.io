@@ -2,11 +2,7 @@ import { Flex, Icon, Stack, Text, chakra } from '@chakra-ui/react';
 import * as React from 'react';
 import { BsArrowReturnRight } from 'react-icons/bs';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -46,8 +42,7 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Petit bonus: les dons aux associations sont déductibles des impots sur le
-      chiffre d’affaire.
+      Petit bonus: les dons aux associations sont déductibles des impots sur le chiffre d’affaire.
     </Text>
   </SlideNote>
 );

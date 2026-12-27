@@ -18,12 +18,7 @@ export const MenuTitle: Story = {
 
   decorators: [
     (Story) => (
-      <Flex
-        backgroundGradient="brand"
-        marginBottom="3"
-        paddingBottom="1.5"
-        paddingLeft="4"
-      >
+      <Flex backgroundGradient="brand" marginBottom="3" paddingBottom="1.5" paddingLeft="4">
         <Story />
       </Flex>
     ),

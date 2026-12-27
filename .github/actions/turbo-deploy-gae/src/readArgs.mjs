@@ -43,9 +43,7 @@ export const readServiceArg = () => {
 /** @type {() => string} */
 export const readRootFolderArg = () => {
   const rootFolderArg = process.argv.find((arg) => arg.startsWith('--root='));
-  const rootFolder = Boolean(rootFolderArg)
-    ? rootFolderArg.split('=')[1]
-    : undefined;
+  const rootFolder = Boolean(rootFolderArg) ? rootFolderArg.split('=')[1] : undefined;
 
   if (rootFolder === undefined) {
     throw new Error(`Unknown root folder: ${rootFolder}`);
@@ -58,9 +56,7 @@ export const readRootFolderArg = () => {
 /** @type {() => string} */
 export const readDistFolderArg = () => {
   const distFolderArg = process.argv.find((arg) => arg.startsWith('--dist='));
-  const distFolder = Boolean(distFolderArg)
-    ? distFolderArg.split('=')[1]
-    : undefined;
+  const distFolder = Boolean(distFolderArg) ? distFolderArg.split('=')[1] : undefined;
 
   if (distFolder === undefined) {
     throw new Error(`Unknown dist folder: ${distFolder}`);

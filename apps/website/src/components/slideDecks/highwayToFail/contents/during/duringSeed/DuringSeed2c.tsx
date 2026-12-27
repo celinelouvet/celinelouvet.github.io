@@ -1,11 +1,7 @@
 import { List, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -39,8 +35,7 @@ export const note = (
     <Text>Soit vous avez déjà un chiffre d’affaires qui se créé.</Text>
     <Text>C’est encore mieux si vous avez les 2, bien sur.</Text>
     <Text>
-      Malheureusement pour nous, Fairvioo n’a rien de révolutionnaire, sauf
-      l’aspect éthique.
+      Malheureusement pour nous, Fairvioo n’a rien de révolutionnaire, sauf l’aspect éthique.
     </Text>
   </SlideNote>
 );

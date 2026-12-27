@@ -2,11 +2,7 @@ import { Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { ThumbsDown } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -29,9 +25,7 @@ export const content = (
     topRightCorner="Mi-Décembre 2017"
   >
     <Stack width="100%" gap="brand.200">
-      <ThumbsDown variant="slide">
-        Nécessité de se démarquer rapidement
-      </ThumbsDown>
+      <ThumbsDown variant="slide">Nécessité de se démarquer rapidement</ThumbsDown>
       <ThumbsDown variant="slide">Contenu du MVP</ThumbsDown>
     </Stack>
   </SlideContent>

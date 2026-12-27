@@ -24,22 +24,15 @@ export const Content = React.forwardRef<HTMLDivElement, ContentProps>(
   },
 );
 
-export const CloseTrigger = React.forwardRef<
-  HTMLButtonElement,
-  ChakraDrawer.CloseTriggerProps
->(function DrawerCloseTrigger(props, ref) {
-  return (
-    <ChakraDrawer.CloseTrigger
-      position="absolute"
-      top="2"
-      insetEnd="2"
-      {...props}
-      asChild
-    >
-      <CloseButton size="sm" ref={ref} />
-    </ChakraDrawer.CloseTrigger>
-  );
-});
+export const CloseTrigger = React.forwardRef<HTMLButtonElement, ChakraDrawer.CloseTriggerProps>(
+  function DrawerCloseTrigger(props, ref) {
+    return (
+      <ChakraDrawer.CloseTrigger position="absolute" top="2" insetEnd="2" {...props} asChild>
+        <CloseButton size="sm" ref={ref} />
+      </ChakraDrawer.CloseTrigger>
+    );
+  },
+);
 
 export const ActionTrigger = ChakraDrawer.ActionTrigger;
 export const Backdrop = ChakraDrawer.Backdrop;

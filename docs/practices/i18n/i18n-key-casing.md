@@ -22,7 +22,7 @@ Keys that mirror enum values keep the value's UPPERCASE (`remoteType.FULLTIME`).
 
 Nesting matches the `keyPrefix` sections components use. `_one` / `_other` is the suffix i18next picks
 from `count`. Keeping enum-mirroring keys identical to the value lets code build the key directly:
-`` t(`remoteType.${type}`) ``.
+``t(`remoteType.${type}`)``.
 
 ## Examples
 
@@ -71,5 +71,5 @@ Flag any violations with a reference to this practice and a suggestion for how t
 ## Stage History
 
 | Stage    | Date       | Notes               |
-|----------|------------|---------------------|
+| -------- | ---------- | ------------------- |
 | Standard | 2026-12-22 | Extracted from code |

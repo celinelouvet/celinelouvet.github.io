@@ -47,9 +47,6 @@ describe('printPdf', () => {
     const unreachableUrl = await listen(closedServer);
     closedServer.close();
 
-    await assert.rejects(
-      printPdf(unreachableUrl, outFolder),
-      /ERR_CONNECTION_REFUSED/,
-    );
+    await assert.rejects(printPdf(unreachableUrl, outFolder), /ERR_CONNECTION_REFUSED/);
   });
 });

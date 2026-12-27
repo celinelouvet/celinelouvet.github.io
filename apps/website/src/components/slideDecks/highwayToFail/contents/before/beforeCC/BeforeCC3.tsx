@@ -1,10 +1,6 @@
 import { Box, Stack, Text } from '@chakra-ui/react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { VerticalTimelineBefore } from '../components';
 
@@ -26,8 +22,8 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    Après discussion, ils vont me proposer une rupture de la période d’essai. Il
-    s’agit de me permettre de bénéficier des allocations chômage.
+    Après discussion, ils vont me proposer une rupture de la période d’essai. Il s’agit de me
+    permettre de bénéficier des allocations chômage.
   </SlideNote>
 );
 

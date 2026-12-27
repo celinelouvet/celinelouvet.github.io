@@ -1,7 +1,6 @@
 import type { Slide } from 'src/components/slide';
 
 import KnowYourExisting1 from './KnowYourExisting1';
-import KnowYourExisting10 from './KnowYourExisting10';
 import KnowYourExisting2 from './KnowYourExisting2';
 import KnowYourExisting2b from './KnowYourExisting2b';
 import KnowYourExisting2c from './KnowYourExisting2c';
@@ -32,6 +31,7 @@ import KnowYourExisting8e from './KnowYourExisting8e';
 import KnowYourExisting9 from './KnowYourExisting9';
 import KnowYourExisting9b from './KnowYourExisting9b';
 import KnowYourExisting9c from './KnowYourExisting9c';
+import KnowYourExisting10 from './KnowYourExisting10';
 
 export default [
   KnowYourExisting1,

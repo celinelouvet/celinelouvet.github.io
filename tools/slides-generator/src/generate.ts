@@ -1,4 +1,5 @@
 import path from 'node:path';
+
 import { Browser, launch, Page } from 'puppeteer';
 
 import { prepareOutputFolder } from './folder.ts';
@@ -32,17 +33,11 @@ async function openPage(browser: Browser): Promise<Page> {
 }
 
 async function emulateLightScreenEvenWhenPrinting(page: Page): Promise<void> {
-  await page.emulateMediaFeatures([
-    { name: 'prefers-color-scheme', value: 'light' },
-  ]);
+  await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
   await page.emulateMediaType('screen');
 }
 
-async function printPage(
-  url: string,
-  page: Page,
-  outFolder: string,
-): Promise<void> {
+async function printPage(url: string, page: Page, outFolder: string): Promise<void> {
   try {
     console.log('[PDF] Generating PDF for page', { url });
 

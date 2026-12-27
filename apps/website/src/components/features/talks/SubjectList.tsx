@@ -11,30 +11,27 @@ type SubjectListProps = {
   subjects: Map<string, TalkSubject>;
 };
 
-export const SubjectList = React.forwardRef<HTMLDivElement, SubjectListProps>(
-  function SubjectList({ subjects }, ref) {
-    const { t } = useTranslation('talks');
+export const SubjectList = React.forwardRef<HTMLDivElement, SubjectListProps>(function SubjectList(
+  { subjects },
+  ref,
+) {
+  const { t } = useTranslation('talks');
 
-    if (subjects.size === 0) {
-      return null;
-    }
+  if (subjects.size === 0) {
+    return null;
+  }
 
-    const sortedSubjects = [...subjects.entries()].reverse();
+  const sortedSubjects = [...subjects.entries()].reverse();
 
-    return (
-      <Box id="subjects" ref={ref}>
-        <H2Heading>{t('subjects')}</H2Heading>
+  return (
+    <Box id="subjects" ref={ref}>
+      <H2Heading>{t('subjects')}</H2Heading>
 
-        <Stack gap="6">
-          {sortedSubjects.map(([subjectId, talkSubject]) => (
-            <Subject
-              key={subjectId}
-              subjectId={subjectId}
-              subject={talkSubject}
-            />
-          ))}
-        </Stack>
-      </Box>
-    );
-  },
-);
+      <Stack gap="6">
+        {sortedSubjects.map(([subjectId, talkSubject]) => (
+          <Subject key={subjectId} subjectId={subjectId} subject={talkSubject} />
+        ))}
+      </Stack>
+    </Box>
+  );
+});

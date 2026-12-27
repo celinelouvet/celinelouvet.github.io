@@ -5,9 +5,7 @@ import { type Podcast } from 'src/data';
 
 export type TitleTextProps = Pick<Podcast, 'title'>;
 
-export const TitleText: React.FC<TitleTextProps> = function TitleText({
-  title,
-}) {
+export const TitleText: React.FC<TitleTextProps> = function TitleText({ title }) {
   if (!title) {
     return null;
   }

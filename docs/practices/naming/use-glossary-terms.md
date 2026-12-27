@@ -21,27 +21,27 @@ paths:
 
 Name domain concepts with the terms in the first column of this table; avoid the ones in the last column.
 
-| Term | Meaning | Avoid |
-|---|---|---|
-| Talk subject (`talkSubjectId`) | The reusable topic of a talk; its id is the deck key and the slides route param | "subject" alone, `talkId` |
-| Talk | One delivery of a talk subject at a convention (`subjectId` + `conventionId` + `when`) | |
-| Convention (`conventionId`) | The event (conference, meetup) where a talk is given | "event" |
-| Slide deck | `Slide[]` + metadata for a talk subject | |
-| Section | Folder of slides opening with a title slide | |
-| Slide | `{ content, note }` | |
-| Content / Note | What the audience sees / speaker notes | |
-| View | Render mode: `content`, `notes`, `print`, `printNotes` | |
-| Survey | Audience questionnaire for a talk, per convention | "poll" |
-| Survey result | One submission (`surveyId`, `title`, `values`) | |
-| Version (`VERSION_NAME`) | Deployed branch name that partitions Datastore data | |
-| Tracking | Analytics log entry sent from the browser | |
-| Resume | The whole CV data object | "CV" (except UI copy) |
-| Experience / Role / Task / Project / Stack | CV job entries and their parts | "technos" |
-| Volunteering | Association roles | |
-| Podcast | Interview appearance | "Interviews" (UI label only) |
-| Biography / Description / Summary | Three distinct text blocks | |
-| Period (`from` / `to`) | Date range; conventions use `start`/`end`, talks and podcasts `when` | |
-| coming / toCome / alreadyDone | Upcoming vs past items | |
+| Term                                       | Meaning                                                                                | Avoid                        |
+| ------------------------------------------ | -------------------------------------------------------------------------------------- | ---------------------------- |
+| Talk subject (`talkSubjectId`)             | The reusable topic of a talk; its id is the deck key and the slides route param        | "subject" alone, `talkId`    |
+| Talk                                       | One delivery of a talk subject at a convention (`subjectId` + `conventionId` + `when`) |                              |
+| Convention (`conventionId`)                | The event (conference, meetup) where a talk is given                                   | "event"                      |
+| Slide deck                                 | `Slide[]` + metadata for a talk subject                                                |                              |
+| Section                                    | Folder of slides opening with a title slide                                            |                              |
+| Slide                                      | `{ content, note }`                                                                    |                              |
+| Content / Note                             | What the audience sees / speaker notes                                                 |                              |
+| View                                       | Render mode: `content`, `notes`, `print`, `printNotes`                                 |                              |
+| Survey                                     | Audience questionnaire for a talk, per convention                                      | "poll"                       |
+| Survey result                              | One submission (`surveyId`, `title`, `values`)                                         |                              |
+| Version (`VERSION_NAME`)                   | Deployed branch name that partitions Datastore data                                    |                              |
+| Tracking                                   | Analytics log entry sent from the browser                                              |                              |
+| Resume                                     | The whole CV data object                                                               | "CV" (except UI copy)        |
+| Experience / Role / Task / Project / Stack | CV job entries and their parts                                                         | "technos"                    |
+| Volunteering                               | Association roles                                                                      |                              |
+| Podcast                                    | Interview appearance                                                                   | "Interviews" (UI label only) |
+| Biography / Description / Summary          | Three distinct text blocks                                                             |                              |
+| Period (`from` / `to`)                     | Date range; conventions use `start`/`end`, talks and podcasts `when`                   |                              |
+| coming / toCome / alreadyDone              | Upcoming vs past items                                                                 |                              |
 
 ## Rationale
 
@@ -86,5 +86,5 @@ Flag any violations with a reference to this practice and a suggestion for how t
 ## Stage History
 
 | Stage    | Date       | Notes               |
-|----------|------------|---------------------|
+| -------- | ---------- | ------------------- |
 | Standard | 2026-12-22 | Extracted from code |

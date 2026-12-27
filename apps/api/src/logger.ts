@@ -7,10 +7,7 @@ import { type APIHandler } from './type';
 
 const loggerSchema = z.object({
   message: z.string(),
-  metadata: z.record(
-    z.string(),
-    z.string().or(z.boolean()).nullable().optional(),
-  ),
+  metadata: z.record(z.string(), z.string().or(z.boolean()).nullable().optional()),
 });
 type Logger = z.infer<typeof loggerSchema>;
 

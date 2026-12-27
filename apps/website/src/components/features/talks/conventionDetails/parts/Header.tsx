@@ -12,12 +12,7 @@ export type HeaderProps = {
 
 export const Header: React.FC<HeaderProps> = function Header({ convention }) {
   return (
-    <Flex
-      gap="2"
-      alignItems="baseline"
-      direction={{ base: 'column', xl: 'row' }}
-      flexWrap="wrap"
-    >
+    <Flex gap="2" alignItems="baseline" direction={{ base: 'column', xl: 'row' }} flexWrap="wrap">
       <H3Heading>{convention.name}</H3Heading>
       <DateLanguage {...convention} />
     </Flex>

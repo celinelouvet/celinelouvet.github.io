@@ -14,10 +14,7 @@ export const Timeline2: React.FC = () => {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <path
-        d="M0 186H1223.72L1258.08 235.5L1223.72 276H0L39.1925 231L0 186Z"
-        fill={pathColor}
-      />
+      <path d="M0 186H1223.72L1258.08 235.5L1223.72 276H0L39.1925 231L0 186Z" fill={pathColor} />
       <path
         d="M533 186H1239.89L1259.74 235.5L1239.89 276H533L555.64 231L533 186Z"
         fill={midColor}

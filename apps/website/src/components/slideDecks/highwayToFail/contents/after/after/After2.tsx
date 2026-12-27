@@ -1,11 +1,7 @@
 import { List, Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -28,12 +24,8 @@ export const content = (
   >
     <Stack gap="brand.100">
       <List.Root variant="slide">
-        <List.Item>
-          Des nouvelles connaissances dans des métiers inconnus
-        </List.Item>
-        <List.Item>
-          Une nouvelle manière de penser mon code, « types first »
-        </List.Item>
+        <List.Item>Des nouvelles connaissances dans des métiers inconnus</List.Item>
+        <List.Item>Une nouvelle manière de penser mon code, « types first »</List.Item>
       </List.Root>
     </Stack>
   </SlideContent>
@@ -42,8 +34,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      J’ai aussi découvert une nouvelle manière de penser mon code. Je commence
-      par les types et le reste suit.
+      J’ai aussi découvert une nouvelle manière de penser mon code. Je commence par les types et le
+      reste suit.
     </Text>
   </SlideNote>
 );

@@ -8,9 +8,7 @@ export type DescriptionProps = {
   descriptions: string[];
 };
 
-export const Description: React.FC<DescriptionProps> = function Description({
-  descriptions,
-}) {
+export const Description: React.FC<DescriptionProps> = function Description({ descriptions }) {
   const { t } = useTranslation('resume', { keyPrefix: 'description' });
 
   return (

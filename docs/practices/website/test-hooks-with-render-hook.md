@@ -102,5 +102,5 @@ Flag any violations with a reference to this practice and a suggestion for how t
 ## Stage History
 
 | Stage    | Date       | Notes                                |
-|----------|------------|--------------------------------------|
+| -------- | ---------- | ------------------------------------ |
 | Standard | 2026-12-25 | Added with the website's first tests |

@@ -2,11 +2,7 @@ import { Box, Center, Text } from '@chakra-ui/react';
 import * as React from 'react';
 import { PieChart } from 'react-minimal-pie-chart';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -58,10 +54,7 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    <Text>
-      Chacun d’eux me cède 10% de ses parts. Je dis bien « céder », le mot est
-      important.
-    </Text>
+    <Text>Chacun d’eux me cède 10% de ses parts. Je dis bien « céder », le mot est important.</Text>
     <Text>Ce qui m’amène à 20% et eux à 40%.</Text>
   </SlideNote>
 );

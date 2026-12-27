@@ -1,11 +1,7 @@
 import { Box, List, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -42,8 +38,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Ce sont 2 anciens de la fac de Paris Dauphine, sur des formations
-      orientées business et marketing.
+      Ce sont 2 anciens de la fac de Paris Dauphine, sur des formations orientées business et
+      marketing.
     </Text>
   </SlideNote>
 );

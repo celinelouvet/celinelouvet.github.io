@@ -11,9 +11,7 @@ export type EducationsProps = {
   educations: Education[];
 };
 
-export const Educations: React.FC<EducationsProps> = function Educations({
-  educations,
-}) {
+export const Educations: React.FC<EducationsProps> = function Educations({ educations }) {
   const { t } = useTranslation('resume', { keyPrefix: 'educations' });
 
   return (

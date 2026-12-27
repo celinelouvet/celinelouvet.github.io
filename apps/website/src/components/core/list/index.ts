@@ -4,12 +4,7 @@ import {
   type ThemingConfig,
 } from '@chakra-ui/react';
 
-import {
-  LinkItem,
-  type LinkItemProps,
-  TextItem,
-  type TextItemProps,
-} from './components';
+import { LinkItem, type LinkItemProps, TextItem, type TextItemProps } from './components';
 import { listSlotRecipe } from './List.slot-recipe';
 
 export const listSlotRecipes = {

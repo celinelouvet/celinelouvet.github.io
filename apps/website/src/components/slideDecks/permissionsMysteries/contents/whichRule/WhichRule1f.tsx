@@ -1,11 +1,7 @@
 import { HStack, Icon, List, Stack, Text, chakra } from '@chakra-ui/react';
 import { BsArrowReturnRight } from 'react-icons/bs';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
   <SlideContent
@@ -63,9 +59,7 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    <Text>
-      Et la dernière: A quoi cette personne essaie-t-elle de le faire ?
-    </Text>
+    <Text>Et la dernière: A quoi cette personne essaie-t-elle de le faire ?</Text>
   </SlideNote>
 );
 

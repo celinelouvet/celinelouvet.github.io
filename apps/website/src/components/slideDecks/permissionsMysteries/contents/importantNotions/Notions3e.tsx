@@ -1,11 +1,7 @@
 import { HStack, Stack, Text } from '@chakra-ui/react';
 
 import { H3Heading } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 import { ProgressiveList } from 'src/components/slideDecks/components';
 
 const examples = [
@@ -34,8 +30,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Ou une délégation de droits, quand un service appelle un autre service à
-      la place de l’utilisateur. L’utilisateur va, alors, déléguer ses droits.
+      Ou une délégation de droits, quand un service appelle un autre service à la place de
+      l’utilisateur. L’utilisateur va, alors, déléguer ses droits.
     </Text>
   </SlideNote>
 );

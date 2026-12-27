@@ -1,11 +1,7 @@
 import { Flex, Icon, Stack, Text, chakra } from '@chakra-ui/react';
 import { BsArrowReturnRight } from 'react-icons/bs';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
   <SlideContent
@@ -15,9 +11,7 @@ export const content = (
     alignContent="flex-start"
   >
     <Stack gap="brand.50" width="100%" height="100%">
-      <chakra.span>
-        Application permettant d’écrire et de publier des articles
-      </chakra.span>
+      <chakra.span>Application permettant d’écrire et de publier des articles</chakra.span>
 
       <Flex alignItems="center" gap="brand.50" marginLeft="brand.100">
         <Icon as={BsArrowReturnRight} />
@@ -30,8 +24,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      On va considérer un système de blog privé. On va donc pouvoir écrire des
-      articles et les publier.
+      On va considérer un système de blog privé. On va donc pouvoir écrire des articles et les
+      publier.
     </Text>
   </SlideNote>
 );

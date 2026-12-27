@@ -11,31 +11,29 @@ type VolunteeringWorksProps = {
   resume: Pick<Resume, 'volunteering'>;
 };
 
-export const VolunteeringWorks: React.FC<VolunteeringWorksProps> =
-  function VolunteeringWorks({ resume }) {
-    const { t } = useTranslation('home', { keyPrefix: 'volunteering' });
+export const VolunteeringWorks: React.FC<VolunteeringWorksProps> = function VolunteeringWorks({
+  resume,
+}) {
+  const { t } = useTranslation('home', { keyPrefix: 'volunteering' });
 
-    const { volunteering } = resume;
+  const { volunteering } = resume;
 
-    if (volunteering.length === 0) {
-      return null;
-    }
+  if (volunteering.length === 0) {
+    return null;
+  }
 
-    return (
-      <Box>
-        <H2Heading>{t('title')}</H2Heading>
+  return (
+    <Box>
+      <H2Heading>{t('title')}</H2Heading>
 
-        <Stack gap="6">
-          {volunteering.map((volunteering) => (
-            <VolunteeringDetails
-              key={key(volunteering)}
-              volunteering={volunteering}
-            />
-          ))}
-        </Stack>
-      </Box>
-    );
-  };
+      <Stack gap="6">
+        {volunteering.map((volunteering) => (
+          <VolunteeringDetails key={key(volunteering)} volunteering={volunteering} />
+        ))}
+      </Stack>
+    </Box>
+  );
+};
 
 function key({ name, from }: Volunteering) {
   return `${name}-${from}`;

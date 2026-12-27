@@ -1,10 +1,7 @@
 import type { Convention } from '../models';
 
 export const conventions = new Map<string, Convention>([
-  [
-    'sfeir_nosql',
-    { name: 'SFEIR - Soirée NoSQL', language: 'FR', start: '2014-12-16' },
-  ],
+  ['sfeir_nosql', { name: 'SFEIR - Soirée NoSQL', language: 'FR', start: '2014-12-16' }],
   [
     'paris_WebComponents',
     { name: 'Meetup Paris-WebComponents', language: 'FR', start: '2015-07-09' },
@@ -27,10 +24,7 @@ export const conventions = new Map<string, Convention>([
       program: 'https://2018.devfesttoulouse.fr/speakers/celine_louvet',
     },
   ],
-  [
-    'codeurs_en_seine_2018',
-    { name: 'Codeurs en Seine 2018', language: 'FR', start: '2018-11-22' },
-  ],
+  ['codeurs_en_seine_2018', { name: 'Codeurs en Seine 2018', language: 'FR', start: '2018-11-22' }],
   [
     'functional_programming_montpellier',
     {
@@ -64,8 +58,7 @@ export const conventions = new Map<string, Convention>([
       name: 'DevFest Lille 2023',
       language: 'FR',
       start: '2023-05-26',
-      program:
-        'https://2023.devlille.fr/speaker-page-oyAdLXhQYzWS1j03gz79ADg2TRj2/',
+      program: 'https://2023.devlille.fr/speaker-page-oyAdLXhQYzWS1j03gz79ADg2TRj2/',
     },
   ],
   [
@@ -75,8 +68,7 @@ export const conventions = new Map<string, Convention>([
       language: 'FR',
       start: '2023-06-15',
       end: '2023-06-16',
-      program:
-        'https://camping-speakers.fr/sessions/event_driven_qu_est_ce_donc/',
+      program: 'https://camping-speakers.fr/sessions/event_driven_qu_est_ce_donc/',
     },
   ],
   [
@@ -104,8 +96,7 @@ export const conventions = new Map<string, Convention>([
       name: 'Paattern Talks 2023',
       language: 'FR',
       start: '2023-11-30',
-      program:
-        'https://www.linkedin.com/feed/update/urn:li:activity:7133839860397694977/',
+      program: 'https://www.linkedin.com/feed/update/urn:li:activity:7133839860397694977/',
     },
   ],
   [
@@ -123,8 +114,7 @@ export const conventions = new Map<string, Convention>([
       name: 'IT Woman talk - YEESO',
       language: 'FR',
       start: '2024-04-30',
-      program:
-        'https://www.meetup.com/fr-FR/it-woman-by-yeeso/events/300187105/',
+      program: 'https://www.meetup.com/fr-FR/it-woman-by-yeeso/events/300187105/',
     },
   ],
   [

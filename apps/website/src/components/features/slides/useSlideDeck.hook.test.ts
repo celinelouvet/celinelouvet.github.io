@@ -24,9 +24,7 @@ describe('useSlideDeck', () => {
   it('titles the page with the slide deck title, after the prefix', () => {
     renderHook(() => useSlideDeck('highway-to-fail', 'Notes'));
 
-    expect(document.title).toBe(
-      `Notes - ${slideDecks['highway-to-fail'].metadata.title}`,
-    );
+    expect(document.title).toBe(`Notes - ${slideDecks['highway-to-fail'].metadata.title}`);
   });
 
   it('reports an unknown talk subject', () => {
@@ -50,10 +48,9 @@ describe('useSlideDeck', () => {
   });
 
   it('clears the error when the talk subject becomes known', () => {
-    const { result, rerender } = renderHook(
-      (props) => useSlideDeck(props.talkSubjectId),
-      { initialProps: { talkSubjectId: 'unknown-talk' } },
-    );
+    const { result, rerender } = renderHook((props) => useSlideDeck(props.talkSubjectId), {
+      initialProps: { talkSubjectId: 'unknown-talk' },
+    });
 
     rerender({ talkSubjectId: 'highway-to-fail' });
 

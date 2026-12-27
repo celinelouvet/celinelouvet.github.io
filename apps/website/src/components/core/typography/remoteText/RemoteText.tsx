@@ -1,10 +1,4 @@
-import {
-  Box,
-  type RecipeVariantProps,
-  type TextProps,
-  chakra,
-  useRecipe,
-} from '@chakra-ui/react';
+import { Box, type RecipeVariantProps, type TextProps, chakra, useRecipe } from '@chakra-ui/react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -17,9 +11,7 @@ type RemoteTextVariantProps = RecipeVariantProps<typeof remoteTextRecipe> & {
 };
 
 export interface RemoteTextProps
-  extends
-    Omit<TextProps, 'children'>,
-    React.PropsWithChildren<RemoteTextVariantProps> {}
+  extends Omit<TextProps, 'children'>, React.PropsWithChildren<RemoteTextVariantProps> {}
 
 export const RemoteText = React.forwardRef<HTMLSpanElement, RemoteTextProps>(
   function RemoteText(props, ref) {

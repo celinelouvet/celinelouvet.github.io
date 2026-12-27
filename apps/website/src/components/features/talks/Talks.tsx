@@ -17,8 +17,7 @@ type TalksProps = {
 export const Talks: React.FC<TalksProps> = function Talks({ resume }) {
   const { t } = useTranslation('talks');
 
-  const { comingConventions, alreadyDoneConventions } =
-    useGroupByConventions(resume);
+  const { comingConventions, alreadyDoneConventions } = useGroupByConventions(resume);
 
   function scrollTo(id: string) {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -38,10 +37,7 @@ export const Talks: React.FC<TalksProps> = function Talks({ resume }) {
         <ConventionList conventions={comingConventions} title={t('toCome')} />
       </Box>
       <Box id="alreadyDone">
-        <ConventionList
-          conventions={alreadyDoneConventions}
-          title={t('alreadyDone')}
-        />
+        <ConventionList conventions={alreadyDoneConventions} title={t('alreadyDone')} />
       </Box>
       <Box id="podcasts">
         <PodcastList podcasts={resume.podcasts} title={t('podcasts')} />

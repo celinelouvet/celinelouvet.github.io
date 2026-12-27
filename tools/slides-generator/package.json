@@ -1,20 +1,20 @@
 {
   "name": "@repo/slides-generator",
-  "license": "MIT",
   "version": "1.0.0",
-  "module": "src/run.ts",
+  "license": "MIT",
   "type": "module",
+  "module": "src/run.ts",
   "scripts": {
     "slides": "node src/run.ts",
     "test": "node --test 'src/**/*.test.ts'",
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf .turbo && rm -fr _generated"
   },
-  "devDependencies": {
-    "@types/node": "26.6.12"
-  },
   "dependencies": {
     "puppeteer": "26.3.0",
     "typescript": "6.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12"
   }
 }

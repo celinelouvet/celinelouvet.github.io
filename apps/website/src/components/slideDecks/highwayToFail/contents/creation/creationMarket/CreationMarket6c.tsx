@@ -1,11 +1,7 @@
 import { List, Stack, Text, chakra } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -43,9 +39,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Par contre, c’est difficile de prévoir un contenu plus réduit que le dépot
-      d’avis et la consultation des avis, donc on va devoir fournir de
-      nombreuses fonctionnalités.
+      Par contre, c’est difficile de prévoir un contenu plus réduit que le dépot d’avis et la
+      consultation des avis, donc on va devoir fournir de nombreuses fonctionnalités.
     </Text>
   </SlideNote>
 );

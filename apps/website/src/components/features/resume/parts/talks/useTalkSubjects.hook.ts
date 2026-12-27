@@ -33,11 +33,7 @@ type AsConventionTalkType = {
   talkSubjects: Map<string, TalkSubject>;
   conventions: Map<string, Convention>;
 };
-function asConventionTalk({
-  talk,
-  conventions,
-  talkSubjects,
-}: AsConventionTalkType): FullTalk {
+function asConventionTalk({ talk, conventions, talkSubjects }: AsConventionTalkType): FullTalk {
   const { conventionId, subjectId } = talk;
 
   const convention = conventions.get(conventionId);
@@ -54,13 +50,8 @@ function asConventionTalk({
   };
 }
 
-function groupBySubjectId(
-  acc: TalkWithConventions[],
-  { convention, ...currentTalk }: FullTalk,
-) {
-  const index = acc.findIndex(
-    ({ subjectId }) => subjectId === currentTalk.subjectId,
-  );
+function groupBySubjectId(acc: TalkWithConventions[], { convention, ...currentTalk }: FullTalk) {
+  const index = acc.findIndex(({ subjectId }) => subjectId === currentTalk.subjectId);
 
   if (index === -1) {
     acc.push({ ...currentTalk, conventions: [convention] });

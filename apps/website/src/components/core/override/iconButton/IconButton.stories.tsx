@@ -19,14 +19,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const variants = [
-  'solid',
-  'subtle',
-  'surface',
-  'outline',
-  'ghost',
-  'plain',
-] as const;
+const variants = ['solid', 'subtle', 'surface', 'outline', 'ghost', 'plain'] as const;
 
 const sizes = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const;
 

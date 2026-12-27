@@ -1,11 +1,7 @@
 import { Box, Center, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -45,10 +41,7 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>Les front-ends sont réalisés en VueJs.</Text>
-    <Text>
-      La différence entre l’admin et l’accès publique se fait via un rôle
-      d’admin.
-    </Text>
+    <Text>La différence entre l’admin et l’accès publique se fait via un rôle d’admin.</Text>
   </SlideNote>
 );
 

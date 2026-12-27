@@ -5,10 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { DateFormatter } from 'src/components/core';
 import type { ConventionWithTalks } from 'src/data';
 
-export type DateLanguageProps = Pick<
-  ConventionWithTalks,
-  'language' | 'start' | 'end'
->;
+export type DateLanguageProps = Pick<ConventionWithTalks, 'language' | 'start' | 'end'>;
 
 export const DateLanguage: React.FC<DateLanguageProps> = function DateLanguage({
   language,
@@ -19,11 +16,7 @@ export const DateLanguage: React.FC<DateLanguageProps> = function DateLanguage({
 
   if (!end) {
     return (
-      <HStack
-        alignItems="baseline"
-        color={{ base: 'brand.300', _dark: 'brand.700' }}
-        fontSize="sm"
-      >
+      <HStack alignItems="baseline" color={{ base: 'brand.300', _dark: 'brand.700' }} fontSize="sm">
         <DateFormatter type="date" when={start} dateFormat={t('date')} />
         <chakra.span>–</chakra.span>
         <chakra.span>{language.toUpperCase()}</chakra.span>
@@ -33,11 +26,7 @@ export const DateLanguage: React.FC<DateLanguageProps> = function DateLanguage({
 
   return (
     <>
-      <HStack
-        alignItems="baseline"
-        color={{ base: 'brand.300', _dark: 'brand.700' }}
-        fontSize="sm"
-      >
+      <HStack alignItems="baseline" color={{ base: 'brand.300', _dark: 'brand.700' }} fontSize="sm">
         <HStack gap="0">
           <DateFormatter type="date" when={start} dateFormat="dd" />
           <chakra.span>-</chakra.span>

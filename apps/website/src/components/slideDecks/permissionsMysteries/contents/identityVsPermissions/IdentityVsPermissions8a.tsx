@@ -2,11 +2,7 @@ import { Stack, Text } from '@chakra-ui/react';
 import React, { Suspense } from 'react';
 
 import { Loading } from 'src/components/features';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 import { ProgressiveList } from 'src/components/slideDecks/components';
 
 const IdVsAuthnVsAuthz1 = React.lazy(() =>

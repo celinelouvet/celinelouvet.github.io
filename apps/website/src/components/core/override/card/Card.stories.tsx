@@ -36,9 +36,7 @@ export const Card: Story = {
       <Stack gap="4">
         <Item label="Default" />
 
-        <For each={variants}>
-          {(key: Variant) => <Item key={key} label={key} variant={key} />}
-        </For>
+        <For each={variants}>{(key: Variant) => <Item key={key} label={key} variant={key} />}</For>
       </Stack>
     );
   },

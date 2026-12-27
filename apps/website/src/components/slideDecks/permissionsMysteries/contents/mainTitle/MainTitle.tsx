@@ -2,12 +2,7 @@ import { Box, HStack, Icon, Stack, Text, chakra } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { H2Heading } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-  colorMode,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote, colorMode } from 'src/components/slide';
 import { choiceMustGoOnTalkFr as talk } from 'src/data/talks';
 import { socialIcon } from 'src/lib';
 
@@ -21,13 +16,7 @@ const Title = React.lazy(() =>
 
 export const content = (
   <SlideContent colormode={colorMode.dark} type={SlideContentTypes.fullContent}>
-    <Stack
-      width="100%"
-      height="100%"
-      alignItems="center"
-      justifyContent="center"
-      gap="brand.300"
-    >
+    <Stack width="100%" height="100%" alignItems="center" justifyContent="center" gap="brand.300">
       <Box width="70%">
         <React.Suspense fallback={<Loading />}>
           <Title />
@@ -64,20 +53,14 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>Bonjour à tous et à toutes,</Text>
+    <Text>Avant toute chose, je voulais vous remercier d’être venues m’écouter.</Text>
     <Text>
-      Avant toute chose, je voulais vous remercier d’être venues m’écouter.
-    </Text>
-    <Text>
-      Votre product manager vous a demandé d’ajouter une gestion des permissions
-      dans l’application. Ça a été complexe ou pas forcément bien implémenté. On
-      est presque tous passés par là: on sait qu’on doit le faire, mais on ne
-      sait pas trop comment.
+      Votre product manager vous a demandé d’ajouter une gestion des permissions dans l’application.
+      Ça a été complexe ou pas forcément bien implémenté. On est presque tous passés par là: on sait
+      qu’on doit le faire, mais on ne sait pas trop comment.
     </Text>
 
-    <Text>
-      Aujourd’hui, on va voir comment le faire et ce que chaque choix va nous
-      apporter.
-    </Text>
+    <Text>Aujourd’hui, on va voir comment le faire et ce que chaque choix va nous apporter.</Text>
   </SlideNote>
 );
 

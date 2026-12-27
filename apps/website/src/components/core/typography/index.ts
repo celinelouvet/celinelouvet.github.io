@@ -4,13 +4,7 @@ import { recipe as remoteTextRecipe } from './remoteText';
 import { recipe as timeTextRecipe } from './timeText';
 
 export { DateFormatter } from './dateFormatter';
-export {
-  H1Heading,
-  H2Heading,
-  H3Heading,
-  H4Heading,
-  H5Heading,
-} from './headings';
+export { H1Heading, H2Heading, H3Heading, H4Heading, H5Heading } from './headings';
 export { RemoteText } from './remoteText';
 export { TimeText } from './timeText';
 

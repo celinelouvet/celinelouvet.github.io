@@ -1,11 +1,7 @@
 import { Code, List, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -30,12 +26,10 @@ export const content = (
     <List.Root variant="slide">
       <List.Item>
         Syntaxe particulière (<Code variant="inlineSlide">{`->`}</Code>,{' '}
-        <Code variant="inlineSlide">{`<-`}</Code>,{' '}
-        <Code variant="inlineSlide">{`=>`}</Code>,{' '}
-        <Code variant="inlineSlide">{`>>=`}</Code>,{' '}
-        <Code variant="inlineSlide">{`<$>`}</Code>,{' '}
-        <Code variant="inlineSlide">{`:>`}</Code>,{' '}
-        <Code variant="inlineSlide">{`:<|>`}</Code>, etc.),
+        <Code variant="inlineSlide">{`<-`}</Code>, <Code variant="inlineSlide">{`=>`}</Code>,{' '}
+        <Code variant="inlineSlide">{`>>=`}</Code>, <Code variant="inlineSlide">{`<$>`}</Code>,{' '}
+        <Code variant="inlineSlide">{`:>`}</Code>, <Code variant="inlineSlide">{`:<|>`}</Code>,
+        etc.),
       </List.Item>
       <List.Item>Penser de manière fonctionnelle,</List.Item>
     </List.Root>
@@ -45,8 +39,7 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Mais c’est aussi un langage qui demander de penser vraiment de manière
-      fonctionnelle.
+      Mais c’est aussi un langage qui demander de penser vraiment de manière fonctionnelle.
     </Text>
   </SlideNote>
 );

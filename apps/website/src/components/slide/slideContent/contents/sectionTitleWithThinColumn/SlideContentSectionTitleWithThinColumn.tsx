@@ -9,19 +9,9 @@ type SlideContentSectionTitleWithThinColumnProps = Omit<BoxProps, 'children'> &
   React.PropsWithChildren<ContentSectionTitleWithThinColumn>;
 
 export const SlideContentSectionTitleWithThinColumn: React.FC<SlideContentSectionTitleWithThinColumnProps> =
-  function SlideContentSectionTitleWithThinColumn({
-    title,
-    column1,
-    ...props
-  }) {
+  function SlideContentSectionTitleWithThinColumn({ title, column1, ...props }) {
     return (
-      <Box
-        width="100%"
-        height="100%"
-        backgroundColor="brand.900"
-        color="brand.100"
-        {...props}
-      >
+      <Box width="100%" height="100%" backgroundColor="brand.900" color="brand.100" {...props}>
         <HStack width="100%" height="100%" alignItems="stretch" gap="0">
           <Box
             width="23%"

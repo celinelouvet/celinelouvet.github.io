@@ -1,10 +1,6 @@
 import { HStack, Stack, Text } from '@chakra-ui/react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { FactorList } from './FactorList';
 
@@ -38,12 +34,7 @@ export const content = (
     alignContent="flex-start"
     topRightCorner="2015"
   >
-    <HStack
-      width="100%"
-      height="100%"
-      justifyContent="space-between"
-      alignItems="flex-start"
-    >
+    <HStack width="100%" height="100%" justifyContent="space-between" alignItems="flex-start">
       {allFactors.map((factorGroup, groupIndex) => (
         <FactorList
           key={groupIndex}

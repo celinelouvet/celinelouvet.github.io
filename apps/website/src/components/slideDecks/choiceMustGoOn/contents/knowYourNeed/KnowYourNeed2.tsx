@@ -1,11 +1,7 @@
 import { Stack, Text } from '@chakra-ui/react';
 
 import { Quote } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
   <SlideContent
@@ -24,9 +20,7 @@ export const content = (
   </SlideContent>
 );
 
-export const note = (
-  <SlideNote>J’ai besoin d’un bouton pour télécharger un CSV.</SlideNote>
-);
+export const note = <SlideNote>J’ai besoin d’un bouton pour télécharger un CSV.</SlideNote>;
 
 const slide = { content, note };
 export default slide;

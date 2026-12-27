@@ -13,18 +13,10 @@ export type LinkItemProps = {
   to?: string;
 };
 
-export const LinkItem: React.FC<LinkItemProps> = ({
-  icon,
-  ariaLabel,
-  text,
-  href,
-  to,
-}) => {
+export const LinkItem: React.FC<LinkItemProps> = ({ icon, ariaLabel, text, href, to }) => {
   const capitalizedAriaLabel = capitalize(ariaLabel);
 
-  const Icon = icon ? (
-    <List.Indicator as={icon} marginTop="-1" verticalAlign="middle" />
-  ) : null;
+  const Icon = icon ? <List.Indicator as={icon} marginTop="-1" verticalAlign="middle" /> : null;
 
   const ExternalLink = href ? (
     <Tooltip label={capitalizedAriaLabel}>

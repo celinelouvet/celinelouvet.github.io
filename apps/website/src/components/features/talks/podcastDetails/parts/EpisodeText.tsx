@@ -5,9 +5,7 @@ import { type Podcast } from 'src/data';
 
 export type EpisodeTextProps = Pick<Podcast, 'episode'>;
 
-export const EpisodeText: React.FC<EpisodeTextProps> = function EpisodeText({
-  episode,
-}) {
+export const EpisodeText: React.FC<EpisodeTextProps> = function EpisodeText({ episode }) {
   if (!episode) {
     return null;
   }

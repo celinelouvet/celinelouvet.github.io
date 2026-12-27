@@ -11,17 +11,11 @@ export type TrainingsProps = {
   trainings: Training[];
 };
 
-export const Trainings: React.FC<TrainingsProps> = function Trainings({
-  trainings,
-}) {
+export const Trainings: React.FC<TrainingsProps> = function Trainings({ trainings }) {
   const { t } = useTranslation('resume', { keyPrefix: 'trainings' });
 
   return (
-    <Stack
-      id="trainings"
-      gap="4"
-      _print={{ breakBefore: 'page', breakInside: 'avoid' }}
-    >
+    <Stack id="trainings" gap="4" _print={{ breakBefore: 'page', breakInside: 'avoid' }}>
       <H2Heading>{t('title')}</H2Heading>
 
       <Stack gap="8">

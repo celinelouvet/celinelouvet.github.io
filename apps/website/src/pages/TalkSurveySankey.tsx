@@ -2,10 +2,7 @@ import type * as React from 'react';
 import { useParams } from 'react-router';
 
 import { PageContainer } from 'src/components/core';
-import {
-  Header,
-  TalkSurveySankey as TalkSurveySankeyContent,
-} from 'src/components/features';
+import { Header, TalkSurveySankey as TalkSurveySankeyContent } from 'src/components/features';
 
 export const TalkSurveySankey: React.FC = () => {
   const { talkSubjectId, conventionId } = useParams();

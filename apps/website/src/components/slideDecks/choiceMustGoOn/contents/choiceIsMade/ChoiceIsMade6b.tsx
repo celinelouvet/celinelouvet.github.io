@@ -1,11 +1,7 @@
 import { Center, Grid, GridItem, Icon, Stack, chakra } from '@chakra-ui/react';
 import { TbArrowBigRightFilled } from 'react-icons/tb';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
   <SlideContent

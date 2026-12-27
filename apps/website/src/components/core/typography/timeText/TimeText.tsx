@@ -1,9 +1,4 @@
-import {
-  type RecipeVariantProps,
-  type TextProps,
-  chakra,
-  useRecipe,
-} from '@chakra-ui/react';
+import { type RecipeVariantProps, type TextProps, chakra, useRecipe } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { timeTextRecipe } from './TimeText.recipe';
@@ -15,8 +10,7 @@ type TimeTextVariantProps = RecipeVariantProps<typeof timeTextRecipe> & {
 };
 
 export interface TimeTextProps
-  extends Omit<TextProps, 'children'>,
-    React.PropsWithChildren<TimeTextVariantProps> {}
+  extends Omit<TextProps, 'children'>, React.PropsWithChildren<TimeTextVariantProps> {}
 
 export const TimeText = React.forwardRef<HTMLSpanElement, TimeTextProps>(
   function TimeText(props, ref) {
@@ -25,8 +19,7 @@ export const TimeText = React.forwardRef<HTMLSpanElement, TimeTextProps>(
     const recipe = useRecipe({ recipe: timeTextRecipe });
     const styles = recipe();
 
-    const pad = (value?: number) =>
-      value !== undefined ? value.toString().padStart(2, '0') : '';
+    const pad = (value?: number) => (value !== undefined ? value.toString().padStart(2, '0') : '');
 
     const text = [hours, minutes, seconds]
       .filter((value) => value !== undefined)

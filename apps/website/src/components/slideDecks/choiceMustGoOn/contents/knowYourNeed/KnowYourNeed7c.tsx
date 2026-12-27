@@ -2,11 +2,7 @@ import { Center, Stack, Text } from '@chakra-ui/react';
 import { TbArrowBigDownFilled } from 'react-icons/tb';
 
 import { Quote } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
   <SlideContent
@@ -23,8 +19,7 @@ export const content = (
       </Center>
       <Quote title="Le client" variant="slide">
         <Text>
-          J’envoie un rapport comparant les 3 derniers mois aux stakeholders, en
-          début de mois.
+          J’envoie un rapport comparant les 3 derniers mois aux stakeholders, en début de mois.
         </Text>
       </Quote>
     </Stack>
@@ -34,8 +29,7 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      J’envoie un rapport comparant les 3 derniers mois aux stakeholders, en
-      début de mois.
+      J’envoie un rapport comparant les 3 derniers mois aux stakeholders, en début de mois.
     </Text>
   </SlideNote>
 );

@@ -10,26 +10,15 @@ export type ConventionsProps = {
   resume: Resume;
 };
 
-export const Conventions: React.FC<ConventionsProps> = function Conventions({
-  resume,
-}) {
-  const { alreadyDoneConventions, comingConventions } =
-    useGroupByConventions(resume);
+export const Conventions: React.FC<ConventionsProps> = function Conventions({ resume }) {
+  const { alreadyDoneConventions, comingConventions } = useGroupByConventions(resume);
 
   const { t } = useTranslation('home', { keyPrefix: 'talks' });
 
   return (
     <>
-      <ConventionList
-        conventions={comingConventions}
-        title={t('toCome')}
-        maxShow={5}
-      />
-      <ConventionList
-        conventions={alreadyDoneConventions}
-        title={t('alreadyDone')}
-        maxShow={2}
-      />
+      <ConventionList conventions={comingConventions} title={t('toCome')} maxShow={5} />
+      <ConventionList conventions={alreadyDoneConventions} title={t('alreadyDone')} maxShow={2} />
     </>
   );
 };

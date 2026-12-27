@@ -51,12 +51,7 @@ export const FactorList: React.FC<{
       lineHeight="brand.150"
     >
       {factors.map((factor, index) => (
-        <FactorLine
-          key={index}
-          contrast={contrast}
-          factor={factor}
-          index={starts - 1 + index}
-        />
+        <FactorLine key={index} contrast={contrast} factor={factor} index={starts - 1 + index} />
       ))}
     </Grid>
   );

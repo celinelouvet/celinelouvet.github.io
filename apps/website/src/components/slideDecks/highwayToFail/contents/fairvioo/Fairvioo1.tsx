@@ -1,11 +1,7 @@
 import { Center, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const TalkFairvioo1 = React.lazy(() =>
   import('./components/TalkFairvioo1').then((module) => ({
@@ -39,9 +35,7 @@ export const content = (
 );
 
 export const note = (
-  <SlideNote>
-    Fin 2017, je rejoins 2 co-fondateurs pour créer Fairvioo, en tant que CTO.
-  </SlideNote>
+  <SlideNote>Fin 2017, je rejoins 2 co-fondateurs pour créer Fairvioo, en tant que CTO.</SlideNote>
 );
 
 const slide = { content, note };

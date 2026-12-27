@@ -50,12 +50,7 @@ export const RemoteTexts: Story = {
             <H3Heading>RemoteText</H3Heading>
           </Card.Header>
           <Card.Body>
-            <Grid
-              templateColumns="70px 300px 400px"
-              columnGap="8"
-              rowGap="4"
-              alignItems="baseline"
-            >
+            <Grid templateColumns="70px 300px 400px" columnGap="8" rowGap="4" alignItems="baseline">
               <GridItem></GridItem>
               <GridItem>
                 <Text fontWeight="600">FULLTIME</Text>
@@ -64,9 +59,7 @@ export const RemoteTexts: Story = {
                 <Text fontWeight="600">HYBRID</Text>
               </GridItem>
               <Item label="Default" />
-              <For each={sizes}>
-                {(size) => <Item key={size} label={size} size={size} />}
-              </For>
+              <For each={sizes}>{(size) => <Item key={size} label={size} size={size} />}</For>
             </Grid>
           </Card.Body>
         </Card.Root>

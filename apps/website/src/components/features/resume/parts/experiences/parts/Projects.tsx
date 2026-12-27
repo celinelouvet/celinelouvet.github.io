@@ -35,9 +35,7 @@ export const Projects: React.FC<ProjectsProps> = function Projects({
 
   return (
     <Stack gap="2">
-      <H4Heading _print={summarizeStyle}>
-        {t('project', { count: projects.length })}
-      </H4Heading>
+      <H4Heading _print={summarizeStyle}>{t('project', { count: projects.length })}</H4Heading>
 
       <Grid paddingLeft="6" gridTemplateColumns={templateColumns} columnGap="8">
         {projects.map(({ name, description }) => (

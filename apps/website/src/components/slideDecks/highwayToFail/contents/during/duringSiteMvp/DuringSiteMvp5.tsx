@@ -1,11 +1,7 @@
 import { Box, Center, Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -33,8 +29,7 @@ export const content = (
   >
     <Stack height="100%" gap="brand.100">
       <Text>
-        Les premiers 80% sont les plus faciles à atteindre, car ils ne demandent
-        que 20% d’effort.
+        Les premiers 80% sont les plus faciles à atteindre, car ils ne demandent que 20% d’effort.
       </Text>
       <Center width="100%" flex="1">
         <Box height="100%">
@@ -50,9 +45,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Quand on applique ce principe au développement, il dit que 80% des
-      fonctionnalités vont demander 20% des efforts, car ils sont faciles à
-      atteindre.
+      Quand on applique ce principe au développement, il dit que 80% des fonctionnalités vont
+      demander 20% des efforts, car ils sont faciles à atteindre.
     </Text>
   </SlideNote>
 );

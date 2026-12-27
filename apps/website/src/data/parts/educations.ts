@@ -10,8 +10,7 @@ const educations = {
     from: '2000',
     to: '2002',
     school: 'ENSEA',
-    fullname:
-      'Ecole Nationale Supérieure de l’Electronique et de ses Applications',
+    fullname: 'Ecole Nationale Supérieure de l’Electronique et de ses Applications',
   },
 } satisfies Record<string, Omit<Education, 'diploma' | 'speciality'>>;
 

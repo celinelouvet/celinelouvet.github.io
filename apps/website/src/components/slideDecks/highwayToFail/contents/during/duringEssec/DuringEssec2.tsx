@@ -2,11 +2,7 @@ import { Box, Flex, Icon, Stack, Text, chakra } from '@chakra-ui/react';
 import * as React from 'react';
 import { BsArrowReturnRight } from 'react-icons/bs';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -42,8 +38,7 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Ce qui a permi de nous inscrire pour bénéficier de l’accompagnement de
-      l’incubateur.
+      Ce qui a permi de nous inscrire pour bénéficier de l’accompagnement de l’incubateur.
     </Text>
   </SlideNote>
 );

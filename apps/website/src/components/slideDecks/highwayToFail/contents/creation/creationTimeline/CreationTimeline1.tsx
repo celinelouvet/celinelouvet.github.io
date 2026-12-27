@@ -1,11 +1,7 @@
 import { Center, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -42,10 +38,7 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>Comme je vous disais, une roadmap a été prévue.</Text>
-    <Text>
-      Donc une promulgation en septembre 2017 pour une entrée en vigueur en
-      Janvier 2018
-    </Text>
+    <Text>Donc une promulgation en septembre 2017 pour une entrée en vigueur en Janvier 2018</Text>
   </SlideNote>
 );
 

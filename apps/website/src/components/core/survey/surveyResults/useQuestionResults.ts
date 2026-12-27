@@ -30,9 +30,7 @@ const useResultsData = (
   const { t } = useTranslation('components', { keyPrefix: 'survey' });
 
   if (total === 0) {
-    return [
-      { title: t('noVotes'), value: 1, percentage: 100, color: colors.none },
-    ];
+    return [{ title: t('noVotes'), value: 1, percentage: 100, color: colors.none }];
   }
 
   const data = choices.map(({ text, value }) => {

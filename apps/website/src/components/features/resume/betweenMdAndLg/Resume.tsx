@@ -11,16 +11,15 @@ type ResumeContentProps = {
   resume: Resume;
 };
 
-export const ResumeContent: React.FC<ResumeContentProps> =
-  function ResumeContent({ resume }) {
-    return (
-      <Stack>
-        <Box bgGradient="brand" padding="6">
-          <MainTitle resume={resume} />
-        </Box>
+export const ResumeContent: React.FC<ResumeContentProps> = function ResumeContent({ resume }) {
+  return (
+    <Stack>
+      <Box bgGradient="brand" padding="6">
+        <MainTitle resume={resume} />
+      </Box>
 
-        <Summary resume={resume} />
-        <Content resume={resume} />
-      </Stack>
-    );
-  };
+      <Summary resume={resume} />
+      <Content resume={resume} />
+    </Stack>
+  );
+};

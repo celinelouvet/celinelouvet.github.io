@@ -3,11 +3,7 @@ import React, { Suspense } from 'react';
 
 import { List } from 'src/components/core';
 import { Loading } from 'src/components/features';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const FinalInfra = React.lazy(() =>
   import('./components/FinalInfra').then((module) => ({
@@ -33,8 +29,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      D’un point de vue technique, nous aurons un système distribué avec 3
-      microservices. Chacun aura sa base de données.
+      D’un point de vue technique, nous aurons un système distribué avec 3 microservices. Chacun
+      aura sa base de données.
     </Text>
 
     <List.Root>

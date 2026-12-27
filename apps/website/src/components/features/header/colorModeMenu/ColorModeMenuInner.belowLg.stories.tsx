@@ -19,12 +19,7 @@ export const ColorModeMenu: Story = {
 
   decorators: [
     (Story) => (
-      <Flex
-        alignItems="stretch"
-        justifyContent="center"
-        direction="column"
-        padding="6"
-      >
+      <Flex alignItems="stretch" justifyContent="center" direction="column" padding="6">
         <Story />
       </Flex>
     ),

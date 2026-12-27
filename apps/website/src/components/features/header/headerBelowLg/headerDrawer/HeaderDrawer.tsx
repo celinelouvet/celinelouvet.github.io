@@ -18,12 +18,7 @@ export const HeaderDrawer: React.FC<HeaderDrawerProps> = function HeaderDrawer({
   toggle,
 }) {
   return (
-    <Drawer.Root
-      onOpenChange={() => toggle()}
-      open={open}
-      size="full"
-      placement="start"
-    >
+    <Drawer.Root onOpenChange={() => toggle()} open={open} size="full" placement="start">
       <Drawer.Backdrop />
 
       <Portal>

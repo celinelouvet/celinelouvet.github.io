@@ -105,9 +105,7 @@ export const Link: Story = {
               <GridItem>
                 <Text fontWeight="600">Underline</Text>
               </GridItem>
-              <For each={sizes}>
-                {(size: Size) => <Item key={size} label={size} size={size} />}
-              </For>
+              <For each={sizes}>{(size: Size) => <Item key={size} label={size} size={size} />}</For>
             </Grid>
           </Card.Body>
         </Card.Root>

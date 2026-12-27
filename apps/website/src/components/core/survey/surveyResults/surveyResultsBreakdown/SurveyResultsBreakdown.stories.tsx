@@ -43,10 +43,7 @@ export const SurveyResultsBreakdown: Story = {
           </Card.Header>
           <Card.Body>
             <Center>
-              <SurveyResultsBreakdownComponent
-                question={question}
-                results={{}}
-              />
+              <SurveyResultsBreakdownComponent question={question} results={{}} />
             </Center>
           </Card.Body>
         </Card.Root>
@@ -57,10 +54,7 @@ export const SurveyResultsBreakdown: Story = {
           </Card.Header>
           <Card.Body>
             <Center>
-              <SurveyResultsBreakdownComponent
-                question={question}
-                results={results}
-              />
+              <SurveyResultsBreakdownComponent question={question} results={results} />
             </Center>
           </Card.Body>
         </Card.Root>

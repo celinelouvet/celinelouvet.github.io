@@ -11,16 +11,10 @@ export type TextItemProps = {
   text: string;
 };
 
-export const TextItem: React.FC<TextItemProps> = ({
-  icon,
-  ariaLabel,
-  text,
-}) => {
+export const TextItem: React.FC<TextItemProps> = ({ icon, ariaLabel, text }) => {
   const capitalizedAriaLabel = capitalize(ariaLabel);
 
-  const Icon = icon ? (
-    <List.Indicator as={icon} marginTop="-1" verticalAlign="middle" />
-  ) : null;
+  const Icon = icon ? <List.Indicator as={icon} marginTop="-1" verticalAlign="middle" /> : null;
 
   return (
     <List.Item aria-label={capitalizedAriaLabel}>

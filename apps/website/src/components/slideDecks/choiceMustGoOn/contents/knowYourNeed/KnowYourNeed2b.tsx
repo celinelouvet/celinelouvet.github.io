@@ -1,11 +1,7 @@
 import { Stack, Text } from '@chakra-ui/react';
 
 import { Quote } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
   <SlideContent

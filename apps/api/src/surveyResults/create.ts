@@ -32,10 +32,7 @@ const create = async ({ surveyId, title, values }: SurveyResult) => {
 
     console.log(`[${KIND}] Created result for surveyId "${surveyId}"`);
   } catch (error) {
-    console.error(
-      `[${KIND}] Error creating result for surveyId "${surveyId}"`,
-      { error },
-    );
+    console.error(`[${KIND}] Error creating result for surveyId "${surveyId}"`, { error });
     throw new Error('Error creating survey result', { cause: error });
   }
 };

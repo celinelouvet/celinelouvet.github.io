@@ -20,10 +20,7 @@ export const List: Story = {
           ariaLabel="Text with icon"
           text="Text with icon"
         />
-        <ListComponent.TextItem
-          ariaLabel="Text without icon"
-          text="Text without icon"
-        />
+        <ListComponent.TextItem ariaLabel="Text without icon" text="Text without icon" />
         <ListComponent.LinkItem
           icon={BsTwitter}
           ariaLabel="External link with icon"

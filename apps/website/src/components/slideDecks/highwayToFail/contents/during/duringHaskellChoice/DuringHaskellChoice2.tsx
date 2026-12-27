@@ -1,11 +1,7 @@
 import { Grid, GridItem, Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -73,8 +69,7 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Je suis partie d’une liste de technos usuelles, Node, Ruby, PHP, Java,
-      Scala et Haskell
+      Je suis partie d’une liste de technos usuelles, Node, Ruby, PHP, Java, Scala et Haskell
     </Text>
   </SlideNote>
 );

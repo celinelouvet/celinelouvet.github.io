@@ -2,11 +2,7 @@ import { Center, HStack, Icon, Stack, Text } from '@chakra-ui/react';
 import { LuCalendar1 } from 'react-icons/lu';
 
 import { H3Heading } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
   <SlideContent
@@ -35,9 +31,8 @@ export const note = (
   <SlideNote>
     <Text>La révocation est à mettre en place dès le début.</Text>
     <Text>
-      Plus vous attendrez et plus ça sera complexe de créer un système de
-      révocation. De plus, ce n’est pas le jour où vous aurez une fuite critique
-      qu’il faudra se pencher sur le sujet.
+      Plus vous attendrez et plus ça sera complexe de créer un système de révocation. De plus, ce
+      n’est pas le jour où vous aurez une fuite critique qu’il faudra se pencher sur le sujet.
     </Text>
   </SlideNote>
 );

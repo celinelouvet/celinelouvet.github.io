@@ -14,9 +14,7 @@ const defaultConfig = {
 };
 
 export const useSlideSize = (windowSize: WindowSize) =>
-  windowSize.ratio > ratio
-    ? screenWiderThanSlide(windowSize)
-    : screenHigherThanSlide(windowSize);
+  windowSize.ratio > ratio ? screenWiderThanSlide(windowSize) : screenHigherThanSlide(windowSize);
 
 const screenWiderThanSlide = ({ height, width }: WindowSize) => {
   const fontSize = (defaultFontSize * height) / defaultContentHeight;

@@ -7,8 +7,7 @@ import { SlideDeckForPrint } from './SlideDeckForPrint';
 import { SlideDeckForPrintNotes } from './SlideDeckForPrintNotes';
 import { type All, ViewTypes } from './types';
 
-export type SlideDeckProps = Omit<BoxProps, 'children'> &
-  React.PropsWithChildren<All>;
+export type SlideDeckProps = Omit<BoxProps, 'children'> & React.PropsWithChildren<All>;
 
 export const SlideDeck = React.forwardRef<HTMLDivElement, SlideDeckProps>(
   function SlideDeck(props, ref) {

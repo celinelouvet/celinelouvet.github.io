@@ -10,9 +10,7 @@ type PodcastLinkProps = {
   links?: Links;
 };
 
-export const PodcastLink: React.FC<PodcastLinkProps> = function PodcastLink(
-  props,
-) {
+export const PodcastLink: React.FC<PodcastLinkProps> = function PodcastLink(props) {
   const { type, links } = props;
 
   const { t } = useTranslation('talks', { keyPrefix: 'links' });

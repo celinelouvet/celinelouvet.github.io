@@ -1,8 +1,4 @@
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
   <SlideContent
@@ -13,9 +9,7 @@ export const content = (
   ></SlideContent>
 );
 
-export const note = (
-  <SlideNote>Ils ont aussi listé des facteurs de mise en difficulté</SlideNote>
-);
+export const note = <SlideNote>Ils ont aussi listé des facteurs de mise en difficulté</SlideNote>;
 
 const slide = { content, note };
 export default slide;

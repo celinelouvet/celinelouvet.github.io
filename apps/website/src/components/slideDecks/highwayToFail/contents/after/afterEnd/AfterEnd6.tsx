@@ -1,11 +1,7 @@
 import { Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -36,8 +32,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      On est en mars 2019. Je me suis un peu reposée et je retourne à la vie
-      réelle, en freelance chez un client.
+      On est en mars 2019. Je me suis un peu reposée et je retourne à la vie réelle, en freelance
+      chez un client.
     </Text>
   </SlideNote>
 );

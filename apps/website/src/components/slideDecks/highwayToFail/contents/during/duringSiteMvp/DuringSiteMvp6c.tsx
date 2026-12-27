@@ -1,11 +1,7 @@
 import { List, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -39,8 +35,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      A la place, on aurait pu héberger un PDF ou utiliser un prototype Figma et
-      ils auraient eu la main dessus.
+      A la place, on aurait pu héberger un PDF ou utiliser un prototype Figma et ils auraient eu la
+      main dessus.
     </Text>
   </SlideNote>
 );

@@ -1,22 +1,10 @@
-import {
-  Center,
-  Flex,
-  HStack,
-  Icon,
-  Stack,
-  Text,
-  chakra,
-} from '@chakra-ui/react';
+import { Center, Flex, HStack, Icon, Stack, Text, chakra } from '@chakra-ui/react';
 import React, { Suspense } from 'react';
 import { BsArrowReturnRight } from 'react-icons/bs';
 
 import { H3Heading, List } from 'src/components/core';
 import { Loading } from 'src/components/features';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const Brace = React.lazy(() =>
   import('./components/Brace').then((module) => ({
@@ -61,12 +49,7 @@ export const content = (
       </Center>
       <Stack flex="1" gap="brand.100">
         <H3Heading variant="slide">Décision</H3Heading>
-        <Flex
-          alignItems="baseline"
-          gap="brand.50"
-          marginLeft="brand.100"
-          opacity={0}
-        >
+        <Flex alignItems="baseline" gap="brand.50" marginLeft="brand.100" opacity={0}>
           <Icon as={BsArrowReturnRight} />
           <chakra.span>Marc est autorisé à lister les brouillons</chakra.span>
         </Flex>

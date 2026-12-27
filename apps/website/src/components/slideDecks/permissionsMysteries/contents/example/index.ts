@@ -4,8 +4,4 @@ import ExampleMvpVersion from './1_mvpVersion';
 import ExampleFinalVersion from './2_finalVersion';
 import ExampleTitle from './ExampleTitle';
 
-export default [
-  ExampleTitle,
-  ...ExampleMvpVersion,
-  ...ExampleFinalVersion,
-] satisfies Slide[];
+export default [ExampleTitle, ...ExampleMvpVersion, ...ExampleFinalVersion] satisfies Slide[];

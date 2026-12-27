@@ -1,11 +1,7 @@
 import { Flex, HStack, Icon, Stack, chakra } from '@chakra-ui/react';
 import { BsArrowReturnRight } from 'react-icons/bs';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
   <SlideContent
@@ -13,12 +9,7 @@ export const content = (
     title="Budget / Temps"
     alignContent="flex-start"
   >
-    <HStack
-      gap="brand.100"
-      height="100%"
-      width="100%"
-      justifyContent="space-between"
-    >
+    <HStack gap="brand.100" height="100%" width="100%" justifyContent="space-between">
       <Stack gap="brand.50" height="100%">
         <chakra.span>Un jour de développement</chakra.span>
 
@@ -42,12 +33,7 @@ export const content = (
           <Icon as={BsArrowReturnRight} />
           <chakra.span>~ 60 k€</chakra.span>
         </Flex>
-        <Flex
-          alignItems="center"
-          gap="brand.50"
-          marginLeft="brand.100"
-          opacity={0}
-        >
+        <Flex alignItems="center" gap="brand.50" marginLeft="brand.100" opacity={0}>
           <Icon as={BsArrowReturnRight} />
           <chakra.span>+ la maintenance</chakra.span>
         </Flex>

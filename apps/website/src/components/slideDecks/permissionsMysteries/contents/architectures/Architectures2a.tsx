@@ -2,11 +2,7 @@ import { Center, Text } from '@chakra-ui/react';
 import React, { Suspense } from 'react';
 
 import { Loading } from 'src/components/features';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const Distributed = React.lazy(() =>
   import('./components/Distributed').then((module) => ({
@@ -32,8 +28,7 @@ export const note = (
   <SlideNote>
     <Text>Pour la suite, on va s’appuyer sur un système distribué.</Text>
     <Text>
-      On aura donc une multitude de services qui communiqueront entre eux de
-      diverses manières.
+      On aura donc une multitude de services qui communiqueront entre eux de diverses manières.
     </Text>
   </SlideNote>
 );

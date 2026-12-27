@@ -2,11 +2,7 @@ import { Center, Text } from '@chakra-ui/react';
 import React, { Suspense } from 'react';
 
 import { Loading } from 'src/components/features';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const Auth2 = React.lazy(() =>
   import('./components/Auth2').then((module) => ({

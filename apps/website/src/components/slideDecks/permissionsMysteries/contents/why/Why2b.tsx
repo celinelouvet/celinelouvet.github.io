@@ -1,10 +1,6 @@
 import { Stack, Text } from '@chakra-ui/react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 import { ProgressiveList } from 'src/components/slideDecks/components';
 
 const items = [
@@ -27,8 +23,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      On va considérer un système de blog privé. On va donc pouvoir écrire des
-      articles et les publier.
+      On va considérer un système de blog privé. On va donc pouvoir écrire des articles et les
+      publier.
     </Text>
   </SlideNote>
 );

@@ -21,12 +21,7 @@ export const Infos: React.FC<InfosProps> = function Infos({ job }) {
       <DateFormatter type="period" period={period} size={{ _print: 'xs' }} />
       <Flex alignItems="baseline">
         (
-        <DateFormatter
-          type="duration"
-          period={period}
-          size={{ _print: 'xs' }}
-        />
-        )
+        <DateFormatter type="duration" period={period} size={{ _print: 'xs' }} />)
       </Flex>
       <RemoteText remote={job.remote} size={{ _print: 'xs' }} />
     </Flex>

@@ -28,8 +28,7 @@ const mixitResults = [
   },
 ];
 
-const respondWith = (body: unknown) =>
-  vi.fn(async () => new Response(JSON.stringify(body)));
+const respondWith = (body: unknown) => vi.fn(async () => new Response(JSON.stringify(body)));
 
 type PendingResponse = {
   resolve: (response: Response) => void;
@@ -56,10 +55,9 @@ function fetchAnsweredOnDemand() {
 }
 
 function renderSurveyResults(conventionId: string) {
-  return renderHook(
-    (props) => useSurveyResults('highway_to_fail', props.conventionId),
-    { initialProps: { conventionId } },
-  );
+  return renderHook((props) => useSurveyResults('highway_to_fail', props.conventionId), {
+    initialProps: { conventionId },
+  });
 }
 
 afterEach(() => {
@@ -71,9 +69,7 @@ describe('useSurveyResults', () => {
   it('counts the yes and no answers of every choice question', async () => {
     vi.stubGlobal('fetch', respondWith(surveyResults));
 
-    const { result } = renderHook(() =>
-      useSurveyResults('highway_to_fail', 'lyoncraft_2024'),
-    );
+    const { result } = renderHook(() => useSurveyResults('highway_to_fail', 'lyoncraft_2024'));
 
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current).toEqual({
@@ -93,9 +89,7 @@ describe('useSurveyResults', () => {
     const fetch = respondWith(surveyResults);
     vi.stubGlobal('fetch', fetch);
 
-    const { result } = renderHook(() =>
-      useSurveyResults('highway_to_fail', 'lyoncraft_2024'),
-    );
+    const { result } = renderHook(() => useSurveyResults('highway_to_fail', 'lyoncraft_2024'));
 
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(fetch).toHaveBeenCalledWith(
@@ -112,9 +106,7 @@ describe('useSurveyResults', () => {
       }),
     );
 
-    const { result } = renderHook(() =>
-      useSurveyResults('highway_to_fail', 'lyoncraft_2024'),
-    );
+    const { result } = renderHook(() => useSurveyResults('highway_to_fail', 'lyoncraft_2024'));
 
     await waitFor(() => expect(result.current.error).toBe(true));
     expect(result.current.loading).toBe(true);
@@ -125,10 +117,7 @@ describe('useSurveyResults', () => {
     const renderedSurveyPolls: unknown[] = [];
 
     renderHook(() => {
-      const { surveyPoll } = useSurveyResults(
-        'highway_to_fail',
-        'lyoncraft_2024',
-      );
+      const { surveyPoll } = useSurveyResults('highway_to_fail', 'lyoncraft_2024');
       renderedSurveyPolls.push(surveyPoll);
     });
 

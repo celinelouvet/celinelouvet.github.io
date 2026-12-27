@@ -3,11 +3,7 @@ import React, { Suspense } from 'react';
 
 import { List } from 'src/components/core';
 import { Loading } from 'src/components/features';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const MvpUseCase2 = React.lazy(() =>
   import('./components/MvpUseCase2').then((module) => ({
@@ -36,8 +32,7 @@ export const note = (
 
     <List.Root as="ol">
       <List.Item>
-        Une interface d’administration, qui sera accessible uniquement aux
-        administrateurs.
+        Une interface d’administration, qui sera accessible uniquement aux administrateurs.
       </List.Item>
       <List.Item>Une interface publique, qui sera accessible à tous.</List.Item>
     </List.Root>

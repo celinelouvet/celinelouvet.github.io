@@ -20,12 +20,7 @@ export const SlideContentSectionTitle: React.FC<SlideContentSectionTitleProps> =
         color="brand.200"
         {...restProps}
       >
-        <Stack
-          width="100%"
-          height="100%"
-          alignItems="center"
-          justifyContent="center"
-        >
+        <Stack width="100%" height="100%" alignItems="center" justifyContent="center">
           <Box>
             <H1Heading variant="slide">{title}</H1Heading>
           </Box>

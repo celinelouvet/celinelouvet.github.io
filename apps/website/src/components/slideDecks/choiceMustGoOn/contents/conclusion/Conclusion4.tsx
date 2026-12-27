@@ -2,11 +2,7 @@ import { Center, HStack, Icon, Stack } from '@chakra-ui/react';
 import { GiHeavyBullets } from 'react-icons/gi';
 
 import { H3Heading } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const strikedStyle = {
   position: 'absolute',

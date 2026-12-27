@@ -1,11 +1,7 @@
 import { Box, Center, Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -49,8 +45,7 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    Deux semaines plus tard, Fairvioo envoie un email au consommateur pour lui
-    demander son avis.
+    Deux semaines plus tard, Fairvioo envoie un email au consommateur pour lui demander son avis.
   </SlideNote>
 );
 

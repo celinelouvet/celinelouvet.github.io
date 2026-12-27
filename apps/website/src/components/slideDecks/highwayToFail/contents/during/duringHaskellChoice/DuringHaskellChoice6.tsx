@@ -1,11 +1,7 @@
 import { Grid, GridItem, Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -85,9 +81,7 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    <Text>
-      Ce qui va éliminer Java. Attention, c’est entièrement subjectif :D
-    </Text>
+    <Text>Ce qui va éliminer Java. Attention, c’est entièrement subjectif :D</Text>
   </SlideNote>
 );
 

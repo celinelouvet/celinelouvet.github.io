@@ -4,11 +4,7 @@ import { TbArrowBigRightFilled } from 'react-icons/tb';
 
 import { H3Heading } from 'src/components/core';
 import { Loading } from 'src/components/features';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 import { PostIt } from 'src/components/slideDecks/components';
 
 const IdVsAuthnVsAuthz2 = React.lazy(() =>
@@ -54,13 +50,12 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      En premier, on va avoir l’identification. Il s’agira d’établir l’identité
-      de l’utilisateur.
+      En premier, on va avoir l’identification. Il s’agira d’établir l’identité de l’utilisateur.
     </Text>
     <Text>On va chercher à répondre à la question “Qui êtes-vous ?”</Text>
     <Text>
-      Fréquemment, ça sera fait avec une adresse email, un numéro de téléphone,
-      un login transmis pour l’utilisateur.
+      Fréquemment, ça sera fait avec une adresse email, un numéro de téléphone, un login transmis
+      pour l’utilisateur.
     </Text>
   </SlideNote>
 );

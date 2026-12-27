@@ -1,11 +1,7 @@
 import { Center, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -43,8 +39,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Et enfin, l’API sert aussi les plugins des plateformes d’e-commerce, comme
-      prestashop ou shopify.
+      Et enfin, l’API sert aussi les plugins des plateformes d’e-commerce, comme prestashop ou
+      shopify.
     </Text>
   </SlideNote>
 );

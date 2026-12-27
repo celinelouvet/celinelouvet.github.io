@@ -2,11 +2,7 @@ import { Center, Text } from '@chakra-ui/react';
 import React, { Suspense } from 'react';
 
 import { Loading } from 'src/components/features';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const Auth1 = React.lazy(() =>
   import('./components/Auth1').then((module) => ({
@@ -32,9 +28,7 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    <Text>
-      Souvent on a tendance à ranger tout ça dans une même notion d’auth.
-    </Text>
+    <Text>Souvent on a tendance à ranger tout ça dans une même notion d’auth.</Text>
   </SlideNote>
 );
 

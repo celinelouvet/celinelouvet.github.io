@@ -11,16 +11,8 @@ export const Couch: React.FC = () => (
   >
     <rect width="1200" height="713" fill="url(#couchPattern)" />
     <defs>
-      <pattern
-        id="couchPattern"
-        patternContentUnits="objectBoundingBox"
-        width="1"
-        height="1"
-      >
-        <use
-          xlinkHref="#couchImage"
-          transform="scale(0.000833333 0.00140252)"
-        />
+      <pattern id="couchPattern" patternContentUnits="objectBoundingBox" width="1" height="1">
+        <use xlinkHref="#couchImage" transform="scale(0.000833333 0.00140252)" />
       </pattern>
       <image
         id="couchImage"

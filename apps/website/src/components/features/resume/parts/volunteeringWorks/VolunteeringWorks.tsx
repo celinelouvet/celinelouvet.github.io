@@ -11,27 +11,28 @@ export type VolunteeringWorksProps = {
   volunteeringWorks: Volunteering[];
 };
 
-export const VolunteeringWorks: React.FC<VolunteeringWorksProps> =
-  function VolunteeringWorks({ volunteeringWorks }) {
-    const { t } = useTranslation('resume', { keyPrefix: 'volunteering' });
+export const VolunteeringWorks: React.FC<VolunteeringWorksProps> = function VolunteeringWorks({
+  volunteeringWorks,
+}) {
+  const { t } = useTranslation('resume', { keyPrefix: 'volunteering' });
 
-    return (
-      <Stack id="volunteering" gap="4" _print={{ breakInside: 'avoid' }}>
-        <H2Heading>{t('title')}</H2Heading>
+  return (
+    <Stack id="volunteering" gap="4" _print={{ breakInside: 'avoid' }}>
+      <H2Heading>{t('title')}</H2Heading>
 
-        <Grid
-          gridTemplateColumns={{
-            base: `100%`,
-            _print: `1fr 1fr`,
-          }}
-          gap="6"
-        >
-          {volunteeringWorks.map((volunteering) => (
-            <Box key={volunteering.name}>
-              <VolunteeringContent volunteering={volunteering} />
-            </Box>
-          ))}
-        </Grid>
-      </Stack>
-    );
-  };
+      <Grid
+        gridTemplateColumns={{
+          base: `100%`,
+          _print: `1fr 1fr`,
+        }}
+        gap="6"
+      >
+        {volunteeringWorks.map((volunteering) => (
+          <Box key={volunteering.name}>
+            <VolunteeringContent volunteering={volunteering} />
+          </Box>
+        ))}
+      </Grid>
+    </Stack>
+  );
+};

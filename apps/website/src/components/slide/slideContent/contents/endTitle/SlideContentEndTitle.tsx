@@ -3,11 +3,7 @@ import type * as React from 'react';
 
 import { H1Heading } from 'src/components/core';
 
-import {
-  type ContentEndTitle,
-  SlideContentTypes,
-  colorMode,
-} from '../../types';
+import { type ContentEndTitle, SlideContentTypes, colorMode } from '../../types';
 import { SlideContentFullContent } from '../fullContent';
 
 type SlideContentEndTitleProps = Omit<BoxProps, 'children'> &
@@ -21,12 +17,7 @@ export const SlideContentEndTitle: React.FC<SlideContentEndTitleProps> =
         colormode={colorMode.dark}
         type={SlideContentTypes.fullContent}
       >
-        <Stack
-          width="100%"
-          height="100%"
-          alignItems="center"
-          justifyContent="center"
-        >
+        <Stack width="100%" height="100%" alignItems="center" justifyContent="center">
           <Box>
             <Title title="Merci pour votre attention" />
           </Box>

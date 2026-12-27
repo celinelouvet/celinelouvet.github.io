@@ -18,9 +18,7 @@ export const Remotes: React.FC<RemotesProps> = function Remotes({ remotes }) {
 
       <List.Root gap="1" variant="plain">
         {remotes.map(({ type, where }, index) => (
-          <List.Item key={index}>
-            {t(`remoteType.${type}`, { location: where })}
-          </List.Item>
+          <List.Item key={index}>{t(`remoteType.${type}`, { location: where })}</List.Item>
         ))}
       </List.Root>
     </Box>

@@ -1,11 +1,7 @@
 import { Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -34,8 +30,7 @@ export const note = (
   <SlideNote>
     <Text>Difficilement...</Text>
     <Text>
-      Je débarquais pleine d’assurance, en me disant que ce n’était qu’une
-      syntaxe différente.
+      Je débarquais pleine d’assurance, en me disant que ce n’était qu’une syntaxe différente.
     </Text>
     <Text>Que nenni !</Text>
   </SlideNote>

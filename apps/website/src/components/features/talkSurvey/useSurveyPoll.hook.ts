@@ -49,10 +49,7 @@ function getNextQuestionId(
   return null;
 }
 
-function clearAnswerAndFollowingOnes(
-  answers: SurveyAnswers,
-  questionId: string | null,
-) {
+function clearAnswerAndFollowingOnes(answers: SurveyAnswers, questionId: string | null) {
   let currentQuestionId = questionId;
   while (currentQuestionId !== null) {
     const questionState = answers.get(currentQuestionId);
@@ -60,11 +57,7 @@ function clearAnswerAndFollowingOnes(
       return;
     }
 
-    const nextQuestionId = getNextQuestionId(
-      answers,
-      currentQuestionId,
-      questionState.answer,
-    );
+    const nextQuestionId = getNextQuestionId(answers, currentQuestionId, questionState.answer);
     answers.set(currentQuestionId, {
       question: questionState.question,
       answer: null,
@@ -120,22 +113,14 @@ function collectAnsweredPath(answers: SurveyAnswers): Map<string, AnswerValue> {
     }
 
     collected.set(currentQuestionId, questionState.answer);
-    currentQuestionId = getNextQuestionId(
-      answers,
-      currentQuestionId,
-      questionState.answer,
-    );
+    currentQuestionId = getNextQuestionId(answers, currentQuestionId, questionState.answer);
   }
   return collected;
 }
 
-export function useSurveyPoll(
-  talkSubjectId?: string | string[],
-  conventionId?: string | string[],
-) {
+export function useSurveyPoll(talkSubjectId?: string | string[], conventionId?: string | string[]) {
   const surveyInfos = useSurveyInfos(talkSubjectId, conventionId);
-  const hasSurvey =
-    surveyInfos.surveyId !== null && surveyInfos.surveyPoll !== null;
+  const hasSurvey = surveyInfos.surveyId !== null && surveyInfos.surveyPoll !== null;
   const surveyId = hasSurvey ? surveyInfos.surveyId : null;
   const surveyPoll = hasSurvey ? surveyInfos.surveyPoll : null;
   const surveyState = hasSurvey ? surveyInfos.state : SurveyState.Unknown;
@@ -144,20 +129,13 @@ export function useSurveyPoll(
     surveyId,
     surveyPoll,
   });
-  const [survey, setSurvey] = React.useState(() =>
-    buildInitialAnswers(surveyPoll),
-  );
-  if (
-    surveyId !== answeredSurvey.surveyId ||
-    surveyPoll !== answeredSurvey.surveyPoll
-  ) {
+  const [survey, setSurvey] = React.useState(() => buildInitialAnswers(surveyPoll));
+  if (surveyId !== answeredSurvey.surveyId || surveyPoll !== answeredSurvey.surveyPoll) {
     setAnsweredSurvey({ surveyId, surveyPoll });
     setSurvey(buildInitialAnswers(surveyPoll));
   }
 
-  const [results, setResults] = React.useState<Map<string, AnswerValue>>(
-    new Map(),
-  );
+  const [results, setResults] = React.useState<Map<string, AnswerValue>>(new Map());
 
   const setAnswer = React.useCallback(
     (questionId: string | null, value: AnswerValue | null) => {

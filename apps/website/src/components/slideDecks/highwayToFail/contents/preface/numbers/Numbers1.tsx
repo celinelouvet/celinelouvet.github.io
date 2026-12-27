@@ -1,11 +1,7 @@
 import { Box, Center, Icon, Stack, Text } from '@chakra-ui/react';
 import { FaHashtag } from 'react-icons/fa';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 export const content = (
   <SlideContent
@@ -17,13 +13,7 @@ export const content = (
       </Center>
     }
   >
-    <Stack
-      width="100%"
-      height="100%"
-      justifyContent="center"
-      alignItems="center"
-      gap="brand.100"
-    >
+    <Stack width="100%" height="100%" justifyContent="center" alignItems="center" gap="brand.100">
       <Box>
         <Text fontSize="brand.250" color="brand.400" fontWeight="900">
           90%
@@ -41,12 +31,10 @@ export const content = (
 
 export const note = (
   <SlideNote>
+    <Text>Dans l’abstract, j’annonce 90% d’échecs dont 10% la premère année.</Text>
     <Text>
-      Dans l’abstract, j’annonce 90% d’échecs dont 10% la premère année.
-    </Text>
-    <Text>
-      Ce chiffre vient d’une étude de Startup Genome, mais je n’ai pas réussi à
-      trouver plus de détails.
+      Ce chiffre vient d’une étude de Startup Genome, mais je n’ai pas réussi à trouver plus de
+      détails.
     </Text>
   </SlideNote>
 );

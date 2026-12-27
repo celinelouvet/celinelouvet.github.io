@@ -1,23 +1,24 @@
 {
   "name": "celinelouvet-resume",
-  "private": true,
   "version": "3.0.0",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/celinelouvet/celinelouvet.github.io.git"
-  },
+  "private": true,
+  "license": "MIT",
   "author": {
     "name": "Céline Louvet",
     "email": "celine@louvet.me",
     "url": "https://github.com/celinelouvet"
   },
   "contributors": [],
-  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/celinelouvet/celinelouvet.github.io.git"
+  },
   "scripts": {
     "build": "turbo run build",
     "clean": "turbo run clean",
     "dev": "turbo run dev",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",
     "test": "turbo run test",
@@ -30,7 +31,7 @@
     "turbo": "2.11.17"
   },
   "devDependencies": {
-    "prettier": "3.10.3"
+    "oxfmt": "0.84.0"
   },
   "engines": {
     "node": "~26",

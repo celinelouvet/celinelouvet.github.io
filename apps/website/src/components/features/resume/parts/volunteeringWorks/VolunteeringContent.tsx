@@ -14,9 +14,7 @@ export const VolunteeringContent: React.FC<{
       <VolunteeringHeader volunteering={volunteering} />
       <Text>{volunteering.description}</Text>
 
-      {volunteering.role ? (
-        <SubVolunteeringWorks volunteeringWorks={[volunteering]} />
-      ) : null}
+      {volunteering.role ? <SubVolunteeringWorks volunteeringWorks={[volunteering]} /> : null}
       <SubVolunteeringWorks volunteeringWorks={volunteering.subVolunteering} />
     </Stack>
   );

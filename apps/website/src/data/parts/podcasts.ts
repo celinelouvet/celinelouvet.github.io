@@ -16,8 +16,7 @@ const podcasts = {
     language: 'FR',
     when: '2023-04-06',
     links: {
-      video:
-        'https://www.youtube.com/watch?v=psQV7zB59hQ&ab_channel=PhilippeCharri%C3%A8re',
+      video: 'https://www.youtube.com/watch?v=psQV7zB59hQ&ab_channel=PhilippeCharri%C3%A8re',
     },
     pictureId: 'livephilippecharriere2023',
   },
@@ -47,8 +46,7 @@ const podcasts = {
     language: 'FR',
     when: '2024-01-22',
     links: {
-      audio:
-        'https://podcast.ausha.co/avocado-growth-portrait-tech/18-parcours-tech-celine',
+      audio: 'https://podcast.ausha.co/avocado-growth-portrait-tech/18-parcours-tech-celine',
     },
     pictureId: 'podcast_avocadogrowth2024',
   },
@@ -71,8 +69,7 @@ export const podcasts_fr = [
     ...podcasts.punkin_dev,
     name: 'Punkin Dev',
     title: 'Dev? Lead? Architecte? Non! ARCHIDEV',
-    description:
-      'Sur mon expérience professionnelle, l’architecture et le mentorat.',
+    description: 'Sur mon expérience professionnelle, l’architecture et le mentorat.',
   },
   {
     ...podcasts.dev_exp,
@@ -106,8 +103,7 @@ export const podcasts_en = [
     ...podcasts.punkin_dev,
     name: 'Punkin Dev',
     title: 'Dev? Lead? Architect? No! ARCHIDEV',
-    description:
-      'About my professional experience, architecture and mentoring.',
+    description: 'About my professional experience, architecture and mentoring.',
   },
   {
     ...podcasts.dev_exp,
@@ -119,7 +115,6 @@ export const podcasts_en = [
   {
     ...podcasts.avocado_growth,
     name: 'Avocado Growth : Tech Profile',
-    description:
-      'About my journey in tech, including how I got to where I am today.',
+    description: 'About my journey in tech, including how I got to where I am today.',
   },
 ] satisfies Podcast[];

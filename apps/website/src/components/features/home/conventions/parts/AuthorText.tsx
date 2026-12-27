@@ -6,9 +6,7 @@ import { type Podcast } from 'src/data';
 
 export type AuthorTextProps = Pick<Podcast, 'author'>;
 
-export const AuthorText: React.FC<AuthorTextProps> = function AuthorText({
-  author,
-}) {
+export const AuthorText: React.FC<AuthorTextProps> = function AuthorText({ author }) {
   const { t } = useTranslation('resume', { keyPrefix: 'podcasts' });
   if (!author) {
     return null;

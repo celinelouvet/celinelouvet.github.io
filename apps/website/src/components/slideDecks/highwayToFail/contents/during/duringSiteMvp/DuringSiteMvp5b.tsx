@@ -1,11 +1,7 @@
 import { Box, Center, Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -32,10 +28,7 @@ export const content = (
     }
   >
     <Stack height="100%" gap="brand.100">
-      <Text>
-        Les 20% restants vont être les plus difficiles, et demanderont 80%
-        d’effort.
-      </Text>
+      <Text>Les 20% restants vont être les plus difficiles, et demanderont 80% d’effort.</Text>
       <Center width="100%" flex="1">
         <Box height="100%">
           <React.Suspense fallback={<Loading />}>
@@ -49,9 +42,7 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    <Text>
-      Par contre, les 20% restantes demanderont, elles, 80% des efforts.
-    </Text>
+    <Text>Par contre, les 20% restantes demanderont, elles, 80% des efforts.</Text>
   </SlideNote>
 );
 

@@ -1,11 +1,7 @@
 import { Box, Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -29,9 +25,7 @@ export const content = (
   >
     <Stack width="100%" height="100%" gap="brand.200">
       <Box>
-        <Text>
-          Signature d’une lettre d’intention, avec attribution par vesting.
-        </Text>
+        <Text>Signature d’une lettre d’intention, avec attribution par vesting.</Text>
       </Box>
     </Stack>
   </SlideContent>
@@ -40,8 +34,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Je signe donc une lettre d’intention pour avoir les 20% par vesting, par
-      attribution progressive.
+      Je signe donc une lettre d’intention pour avoir les 20% par vesting, par attribution
+      progressive.
     </Text>
   </SlideNote>
 );

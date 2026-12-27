@@ -1,11 +1,7 @@
 import { Grid, GridItem, Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -79,8 +75,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      J’ai une préférence pour les langages compilés. Petite aparté, à l’époque,
-      Typescript n’était aussi développé que maintenant.
+      J’ai une préférence pour les langages compilés. Petite aparté, à l’époque, Typescript n’était
+      aussi développé que maintenant.
     </Text>
   </SlideNote>
 );

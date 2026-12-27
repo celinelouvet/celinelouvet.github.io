@@ -1,9 +1,4 @@
-import {
-  Alert,
-  type SlotRecipeProps,
-  Stack,
-  useSlotRecipe,
-} from '@chakra-ui/react';
+import { Alert, type SlotRecipeProps, Stack, useSlotRecipe } from '@chakra-ui/react';
 import * as React from 'react';
 import { FaQuestion } from 'react-icons/fa';
 
@@ -12,8 +7,7 @@ type QuestionVariantProps = SlotRecipeProps<'question'> & {
 };
 
 export interface QuestionProps
-  extends Alert.RootProps,
-    React.PropsWithChildren<QuestionVariantProps> {}
+  extends Alert.RootProps, React.PropsWithChildren<QuestionVariantProps> {}
 
 export const Question = React.forwardRef<HTMLDivElement, QuestionProps>(
   function Question(props, ref) {
@@ -27,9 +21,7 @@ export const Question = React.forwardRef<HTMLDivElement, QuestionProps>(
         <Alert.Indicator as={FaQuestion} css={styles.indicator} />
         <Stack width="100%" height="100%">
           {title ? <Alert.Title css={styles.title}>{title}</Alert.Title> : null}
-          <Alert.Description css={styles.description}>
-            {children}
-          </Alert.Description>
+          <Alert.Description css={styles.description}>{children}</Alert.Description>
         </Stack>
       </Alert.Root>
     );

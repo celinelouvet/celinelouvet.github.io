@@ -23,10 +23,7 @@ export type PossibleSubjectProps = {
   subject: TalkSubject;
 };
 
-export const Subject: React.FC<PossibleSubjectProps> = function Subject({
-  subjectId,
-  subject,
-}) {
+export const Subject: React.FC<PossibleSubjectProps> = function Subject({ subjectId, subject }) {
   const { topic, summary, availableForCfp, descriptions } = subject;
   const { log } = useLogger();
   const { t } = useTranslation('talks', { keyPrefix: 'talk' });
@@ -54,11 +51,7 @@ export const Subject: React.FC<PossibleSubjectProps> = function Subject({
           </Card.Header>
 
           <Card.Body>
-            <Flex
-              direction={{ base: 'column', md: 'row' }}
-              gap="2"
-              width="100%"
-            >
+            <Flex direction={{ base: 'column', md: 'row' }} gap="2" width="100%">
               <Stack>{summary ? <Text>{summary}</Text> : null}</Stack>
               <Spacer />
 
@@ -66,10 +59,7 @@ export const Subject: React.FC<PossibleSubjectProps> = function Subject({
                 <Box>
                   <LinkOverlay asChild>
                     <Button asChild variant="solid-link" size="sm">
-                      <Link.Internal
-                        to={link}
-                        onClick={() => log('Talk', { topic })}
-                      >
+                      <Link.Internal to={link} onClick={() => log('Talk', { topic })}>
                         {t('seeAbstract')}
                       </Link.Internal>
                     </Button>

@@ -2,11 +2,7 @@ import { Box, Flex, Icon, Text } from '@chakra-ui/react';
 import * as React from 'react';
 import { FaFlag } from 'react-icons/fa';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -47,9 +43,7 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    <Text>
-      Donc un conseil important, renseignez-vous de votre côté sur la procédure.
-    </Text>
+    <Text>Donc un conseil important, renseignez-vous de votre côté sur la procédure.</Text>
     <Text>Peut-être que c’est le moment de faire intervenir un avocat ?</Text>
   </SlideNote>
 );

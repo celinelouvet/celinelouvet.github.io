@@ -1,11 +1,7 @@
 import { Center, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -42,12 +38,12 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      Au moment de notre discussion, nous sommes mi décembre. Nous avons donc 6
-      mois devant nous pour sortir une version beta et 9 pour la version finale.
+      Au moment de notre discussion, nous sommes mi décembre. Nous avons donc 6 mois devant nous
+      pour sortir une version beta et 9 pour la version finale.
     </Text>
     <Text>
-      On ne peut pas se permettre de prendre plus de temps, car les concurrents
-      vont faire pareil et, eux, ils ont déjà un produit en place.
+      On ne peut pas se permettre de prendre plus de temps, car les concurrents vont faire pareil
+      et, eux, ils ont déjà un produit en place.
     </Text>
   </SlideNote>
 );

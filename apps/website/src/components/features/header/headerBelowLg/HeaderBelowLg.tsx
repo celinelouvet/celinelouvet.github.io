@@ -24,12 +24,7 @@ export const HeaderBelowLg = React.forwardRef<HTMLDivElement, BoxProps>(
 
     return (
       <Box ref={ref} {...props}>
-        <Flex
-          backgroundGradient="brand"
-          marginBottom="3"
-          paddingBottom="1.5"
-          paddingLeft="4"
-        >
+        <Flex backgroundGradient="brand" marginBottom="3" paddingBottom="1.5" paddingLeft="4">
           <HeaderContainer justifyContent="space-between">
             <HeaderMenuTitle slug={activeSlug} />
             <HeaderMenuTrigger open={open} toggle={onToggle} />

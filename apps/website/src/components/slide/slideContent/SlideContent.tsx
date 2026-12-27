@@ -21,9 +21,7 @@ import { type Contents, SlideContentTypes } from './types';
 
 type SlideContentProps = BoxProps & React.PropsWithChildren<Contents>;
 
-export const SlideContent: React.FC<SlideContentProps> = function SlideContent(
-  props,
-) {
+export const SlideContent: React.FC<SlideContentProps> = function SlideContent(props) {
   return getContent(props);
 };
 

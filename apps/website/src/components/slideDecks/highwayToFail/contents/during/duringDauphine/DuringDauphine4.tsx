@@ -2,11 +2,7 @@ import { Box, Flex, Icon, Text } from '@chakra-ui/react';
 import * as React from 'react';
 import { FaFlag } from 'react-icons/fa';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -47,9 +43,8 @@ export const content = (
 export const note = (
   <SlideNote>
     <Text>
-      C’est pas nouveau, mais si l’établissement où vous avez fait votre
-      formation a un incubateur, renseignez-vous ! L’aide apportée n’est pas
-      anodine.
+      C’est pas nouveau, mais si l’établissement où vous avez fait votre formation a un incubateur,
+      renseignez-vous ! L’aide apportée n’est pas anodine.
     </Text>
   </SlideNote>
 );

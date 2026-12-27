@@ -24,9 +24,7 @@ function parseResumeArgs(args: string[]) {
       strict: true,
     });
   } catch (error) {
-    throw new ResumeArgsError(
-      error instanceof Error ? error.message : String(error),
-    );
+    throw new ResumeArgsError(error instanceof Error ? error.message : String(error));
   }
 }
 

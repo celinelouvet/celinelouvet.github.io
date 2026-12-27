@@ -1,11 +1,7 @@
 import { Box, type BoxProps, Stack } from '@chakra-ui/react';
 import type * as React from 'react';
 
-import {
-  type Content2Columns,
-  SlideContentTypes,
-  colorMode
-} from '../../types';
+import { type Content2Columns, SlideContentTypes, colorMode } from '../../types';
 import { SlideContentFullContent } from '../fullContent';
 
 type SlideContentWith2ColumnsProps = Omit<BoxProps, 'children'> &
@@ -13,12 +9,7 @@ type SlideContentWith2ColumnsProps = Omit<BoxProps, 'children'> &
 
 export const SlideContentWith2Columns: React.FC<SlideContentWith2ColumnsProps> =
   function SlideContentWith2Columns(props) {
-    const {
-      colormode = colorMode.light,
-      column1,
-      children,
-      ...restProps
-    } = props;
+    const { colormode = colorMode.light, column1, children, ...restProps } = props;
     return (
       <SlideContentFullContent
         {...restProps}

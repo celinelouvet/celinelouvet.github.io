@@ -21,12 +21,7 @@ export const Menu: React.FC<MenuProps> = function Menu({ resume, onClick }) {
       borderLeftRadius="md"
       backgroundColor={{ base: 'brand.700', _dark: 'brand.300' }}
     >
-      <chakra.span
-        fontSize="md"
-        padding="2.5"
-        textAlign="right"
-        verticalAlign="middle"
-      >
+      <chakra.span fontSize="md" padding="2.5" textAlign="right" verticalAlign="middle">
         Navigation
       </chakra.span>
       {links.map((id) => (
@@ -37,9 +32,7 @@ export const Menu: React.FC<MenuProps> = function Menu({ resume, onClick }) {
           onClick={() => onClick(id)}
           justifyContent="flex-end"
           borderRadius="none"
-          borderBottomLeftRadius={
-            id === links[links.length - 1] ? 'md' : 'none'
-          }
+          borderBottomLeftRadius={id === links[links.length - 1] ? 'md' : 'none'}
         >
           {t(id)}
         </Button>

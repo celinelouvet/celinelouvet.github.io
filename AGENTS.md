@@ -15,6 +15,7 @@ Prefix every command with `nvm use` (Node 26, see `.nvmrc`).
 - `nvm use && pnpm run build` — build all packages
 - `nvm use && pnpm run typecheck` — `tsc --noEmit` everywhere
 - `nvm use && pnpm run lint` / `pnpm run lint:fix` — ESLint everywhere
+- `nvm use && pnpm run format` / `pnpm run format:check` — oxfmt everywhere (writes / checks)
 - `nvm use && pnpm run test` — Vitest in apps and packages, `node --test` in tools; the API tests need the Datastore emulator on `localhost:8081` (`docker compose up -d datastore-dsui`)
 - `nvm use && pnpm run storybook` — Storybook on port 6006
 - `nvm use && pnpm run slides -- <talkSubjectId>` — print a slide deck to PDF in `_generated/`
@@ -22,7 +23,9 @@ Prefix every command with `nvm use` (Node 26, see `.nvmrc`).
 
 After each edit, a Claude Code hook lints the file and reports problems: fix errors now, fix warnings in code you touched.
 
-CI runs build, typecheck and lint. ESLint, Prettier and TypeScript already enforce import order, type-only imports, quotes and strictness: don't restate or fight them.
+Run `pnpm run format` before committing: CI fails on unformatted files.
+
+CI runs build, typecheck, lint and a format check. ESLint, oxfmt and TypeScript already enforce import order, type-only imports, quotes and strictness: don't restate or fight them.
 
 ## Always
 

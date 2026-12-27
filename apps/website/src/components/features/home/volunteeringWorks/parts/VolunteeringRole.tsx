@@ -11,17 +11,9 @@ export const VolunteeringRole: React.FC<{
 
   return (
     <Stack width="100%" gap="4">
-      <Flex
-        gap="2"
-        alignItems="baseline"
-        direction={{ base: 'column', xl: 'row' }}
-        flexWrap="wrap"
-      >
+      <Flex gap="2" alignItems="baseline" direction={{ base: 'column', xl: 'row' }} flexWrap="wrap">
         <H4Heading>{volunteering.role}</H4Heading>
-        <DateFormatter
-          type="period"
-          period={{ from: volunteering.from, to: volunteering.to }}
-        />
+        <DateFormatter type="period" period={{ from: volunteering.from, to: volunteering.to }} />
       </Flex>
       {tasks.length > 0 ? <Text>{tasks}</Text> : null}
     </Stack>

@@ -8,10 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 import { ESLint } from 'eslint';
 
-const websiteDir = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  '../../../apps/website',
-);
+const websiteDir = resolve(dirname(fileURLToPath(import.meta.url)), '../../../apps/website');
 
 /**
  * Writes `code` to `apps/website/<relPath>`, lints it with the website's
@@ -70,9 +67,7 @@ describe('no-default-exports', () => {
       'const X = 1;\nexport default X;\n',
     );
     assert.ok(
-      messages.some(
-        (m) => m.ruleId === 'import-x/no-default-export' && m.severity === 2,
-      ),
+      messages.some((m) => m.ruleId === 'import-x/no-default-export' && m.severity === 2),
       JSON.stringify(messages),
     );
   });
@@ -106,20 +101,13 @@ const UI = 'src/components/ui/__fx__/fx.tsx';
 /** @param {string} relPath @param {string} code @param {string} docPath */
 const expectWarning = async (relPath, code, docPath) => {
   const messages = await lintFixture(relPath, code);
-  assert.ok(
-    warningsFor(messages, docPath).length > 0,
-    JSON.stringify(messages),
-  );
+  assert.ok(warningsFor(messages, docPath).length > 0, JSON.stringify(messages));
 };
 
 /** @param {string} relPath @param {string} code @param {string} docPath */
 const expectNoWarning = async (relPath, code, docPath) => {
   const messages = await lintFixture(relPath, code);
-  assert.equal(
-    warningsFor(messages, docPath).length,
-    0,
-    JSON.stringify(messages),
-  );
+  assert.equal(warningsFor(messages, docPath).length, 0, JSON.stringify(messages));
 };
 
 describe('website practices (warnings)', () => {
@@ -199,10 +187,8 @@ describe('website practices (warnings)', () => {
       "export enum E {\n  A = 'A',\n}\nexport const useFx = () => 1;\n",
     );
     assert.ok(
-      warningsFor(messages, 'website/string-literal-unions-over-enums.md')
-        .length > 0 &&
-        warningsFor(messages, 'website/hook-function-declaration.md').length >
-          0,
+      warningsFor(messages, 'website/string-literal-unions-over-enums.md').length > 0 &&
+        warningsFor(messages, 'website/hook-function-declaration.md').length > 0,
       JSON.stringify(messages),
     );
   });

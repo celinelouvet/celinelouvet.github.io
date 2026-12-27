@@ -1,8 +1,11 @@
 {
   "name": "@repo/eslint-config",
-  "license": "MIT",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
+  "files": [
+    "dist/**"
+  ],
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -17,9 +20,6 @@
       "require": "./dist/index.cjs"
     }
   },
-  "files": [
-    "dist/**"
-  ],
   "scripts": {
     "build": "tsup",
     "build:watch": "tsup --watch",
@@ -40,14 +40,14 @@
     "globals": "17.15.1",
     "typescript-eslint": "8.77.0"
   },
-  "peerDependencies": {
-    "eslint": "10.17.0",
-    "typescript": "6.0.3"
-  },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
     "eslint": "10.17.0",
     "tsup": "9.0.0",
+    "typescript": "6.0.3"
+  },
+  "peerDependencies": {
+    "eslint": "10.17.0",
     "typescript": "6.0.3"
   }
 }

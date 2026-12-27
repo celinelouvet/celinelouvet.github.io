@@ -11,8 +11,7 @@ import { h1HeadingRecipe } from './H1Heading.recipe';
 type H1HeadingVariantProps = RecipeVariantProps<typeof h1HeadingRecipe>;
 
 export interface H1HeadingProps
-  extends Omit<ChakraHeadingProps, 'size'>,
-    React.PropsWithChildren<H1HeadingVariantProps> {}
+  extends Omit<ChakraHeadingProps, 'size'>, React.PropsWithChildren<H1HeadingVariantProps> {}
 
 export const H1Heading = React.forwardRef<HTMLHeadingElement, H1HeadingProps>(
   function H1Heading(props, ref) {

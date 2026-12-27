@@ -1,11 +1,4 @@
-import {
-  Center,
-  HStack,
-  Stack,
-  type StackProps,
-  Text,
-  chakra,
-} from '@chakra-ui/react';
+import { Center, HStack, Stack, type StackProps, Text, chakra } from '@chakra-ui/react';
 import type * as React from 'react';
 
 import { getColors } from './colors';
@@ -90,21 +83,12 @@ export function Tiles({ data }: TilesProps) {
   };
 
   return (
-    <HStack
-      width="100%"
-      height="100%"
-      alignItems="center"
-      justifyContent="space-evenly"
-    >
+    <HStack width="100%" height="100%" alignItems="center" justifyContent="space-evenly">
       {data.map((tile, index) => {
         const backgroundColor = colors[index];
 
         return tile.title ? (
-          <WithTitle
-            key={`${tile.text}-${index}`}
-            tile={tile}
-            backgroundColor={backgroundColor}
-          />
+          <WithTitle key={`${tile.text}-${index}`} tile={tile} backgroundColor={backgroundColor} />
         ) : (
           <WithoutTitle
             key={`${tile.text}-${index}`}

@@ -41,10 +41,7 @@ export const ChoiceQuestion: Story = {
         </Box>
         <Box>
           <H1Heading>Optional</H1Heading>
-          <SurveyPollChoiceQuestionComponent
-            {...args}
-            question={{ ...question, optional: true }}
-          />
+          <SurveyPollChoiceQuestionComponent {...args} question={{ ...question, optional: true }} />
         </Box>
       </Stack>
     );

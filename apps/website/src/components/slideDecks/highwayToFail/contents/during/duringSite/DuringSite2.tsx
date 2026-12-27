@@ -1,11 +1,7 @@
 import { Box, Flex, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -58,12 +54,9 @@ export const content = (
 
 export const note = (
   <SlideNote>
+    <Text>Les maquettes sont déjà prêtes. Elles ont servi à faire le prototype.</Text>
     <Text>
-      Les maquettes sont déjà prêtes. Elles ont servi à faire le prototype.
-    </Text>
-    <Text>
-      On ne voit pas bien sur les screenshots, mais le design est complexe et
-      ultra responsive.
+      On ne voit pas bien sur les screenshots, mais le design est complexe et ultra responsive.
     </Text>
   </SlideNote>
 );

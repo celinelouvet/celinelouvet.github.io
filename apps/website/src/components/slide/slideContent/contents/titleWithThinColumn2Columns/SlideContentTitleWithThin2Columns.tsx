@@ -30,20 +30,8 @@ export const SlideContentTitleWithThin2Columns: React.FC<SlideContentTitleWithTh
     );
 
     return (
-      <Box
-        width="100%"
-        height="100%"
-        backgroundColor="brand.900"
-        color="brand.100"
-        {...restProps}
-      >
-        <HStack
-          width="100%"
-          height="100%"
-          alignItems="stretch"
-          gap="0"
-          overflow="hidden"
-        >
+      <Box width="100%" height="100%" backgroundColor="brand.900" color="brand.100" {...restProps}>
+        <HStack width="100%" height="100%" alignItems="stretch" gap="0" overflow="hidden">
           <Box
             width="23%"
             height="100%"

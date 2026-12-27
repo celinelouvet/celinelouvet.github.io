@@ -2,10 +2,7 @@ import type { TalkSubject } from '../models';
 import { survey as highwayToFailSurveyFr } from '../talks/highwayToFail/survey.fr';
 
 export const talkSubjects_fr = new Map<string, TalkSubject>([
-  [
-    'gcp_datastore_search',
-    { topic: 'Google Datastore & Search API', availableForCfp: false },
-  ],
+  ['gcp_datastore_search', { topic: 'Google Datastore & Search API', availableForCfp: false }],
   [
     'rex_polymer',
     {
@@ -71,8 +68,7 @@ export const talkSubjects_fr = new Map<string, TalkSubject>([
     'highway_to_fail',
     {
       topic: 'Highway to fail, ou l’histoire d’un échec prévisible',
-      summary:
-        'Retour d’expérience sur la création d’une startup, avec ses erreurs et ses écueils',
+      summary: 'Retour d’expérience sur la création d’une startup, avec ses erreurs et ses écueils',
       descriptions: [
         'Vous hésitez à vous lancer dans l’aventure de la startup ? Vous vous verriez bien créer votre propre société, mais vous n’osez pas ? En effet, on le sait maintenant, 90 % des start‑ups font faillite, dont 10 % dès la première année.',
         'Fin 2017, je rejoignais 2 autres cofondateurs pour créer notre première startup. Et mi‑2019, nous mettions la clé sous la porte. Pourquoi ? Entre produit, technique, business et humain, il est parfois difficile d’ajuster le curseur.',
@@ -87,8 +83,7 @@ export const talkSubjects_fr = new Map<string, TalkSubject>([
     'choice_must_go_on',
     {
       topic: 'What If, une histoire de possibilités',
-      summary:
-        'Approche heuristique pour choisir une solution parmi plusieurs possibles',
+      summary: 'Approche heuristique pour choisir une solution parmi plusieurs possibles',
       descriptions: [
         'Avez–vous déjà été face à un problème ayant plusieurs solutions possibles ? Comment avez–vous choisi la solution ? Est–ce que c’était la bonne ?',
         'En effet, choisir la bonne solution du premier coup est difficile, voire impossible. Que ça soit pour une raison technique, produit ou méthodo, on a été nombreux et nombreuses à être à face à un choix malencontreux et à vivre ce moment où on se dit « mais pourquoi ?! ».',
@@ -101,14 +96,8 @@ export const talkSubjects_fr = new Map<string, TalkSubject>([
 ]);
 
 export const talkSubjects_en = new Map<string, TalkSubject>([
-  [
-    'gcp_datastore_search',
-    { topic: 'Google Datastore & Search API', availableForCfp: false },
-  ],
-  [
-    'rex_polymer',
-    { topic: 'Case study: Polymer at Deloitte', availableForCfp: false },
-  ],
+  ['gcp_datastore_search', { topic: 'Google Datastore & Search API', availableForCfp: false }],
+  ['rex_polymer', { topic: 'Case study: Polymer at Deloitte', availableForCfp: false }],
   [
     'haskell_in_prod',
     {
@@ -139,8 +128,7 @@ export const talkSubjects_en = new Map<string, TalkSubject>([
     'permissions_mysteries',
     {
       topic: 'The authorization mysteries',
-      summary:
-        'Principles of user permission management and possible types of authorizations',
+      summary: 'Principles of user permission management and possible types of authorizations',
       descriptions: [
         'At the begin of your project, you simplify handle the user authentication, then little by little, you added some kind of user roles. And then, with time passes, your product manager asks you to refine this management and those user roles won’t be enough.',
         'Maybe you already had the impression that authorization management is something quite unclear or complex. We know we should do it, but we often don’t know how to do it, or even why. Sometimes, we even mix it with authentication. But then, what is authorizations and how do we handle it?',
@@ -153,8 +141,7 @@ export const talkSubjects_en = new Map<string, TalkSubject>([
     'tired_women_revolution',
     {
       topic: 'The tired women’s revolution',
-      summary:
-        'Round table with Angi Guyard and Sonia Prévost on the experience of women in tech',
+      summary: 'Round table with Angi Guyard and Sonia Prévost on the experience of women in tech',
       descriptions: [
         'Round table discussions with Angi Guyard and Sonia Prévost. We’ll look at the experience of women in tech and explain why we’re so "tired" of these stereotypes.',
       ],
@@ -165,8 +152,7 @@ export const talkSubjects_en = new Map<string, TalkSubject>([
     'highway_to_fail',
     {
       topic: 'Highway to fail',
-      summary:
-        'Experience feedback on creating a startup, with its mistakes and pitfalls',
+      summary: 'Experience feedback on creating a startup, with its mistakes and pitfalls',
       descriptions: [
         'You want to venture into entrepreneurship, but are still undecided? You would see yourself creating your own startup, but don’t dare? You might be right, since, as we now know it, 90 % of the startups will go bankrupt, with 10 % during the first year.',
         'At the end of 2017, I joined 2 co-founders to create our first startup. And towards June 2019, we closed down for good. Why ? Between product, technics, business and human factors, sometimes, it can be hard to find the balance.',
@@ -180,8 +166,7 @@ export const talkSubjects_en = new Map<string, TalkSubject>([
     'choice_must_go_on',
     {
       topic: 'What If, a story of possibilities',
-      summary:
-        'Heuristic approach to choose a solution among several possible ones',
+      summary: 'Heuristic approach to choose a solution among several possible ones',
       descriptions: [
         'Have you ever faced a problem with several possible solutions? How did you choose the solution? Was it the right one?',
         'In fact, choosing the right solution on the first try is difficult, if not impossible. Whether due to technical, product, or methodological reasons, many of us have found ourselves facing a poor choice and experiencing that moment when we ask ourselves, “But why?!”',

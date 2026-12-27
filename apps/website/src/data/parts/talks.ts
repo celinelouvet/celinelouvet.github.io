@@ -6,8 +6,7 @@ export const talks = [
     conventionId: 'sfeir_nosql',
     when: '2014-12-16',
     links: {
-      slides:
-        'https://www.slideshare.net/celine_louvet/google-datastore-search-api-93079759',
+      slides: 'https://www.slideshare.net/celine_louvet/google-datastore-search-api-93079759',
     },
     pictureId: 'Soirée_NoSQL-GoogleDatastoreSearchAPI',
   },
@@ -25,8 +24,7 @@ export const talks = [
     conventionId: 'scala_io_2018',
     when: '2018-10-31',
     links: {
-      slides:
-        'https://www.slideshare.net/celine_louvet/haskell-en-prod-123943994',
+      slides: 'https://www.slideshare.net/celine_louvet/haskell-en-prod-123943994',
     },
     pictureId: 'Haskell_en_prod',
   },
@@ -35,8 +33,7 @@ export const talks = [
     conventionId: 'devfest_toulouse_2018',
     when: '2018-11-08',
     links: {
-      slides:
-        'https://www.slideshare.net/celine_louvet/haskell-en-prod-123943994',
+      slides: 'https://www.slideshare.net/celine_louvet/haskell-en-prod-123943994',
       video: 'https://www.youtube.com/watch?v=5VCIaYvWecM&ab_channel=GDGFrance',
     },
     pictureId: 'devfesttoulouse2018-Haskell_en_prod',
@@ -46,10 +43,8 @@ export const talks = [
     conventionId: 'codeurs_en_seine_2018',
     when: '2018-11-22',
     links: {
-      slides:
-        'https://www.slideshare.net/celine_louvet/haskell-en-prod-123943994',
-      video:
-        'https://www.youtube.com/watch?v=9CKaeJjSKNQ&ab_channel=CodeursenSeine',
+      slides: 'https://www.slideshare.net/celine_louvet/haskell-en-prod-123943994',
+      video: 'https://www.youtube.com/watch?v=9CKaeJjSKNQ&ab_channel=CodeursenSeine',
     },
     pictureId: 'codeursenseine2018-Haskell_en_prod',
   },
@@ -58,8 +53,7 @@ export const talks = [
     conventionId: 'functional_programming_montpellier',
     when: '2019-01-15',
     links: {
-      slides:
-        'https://www.slideshare.net/celine_louvet/haskell-en-prod-123943994',
+      slides: 'https://www.slideshare.net/celine_louvet/haskell-en-prod-123943994',
     },
     pictureId: 'Haskell_en_prod',
   },
@@ -68,8 +62,7 @@ export const talks = [
     conventionId: 'web2day_2019',
     when: '2019-06-05',
     links: {
-      slides:
-        'https://www.slideshare.net/celine_louvet/haskell-en-prod-123943994',
+      slides: 'https://www.slideshare.net/celine_louvet/haskell-en-prod-123943994',
       video: 'https://www.youtube.com/watch?v=QnS-Byrmf9c&ab_channel=Web2day',
     },
     pictureId: 'web2day2019-Haskell_en_prod',
@@ -79,8 +72,7 @@ export const talks = [
     conventionId: 'voxxed_days_luxembourg_2019',
     when: '2019-06-21',
     links: {
-      slides:
-        'https://www.slideshare.net/celine_louvet/haskell-en-prod-123943994',
+      slides: 'https://www.slideshare.net/celine_louvet/haskell-en-prod-123943994',
       video: 'https://www.youtube.com/watch?v=Omj9RvK1TbQ',
     },
     pictureId: 'voxxeddaysluxembourg2019-Haskell_en_prod',
@@ -90,8 +82,7 @@ export const talks = [
     conventionId: 'devfest_lille_2023',
     when: '2023-05-26',
     links: {
-      video:
-        'https://www.youtube.com/watch?v=RovPh9agiFc&t=1s&ab_channel=GDGFrance',
+      video: 'https://www.youtube.com/watch?v=RovPh9agiFc&t=1s&ab_channel=GDGFrance',
     },
     pictureId: 'devfestlille2023-Event_driven',
   },
@@ -106,8 +97,7 @@ export const talks = [
     conventionId: 'breizhcamp_2023',
     when: '2023-06-29',
     links: {
-      video:
-        'https://www.youtube.com/watch?v=Tq2-6jfBbOY&ab_channel=C%C3%A9lineLouvet',
+      video: 'https://www.youtube.com/watch?v=Tq2-6jfBbOY&ab_channel=C%C3%A9lineLouvet',
     },
     pictureId: 'breizhcamp2023-Event_driven',
   },
@@ -116,10 +106,8 @@ export const talks = [
     conventionId: 'cloud_est_2023',
     when: '2023-06-20',
     links: {
-      feedbacks:
-        'https://openfeedback.io/lSG3Xl5ALpXqswcFPcu2/2023-05-26/fILn5VfKXqQfzKLsI4a5',
-      video:
-        'https://www.youtube.com/watch?v=0d-_oSqOI68&ab_channel=C%C3%A9lineLouvet',
+      feedbacks: 'https://openfeedback.io/lSG3Xl5ALpXqswcFPcu2/2023-05-26/fILn5VfKXqQfzKLsI4a5',
+      video: 'https://www.youtube.com/watch?v=0d-_oSqOI68&ab_channel=C%C3%A9lineLouvet',
     },
     pictureId: 'cloudest2023-Permissions',
   },
@@ -128,10 +116,8 @@ export const talks = [
     conventionId: 'breizhcamp_2023',
     when: '2023-06-30',
     links: {
-      feedbacks:
-        'https://openfeedback.io/lSG3Xl5ALpXqswcFPcu2/2023-05-26/fILn5VfKXqQfzKLsI4a5',
-      video:
-        'https://www.youtube.com/watch?v=p4VT1DR2RdA&ab_channel=C%C3%A9lineLouvet',
+      feedbacks: 'https://openfeedback.io/lSG3Xl5ALpXqswcFPcu2/2023-05-26/fILn5VfKXqQfzKLsI4a5',
+      video: 'https://www.youtube.com/watch?v=p4VT1DR2RdA&ab_channel=C%C3%A9lineLouvet',
     },
     pictureId: 'breizhcamp2023-Permissions',
   },
@@ -146,10 +132,8 @@ export const talks = [
     conventionId: 'lyoncraft_2024',
     when: '2024-04-08',
     links: {
-      feedbacks:
-        'https://openfeedback.io/xWqPfTd7zpGKrzaETKQe/2024-04-08/NlYROGHjEggs75rLPsz4',
-      video:
-        'https://www.youtube.com/watch?v=wwD-g2MWEYQ&ab_channel=C%C3%A9lineLouvet',
+      feedbacks: 'https://openfeedback.io/xWqPfTd7zpGKrzaETKQe/2024-04-08/NlYROGHjEggs75rLPsz4',
+      video: 'https://www.youtube.com/watch?v=wwD-g2MWEYQ&ab_channel=C%C3%A9lineLouvet',
     },
     pictureId: 'lyoncraft2024-highway_to_fail',
   },

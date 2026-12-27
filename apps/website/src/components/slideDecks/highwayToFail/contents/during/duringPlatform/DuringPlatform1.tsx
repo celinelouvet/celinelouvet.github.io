@@ -1,10 +1,6 @@
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -30,8 +26,7 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    Maintenant qu’on a un site vitrine, je peux me concentrer sur le produit
-    principal.
+    Maintenant qu’on a un site vitrine, je peux me concentrer sur le produit principal.
   </SlideNote>
 );
 

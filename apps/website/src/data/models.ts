@@ -144,8 +144,7 @@ export type Resume = {
 
 export type ConventionTalk = Convention & TalkSubject & Talk;
 export type ConventionWithDate = Convention & { when: string };
-export type TalkWithConventions = TalkSubject &
-  Talk & { conventions: ConventionWithDate[] };
+export type TalkWithConventions = TalkSubject & Talk & { conventions: ConventionWithDate[] };
 
 export type TalkWithSubject = Talk & TalkSubject;
 

@@ -23,12 +23,7 @@ export const Survey: React.FC<SurveyProps> = function Survey({
       <HStack alignItems="baseline">
         <chakra.span minWidth="chakra.span">{name}</chakra.span>
 
-        <SurveyAction
-          name={name}
-          opensAt={opensAt}
-          closesAt={closesAt}
-          talkLink={talkLink}
-        />
+        <SurveyAction name={name} opensAt={opensAt} closesAt={closesAt} talkLink={talkLink} />
       </HStack>
     </List.Item>
   );

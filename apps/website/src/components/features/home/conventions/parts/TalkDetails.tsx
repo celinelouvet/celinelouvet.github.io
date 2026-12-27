@@ -14,9 +14,7 @@ type TalkDetailsProps = {
   talk: TalkWithSubject;
 };
 
-export const TalkDetails: React.FC<TalkDetailsProps> = function TalkDetails({
-  talk,
-}) {
+export const TalkDetails: React.FC<TalkDetailsProps> = function TalkDetails({ talk }) {
   const { log } = useLogger();
   const { t } = useTranslation('home', { keyPrefix: 'talks.talk' });
 

@@ -25,9 +25,7 @@ export const VolunteeringDetails: React.FC<{ volunteering: Volunteering }> =
               <Text>{volunteering.description}</Text>
 
               <Box>
-                <Link.External href={volunteering.site}>
-                  {t('seeSite')}
-                </Link.External>
+                <Link.External href={volunteering.site}>{t('seeSite')}</Link.External>
               </Box>
 
               <Stack
@@ -40,9 +38,7 @@ export const VolunteeringDetails: React.FC<{ volunteering: Volunteering }> =
                 borderColor={{ base: 'brand.700', _dark: 'brand.600' }}
                 borderLeftRadius="md"
               >
-                {volunteering.role ? (
-                  <VolunteeringRole volunteering={volunteering} />
-                ) : null}
+                {volunteering.role ? <VolunteeringRole volunteering={volunteering} /> : null}
                 {(volunteering.subVolunteering ?? []).map((sub) => (
                   <VolunteeringRole key={key(sub)} volunteering={sub} />
                 ))}

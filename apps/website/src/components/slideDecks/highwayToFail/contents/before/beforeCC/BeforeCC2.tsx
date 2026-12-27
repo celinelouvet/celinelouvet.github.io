@@ -1,11 +1,7 @@
 import { Box, Stack, Text } from '@chakra-ui/react';
 
 import { ThumbsDown } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { VerticalTimelineBefore } from '../components';
 
@@ -20,8 +16,7 @@ export const content = (
     <Stack width="100%" gap="brand.100">
       <Box>
         <Text>
-          Première occasion en tant que CTO, dans une startup de 30 personnes
-          avec 3 devs.
+          Première occasion en tant que CTO, dans une startup de 30 personnes avec 3 devs.
         </Text>
       </Box>
 

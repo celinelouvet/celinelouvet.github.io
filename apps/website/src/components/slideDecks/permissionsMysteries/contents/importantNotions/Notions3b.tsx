@@ -1,11 +1,7 @@
 import { HStack, Stack, Text } from '@chakra-ui/react';
 
 import { H3Heading } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 import { ProgressiveList } from 'src/components/slideDecks/components';
 
 const examples = [
@@ -23,13 +19,7 @@ export const content = (
       <Stack height="100%" flex="1" gap="brand.100" justifyContent="center">
         <Text>Transmission des caractéristiques de l’utilisateur</Text>
       </Stack>
-      <Stack
-        height="100%"
-        flex="1"
-        gap="brand.100"
-        justifyContent="center"
-        opacity={0}
-      >
+      <Stack height="100%" flex="1" gap="brand.100" justifyContent="center" opacity={0}>
         <H3Heading variant="slide">Exemples</H3Heading>
         <ProgressiveList items={examples} />
       </Stack>

@@ -1,11 +1,7 @@
 import { Grid, GridItem, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { Loading } from '../../../components/loading';
 
@@ -41,10 +37,7 @@ const Qonto = React.lazy(() =>
 );
 
 export const content = (
-  <SlideContent
-    type={SlideContentTypes.titleWithContent}
-    title="Success stories"
-  >
+  <SlideContent type={SlideContentTypes.titleWithContent} title="Success stories">
     <Grid
       width="80%"
       templateColumns="repeat(3, 1fr)"
@@ -87,12 +80,8 @@ export const content = (
 
 export const note = (
   <SlideNote>
-    <Text>
-      On en compte actuellement 22 licornes en France. J’en ai listé 6.
-    </Text>
-    <Text>
-      Payfit, Qonto et Aircall ne sont plus considérées comme des licornes.
-    </Text>
+    <Text>On en compte actuellement 22 licornes en France. J’en ai listé 6.</Text>
+    <Text>Payfit, Qonto et Aircall ne sont plus considérées comme des licornes.</Text>
   </SlideNote>
 );
 

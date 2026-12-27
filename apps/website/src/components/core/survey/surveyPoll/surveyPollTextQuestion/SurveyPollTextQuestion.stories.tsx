@@ -39,10 +39,7 @@ export const TextQuestion: Story = {
         </Box>
         <Box>
           <H1Heading>Optional</H1Heading>
-          <SurveyPollTextQuestionComponent
-            {...args}
-            question={{ ...question, optional: true }}
-          />
+          <SurveyPollTextQuestionComponent {...args} question={{ ...question, optional: true }} />
         </Box>
       </Stack>
     );

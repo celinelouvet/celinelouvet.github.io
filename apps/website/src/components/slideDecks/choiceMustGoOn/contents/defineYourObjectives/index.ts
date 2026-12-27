@@ -1,16 +1,6 @@
 import type { Slide } from 'src/components/slide';
 
 import DefineYourObjectives1 from './DefineYourObjectives1';
-import DefineYourObjectives10 from './DefineYourObjectives10';
-import DefineYourObjectives11 from './DefineYourObjectives11';
-import DefineYourObjectives11b from './DefineYourObjectives11b';
-import DefineYourObjectives11c from './DefineYourObjectives11c';
-import DefineYourObjectives11d from './DefineYourObjectives11d';
-import DefineYourObjectives11e from './DefineYourObjectives11e';
-import DefineYourObjectives11f from './DefineYourObjectives11f';
-import DefineYourObjectives11g from './DefineYourObjectives11g';
-import DefineYourObjectives11h from './DefineYourObjectives11h';
-import DefineYourObjectives12 from './DefineYourObjectives12';
 import DefineYourObjectives1b from './DefineYourObjectives1b';
 import DefineYourObjectives1c from './DefineYourObjectives1c';
 import DefineYourObjectives1d from './DefineYourObjectives1d';
@@ -45,6 +35,16 @@ import DefineYourObjectives9b from './DefineYourObjectives9b';
 import DefineYourObjectives9c from './DefineYourObjectives9c';
 import DefineYourObjectives9d from './DefineYourObjectives9d';
 import DefineYourObjectives9e from './DefineYourObjectives9e';
+import DefineYourObjectives10 from './DefineYourObjectives10';
+import DefineYourObjectives11 from './DefineYourObjectives11';
+import DefineYourObjectives11b from './DefineYourObjectives11b';
+import DefineYourObjectives11c from './DefineYourObjectives11c';
+import DefineYourObjectives11d from './DefineYourObjectives11d';
+import DefineYourObjectives11e from './DefineYourObjectives11e';
+import DefineYourObjectives11f from './DefineYourObjectives11f';
+import DefineYourObjectives11g from './DefineYourObjectives11g';
+import DefineYourObjectives11h from './DefineYourObjectives11h';
+import DefineYourObjectives12 from './DefineYourObjectives12';
 
 export default [
   DefineYourObjectives1,

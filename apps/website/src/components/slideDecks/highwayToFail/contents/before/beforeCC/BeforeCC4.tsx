@@ -1,11 +1,7 @@
 import { Box, Stack, Text } from '@chakra-ui/react';
 
 import { ThumbsUp } from 'src/components/core';
-import {
-  SlideContent,
-  SlideContentTypes,
-  SlideNote,
-} from 'src/components/slide';
+import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 import { VerticalTimelineBefore } from '../components';
 
@@ -33,8 +29,8 @@ export const note = (
   <SlideNote>
     <Text>Me voici donc chômeuse.</Text>
     <Text>
-      J’ai 2 ans devant moi au maximum. Bon, les conditions étaient meilleures
-      que celles de nos jours.
+      J’ai 2 ans devant moi au maximum. Bon, les conditions étaient meilleures que celles de nos
+      jours.
     </Text>
   </SlideNote>
 );

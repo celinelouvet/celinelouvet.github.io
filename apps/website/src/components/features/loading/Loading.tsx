@@ -6,13 +6,7 @@ export const Loading: React.FC = function Loading() {
   const { t } = useTranslation('common');
 
   return (
-    <Stack
-      width="100%"
-      height="80vh"
-      gap="8"
-      justifyContent="center"
-      alignItems="center"
-    >
+    <Stack width="100%" height="80vh" gap="8" justifyContent="center" alignItems="center">
       <Spinner
         color="brand.500"
         animationDuration="0.8s"
