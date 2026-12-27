@@ -1,0 +1,28 @@
+{
+  "name": "@repo/oxlint-config",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "oxlint --type-aware",
+    "lint:fix": "oxlint --type-aware --fix",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf .turbo",
+    "test": "node --test 'test/**/*.test.ts'"
+  },
+  "dependencies": {
+    "eslint-plugin-storybook": "11.1.0",
+    "oxlint": "1.99.0",
+    "oxlint-plugin-eslint": "1.99.0"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "26.6.12",
+    "tsrs": "7.1.0",
+    "typescript": "6.0.3"
+  }
+}

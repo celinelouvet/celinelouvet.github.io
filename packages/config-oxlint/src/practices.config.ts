@@ -1,0 +1,86 @@
+import { type OxlintOverride } from 'oxlint';
+
+export const see = (topicAndId: string): string => `See docs/practices/${topicAndId}.md`;
+
+export const tsPracticesOverrides: OxlintOverride[] = [
+  {
+    files: ['**/*.{ts,tsx,mts}'],
+    rules: {
+      'import/no-default-export': 'error',
+    },
+  },
+  {
+    files: [
+      '**/*.config.*',
+      '**/.storybook/**',
+      '**/*.stories.tsx',
+      '**/slideDecks/**',
+      '**/src/data/**',
+      '**/src/locales/**',
+      '**/src/App.tsx',
+      '**/src/lib/i18n/config.ts',
+    ],
+    rules: {
+      'import/no-default-export': 'off',
+    },
+  },
+];
+
+const websiteSyntaxRules = [
+  {
+    selector:
+      "ImportDeclaration[source.value='react'][importKind!='type'] > ImportDefaultSpecifier",
+    message: `Use \`import * as React from 'react'\`. ${see('website/react-namespace-import')}`,
+  },
+  {
+    selector:
+      "ImportDeclaration[source.value='react'][importKind!='type'] > ImportSpecifier[importKind!='type']",
+    message: `Use \`import * as React from 'react'\` and \`React.x\`. ${see('website/react-namespace-import')}`,
+  },
+  {
+    selector:
+      "VariableDeclarator[id.typeAnnotation.typeAnnotation.typeName.right.name='FC'] > ArrowFunctionExpression.init",
+    message: `Write \`React.FC\` components as named functions: \`= function X() {}\`. ${see('website/feature-component-named-function')}`,
+  },
+  {
+    selector:
+      "VariableDeclarator[id.typeAnnotation.typeAnnotation.typeName.name='FC'] > ArrowFunctionExpression.init",
+    message: `Write \`FC\` components as named functions: \`= function X() {}\`. ${see('website/feature-component-named-function')}`,
+  },
+  {
+    selector: 'VariableDeclarator[id.name=/^use[A-Z]/] > ArrowFunctionExpression.init',
+    message: `Declare hooks with \`export function useX()\`. ${see('website/hook-function-declaration')}`,
+  },
+  {
+    selector: "ObjectPattern > RestElement[argument.name='rest']",
+    message: `Name rest props \`restProps\`. ${see('website/name-rest-props-rest-props')}`,
+  },
+  {
+    selector: 'TSEnumDeclaration',
+    message: `Use a string-literal union and a type guard instead of an enum. ${see('website/string-literal-unions-over-enums')}`,
+  },
+];
+
+export const reactPracticesOverrides: OxlintOverride[] = [
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    rules: {
+      'eslint-js/no-restricted-syntax': ['warn', ...websiteSyntaxRules],
+      'no-restricted-imports': [
+        'warn',
+        {
+          patterns: [
+            {
+              regex: '(^|/)components/loading$',
+              message: `Import \`Loading\` from 'src/components/features'. ${see('slide-decks/slide-loading-import')}`,
+            },
+            {
+              regex: '^\\.\\./',
+              message: `Use the \`src/...\` alias instead of \`../\`. ${see('website/src-alias-imports')}`,
+            },
+          ],
+        },
+      ],
+    },
+  },
+];
