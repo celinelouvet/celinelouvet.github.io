@@ -1,7 +1,5 @@
-/* oxlint-disable import/no-named-as-default-member */
-
 import cors from 'cors';
-import express, { type Express, type Request, type Response } from 'express';
+import express, { type Express, type Request, type Response, json, urlencoded } from 'express';
 import morgan from 'morgan';
 
 import { createLog } from './logger';
@@ -17,8 +15,8 @@ export const createServer = (): Express => {
 
   app.disable('x-powered-by');
   app.use(morgan('dev'));
-  app.use(express.urlencoded({ extended: true }));
-  app.use(express.json());
+  app.use(urlencoded({ extended: true }));
+  app.use(json());
   app.use(cors());
 
   app.get('/test', (_req: Request, res: Response) => {
