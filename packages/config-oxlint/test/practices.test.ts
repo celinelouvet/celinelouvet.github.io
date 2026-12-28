@@ -141,6 +141,25 @@ describe('disable directives', () => {
   });
 });
 
+const expectError = async (code: string, ruleId: string) => {
+  const messages = await lintFixture('src/components/core/__fx__/fx.ts', code);
+  assert.ok(
+    messages.some((m) => m.ruleId === ruleId && m.severity === 'error'),
+    JSON.stringify(messages),
+  );
+};
+
+describe('nursery rules', () => {
+  test('useless assignment errors', () =>
+    expectError(
+      'export function f(n: number): number {\n  let x = n + 1;\n  x = n * 2;\n  return x;\n}\n',
+      'eslint(no-useless-assignment)',
+    ));
+
+  test('duplicate export errors', () =>
+    expectError('export const a = 1;\nconst b = 2;\nexport { b as a };\n', 'import(export)'));
+});
+
 const FEATURE = 'src/components/features/__fx__/Fx.tsx';
 const UI = 'src/components/ui/__fx__/fx.tsx';
 
