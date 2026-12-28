@@ -20,7 +20,7 @@ export const PdfDownloader: React.FC = function PdfDownloader() {
         variant="solid"
         href={file}
         download={fileName}
-        onClick={() => log('PDF')}
+        onClick={() => void log('PDF')}
       >
         <BsFileEarmarkPdfFill />
         PDF

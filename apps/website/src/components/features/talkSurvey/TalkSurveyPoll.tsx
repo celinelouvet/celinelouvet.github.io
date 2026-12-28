@@ -46,10 +46,10 @@ export const TalkSurveyPoll = React.forwardRef<HTMLDivElement, SurveyPollProps>(
       await log('Answer selected', { title, question: questionTitle });
     }
 
-    async function onAnswer(key: string, value: 'yes' | 'no' | string) {
+    function onAnswer(key: string, value: 'yes' | 'no' | string) {
       setAnswer(key, value);
 
-      await logAnswer(key);
+      void logAnswer(key);
     }
 
     function onSubmit() {
@@ -57,8 +57,14 @@ export const TalkSurveyPoll = React.forwardRef<HTMLDivElement, SurveyPollProps>(
       if (!results) {
         return;
       }
-      post('/survey', results);
-      log('Survey submitted', { title });
+      post('/survey', results).catch(
+        (error: unknown) =>
+          void log('Survey submission failed', {
+            title,
+            error: error instanceof Error ? error.message : 'unknown error',
+          }),
+      );
+      void log('Survey submitted', { title });
     }
 
     const Unknown = <Box textAlign="center">{t('error')}</Box>;

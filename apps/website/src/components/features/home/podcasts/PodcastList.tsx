@@ -39,7 +39,7 @@ export const PodcastList: React.FC<PodcastListProps> = function PodcastList({
         ))}
 
         <Center>
-          <Link.Internal variant="underline" to="/talks" onClick={() => log('See podcasts')}>
+          <Link.Internal variant="underline" to="/talks" onClick={() => void log('See podcasts')}>
             {t('seeAll')}
           </Link.Internal>
         </Center>

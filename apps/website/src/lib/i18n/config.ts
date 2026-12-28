@@ -11,7 +11,7 @@ import locales from 'src/locales';
 
 setDefaultOptions({ locale: DEFAULT_LANGUAGE_KEY === 'en' ? enUS : fr });
 
-i18nextUse(Backend)
+void i18nextUse(Backend)
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({

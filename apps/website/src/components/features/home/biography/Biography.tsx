@@ -24,7 +24,7 @@ export const Biography: React.FC<BiographyProps> = function Biography({ biograph
       </Box>
 
       <Center>
-        <Link.Internal to="/resume" variant="underline" onClick={() => log('See full resume')}>
+        <Link.Internal to="/resume" variant="underline" onClick={() => void log('See full resume')}>
           {t('seeDetails')}
         </Link.Internal>
       </Center>

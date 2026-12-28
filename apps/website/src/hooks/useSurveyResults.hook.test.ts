@@ -28,7 +28,8 @@ const mixitResults = [
   },
 ];
 
-const respondWith = (body: unknown) => vi.fn(async () => new Response(JSON.stringify(body)));
+const respondWith = (body: unknown) =>
+  vi.fn(() => Promise.resolve(new Response(JSON.stringify(body))));
 
 type PendingResponse = {
   resolve: (response: Response) => void;
@@ -44,12 +45,14 @@ function fetchAnsweredOnDemand() {
       }),
   );
   const respond = (path: string, body: unknown) =>
-    act(async () => {
+    act(() => {
       pendingResponses.get(path)?.resolve(new Response(JSON.stringify(body)));
+      return Promise.resolve();
     });
   const fail = (path: string) =>
-    act(async () => {
+    act(() => {
       pendingResponses.get(path)?.reject(new Error('Network error'));
+      return Promise.resolve();
     });
   return { fetch, respond, fail };
 }
@@ -101,9 +104,7 @@ describe('useSurveyResults', () => {
   it('reports a failed request', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => {
-        throw new Error('Network error');
-      }),
+      vi.fn(() => Promise.reject(new Error('Network error'))),
     );
 
     const { result } = renderHook(() => useSurveyResults('highway_to_fail', 'lyoncraft_2024'));

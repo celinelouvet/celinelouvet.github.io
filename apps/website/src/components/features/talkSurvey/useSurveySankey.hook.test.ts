@@ -16,8 +16,8 @@ describe('useSurveySankeyData', () => {
   it('links every choice to the question it leads to, weighted by its answers', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(
-        async () =>
+      vi.fn(() =>
+        Promise.resolve(
           new Response(
             JSON.stringify([
               {
@@ -27,6 +27,7 @@ describe('useSurveySankeyData', () => {
               },
             ]),
           ),
+        ),
       ),
     );
 
@@ -65,7 +66,7 @@ describe('useSurveySankeyData', () => {
   it('has its title and rows from the first render', () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => new Response('[]')),
+      vi.fn(() => Promise.resolve(new Response('[]'))),
     );
     const renders: { title: string; rowCount: number }[] = [];
 

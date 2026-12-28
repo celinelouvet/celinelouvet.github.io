@@ -16,7 +16,7 @@ export function useLanguage({ onChange }: UseLanguageProps) {
       const isLanguageAvailable = AVAILABLE_LANGUAGES.some(({ key }) => key === newValue);
 
       if (newValue && newValue !== language && isLanguageAvailable) {
-        i18n.changeLanguage(newValue);
+        void i18n.changeLanguage(newValue);
         onChange(newValue, language);
         setLanguage(newValue);
       }

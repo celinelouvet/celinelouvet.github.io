@@ -16,7 +16,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(function Sli
     return mark;
   });
 
-  const hasMarkLabel = !!marks?.some((mark) => mark.label);
+  const hasMarkLabel = marks?.some((mark) => Boolean(mark.label)) ?? false;
 
   return (
     <ChakraSlider.Root ref={ref} thumbAlignment="center" {...restProps}>
