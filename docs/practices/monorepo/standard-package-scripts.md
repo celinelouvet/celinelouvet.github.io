@@ -22,7 +22,7 @@ Each package defines `build`, `lint` (`oxlint --type-aware`), `lint:fix` (`oxlin
 (`rm -rf dist && rm -rf .turbo`). Apps (`apps/*`) also define `dev`; libraries (`packages/*`) define
 `build:watch` (`tsup --watch`) instead, run by hand while editing them. Config-only packages
 (`packages/config-oxlint`, `packages/config-typescript`) ship their sources and have no `build`;
-`config-oxlint` tests with `node --test 'test/**/*.test.ts'` and cleans with `rm -rf .turbo`.
+`config-oxlint` cleans with `rm -rf .turbo`.
 
 Tools (`tools/*`) define `clean`, `typecheck` (`tsc --noEmit`), their own task (`slides`, `resume`,
 `check`…) and, when they have tests, `test` as `node --test 'src/**/*.test.ts'`: tools run TypeScript
@@ -91,3 +91,4 @@ Flag any violations with a reference to this practice and a suggestion for how t
 | -------- | ---------- | --------------------------------------------------------------------- |
 | Standard | 2026-12-22 | Extracted from code                                                   |
 | Standard | 2026-12-27 | `lint` runs oxlint (type-aware); config-only packages have no `build` |
+| Standard | 2026-12-28 | `config-oxlint` tests with Vitest                                     |
