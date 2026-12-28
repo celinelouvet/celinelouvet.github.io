@@ -9,7 +9,14 @@ export interface TagProps extends ChakraTag.RootProps {
 }
 
 export const Tag = React.forwardRef<HTMLSpanElement, TagProps>(function Tag(props, ref) {
-  const { startElement, endElement, onClose, closable = !!onClose, children, ...restProps } = props;
+  const {
+    startElement,
+    endElement,
+    onClose,
+    closable = Boolean(onClose),
+    children,
+    ...restProps
+  } = props;
 
   return (
     <ChakraTag.Root ref={ref} {...restProps}>

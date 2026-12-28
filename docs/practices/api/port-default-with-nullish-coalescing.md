@@ -6,7 +6,7 @@ applies_to: [typescript]
 file_patterns: ["apps/api/src/index.ts", "apps/website/server/**/*.ts"]
 created: 2026-12-22
 enforcement: review
-lint: none
+lint: typescript/prefer-nullish-coalescing
 paths:
   - "apps/api/src/index.ts"
   - "apps/website/server/**/*.ts"
@@ -20,15 +20,15 @@ Read the server port with `process.env.PORT ?? 5001` (`??`, not `||`).
 
 ## Rationale
 
-`??` falls back only when `PORT` is `undefined`; `||` also treats an empty string as absent. The
-newer server (`apps/website/server/index.ts`) uses `??`; `apps/api/src/index.ts` is the older variant.
+`??` falls back only when `PORT` is `undefined`; `||` also treats an empty string as absent. Both
+servers (`apps/website/server/index.ts`, `apps/api/src/index.ts`) use `??`, and oxlint's
+`typescript/prefer-nullish-coalescing` reports `||` here.
 
 ## Examples
 
 ### Bad
 
 ```typescript
-// apps/api/src/index.ts (older variant)
 const port = process.env.PORT || 5001;
 ```
 
@@ -43,7 +43,9 @@ const port = process.env.PORT ?? 5001;
 
 ### Automated
 
-- Linter rule: `none`: `typescript/prefer-nullish-coalescing` is not enabled
+- Linter rule: `typescript/prefer-nullish-coalescing` (error), in
+  `packages/config-oxlint/src/typeChecked.config.ts`. The lint-on-edit hook
+  (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
 
 ### AI Review Instructions
 
@@ -51,12 +53,12 @@ When reviewing a PR that touches files matching `apps/api/src/index.ts` or `apps
 
 - [ ] `process.env.PORT || …`: suggest `process.env.PORT ?? 5001`
 - [ ] A default port other than `5001`
-- [ ] Do not flag the existing `||` in `apps/api/src/index.ts` if the PR does not touch that line
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 
 ## Stage History
 
-| Stage    | Date       | Notes               |
-| -------- | ---------- | ------------------- |
-| Standard | 2026-12-22 | Extracted from code |
+| Stage    | Date       | Notes                                                                        |
+| -------- | ---------- | ---------------------------------------------------------------------------- |
+| Standard | 2026-12-22 | Extracted from code                                                          |
+| Standard | 2026-12-28 | Enforced by `typescript/prefer-nullish-coalescing`; api server moved to `??` |
