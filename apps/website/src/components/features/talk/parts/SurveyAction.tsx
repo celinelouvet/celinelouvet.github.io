@@ -3,6 +3,7 @@ import type * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from 'src/components/core';
+import { useNow } from 'src/hooks';
 
 type SurveyActionProps = {
   name?: string;
@@ -19,8 +20,7 @@ export const SurveyAction: React.FC<SurveyActionProps> = function SurveyAction({
 }) {
   const { t } = useTranslation('talks', { keyPrefix: 'talk.surveys' });
 
-  // oxlint-disable-next-line react/purity
-  const now = new Date();
+  const { now } = useNow();
   const opensAtDate = new Date(opensAt);
   const closesAtDate = new Date(closesAt);
 

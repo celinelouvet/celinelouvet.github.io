@@ -6,6 +6,7 @@ import { BsBicycle, BsEnvelopeFill, BsGeoAltFill, BsGlobe, BsHourglassSplit } fr
 
 import { H2Heading, List } from 'src/components/core';
 import { type Resume } from 'src/data';
+import { useNow } from 'src/hooks';
 
 type InfosProps = {
   resume: Resume;
@@ -14,12 +15,13 @@ type InfosProps = {
 export const Infos: React.FC<InfosProps> = function Infos({ resume }) {
   const { t } = useTranslation('resume', { keyPrefix: 'infos' });
 
+  const { now } = useNow();
+
   const websiteName = resume.website.replace('https://', '');
 
   const experience = intervalToDuration({
     start: resume.firstExperience,
-    // oxlint-disable-next-line react/purity
-    end: new Date(),
+    end: now,
   });
   const yearsOfExperience = formatDuration(experience, { format: ['years'] });
 
