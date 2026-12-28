@@ -17,7 +17,8 @@ paths:
 
 When a component needs a different layout per screen size, put each variant in a breakpoint folder
 (`aboveLg/`, `belowMd/`, `betweenMdAndLg/`, `print/`) exporting the same name, and pick one with
-`useBreakpointValue`.
+`useBreakpointValue` on a key mapped to the variants (a module-level object), so the component itself
+is never created during render.
 
 ## Rationale
 
@@ -40,13 +41,31 @@ shared export name makes the variants interchangeable.
 import { ResumeContent as ResumeAboveLg } from './aboveLg';
 import { ResumeContent as ResumeBelowMd } from './belowMd';
 // …
-const ResumeContent = useBreakpointValue({
-  base: ResumeBelowMd,
-  md: ResumeBetweenMdAndLg,
-  lg: ResumeAboveLg,
-  _print: ResumePrint,
-});
+const resumeLayouts = {
+  belowMd: ResumeBelowMd,
+  betweenMdAndLg: ResumeBetweenMdAndLg,
+  aboveLg: ResumeAboveLg,
+};
+
+// in the component
+const layout = useBreakpointValue({
+  base: 'belowMd',
+  md: 'betweenMdAndLg',
+  lg: 'aboveLg',
+} as const);
+const ResumeContent = layout && resumeLayouts[layout];
 ```
+
+### Bad
+
+```tsx
+const ResumeContent = useBreakpointValue({ base: ResumeBelowMd, lg: ResumeAboveLg });
+return <ResumeContent />;
+```
+
+`useBreakpointValue` returns the component itself, so oxlint's `react/static-components` reports a
+component created during render. Pick a key instead and look the component up in a module-level
+map.
 
 ## Enforcement
 
@@ -61,6 +80,7 @@ check for:
 
 - [ ] Whole layouts duplicated in one component and toggled with responsive `display` props
 - [ ] Breakpoint folders whose variants export different names
+- [ ] `useBreakpointValue` returning the variant components instead of a key
 - [ ] Breakpoint folders named other than `aboveLg`, `belowMd`, `betweenMdAndLg`, `print` (or the
       same `aboveX` / `belowX` / `betweenXAndY` pattern)
 - [ ] Do not flag small responsive style props (`direction={{ base: 'column', lg: 'row' }}`)
