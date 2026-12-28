@@ -7,6 +7,12 @@ import { ResumeContent as ResumeAboveLg } from './aboveLg';
 import { ResumeContent as ResumeBelowMd } from './belowMd';
 import { ResumeContent as ResumeBetweenMdAndLg } from './betweenMdAndLg';
 
+const resumeLayouts = {
+  belowMd: ResumeBelowMd,
+  betweenMdAndLg: ResumeBetweenMdAndLg,
+  aboveLg: ResumeAboveLg,
+};
+
 export interface ResumeProps
   extends
     Omit<BoxProps, 'children'>,
@@ -18,19 +24,20 @@ export const ResumeLayout = React.forwardRef<HTMLDivElement, ResumeProps>(
   function ResumeLayout(props, ref) {
     const { resume, ...restProps } = props;
 
-    const ResumeContent = useBreakpointValue({
-      base: ResumeBelowMd,
-      md: ResumeBetweenMdAndLg,
-      lg: ResumeAboveLg,
-    });
+    const layout = useBreakpointValue({
+      base: 'belowMd',
+      md: 'betweenMdAndLg',
+      lg: 'aboveLg',
+    } as const);
 
-    if (!ResumeContent) {
+    if (!layout) {
       return null;
     }
 
+    const ResumeContent = resumeLayouts[layout];
+
     return (
       <Box ref={ref} {...restProps}>
-        {/* oxlint-disable-next-line react/static-components */}
         <ResumeContent resume={resume} />
       </Box>
     );

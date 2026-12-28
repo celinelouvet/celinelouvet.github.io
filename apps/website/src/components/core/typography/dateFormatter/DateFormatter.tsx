@@ -9,6 +9,7 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { Period } from 'src/data';
+import { useNow } from 'src/hooks';
 
 import { dateFormatterRecipe } from './DateFormatter.recipe';
 
@@ -85,15 +86,16 @@ const PeriodText: React.FC<{ period?: Period }> = ({ period }) => {
   );
 };
 
-const DurationText: React.FC<{ period?: Period }> = ({ period }) => {
+const DurationText: React.FC<{ period?: Period }> = function DurationText({ period }) {
+  const { now } = useNow();
+
   if (!period) {
     return null;
   }
 
   const duration = intervalToDuration({
     start: period.from,
-    // oxlint-disable-next-line react/purity
-    end: period.to ?? new Date(),
+    end: period.to ?? now,
   });
   return (
     <span>
