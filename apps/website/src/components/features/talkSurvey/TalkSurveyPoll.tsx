@@ -7,14 +7,14 @@ import { H2Heading, H3Heading, Link } from 'src/components/core';
 import { useApi, useLogger } from 'src/hooks';
 
 import { QuestionContent } from './QuestionContent';
-import { useSurveyPoll } from './useSurveyPoll.hook';
+import { type AnswerValue, useSurveyPoll } from './useSurveyPoll.hook';
 
 export interface SurveyPollProps
   extends
     StackProps,
     React.PropsWithChildren<{
-      talkSubjectId?: string | string[];
-      conventionId?: string | string[];
+      talkSubjectId?: string;
+      conventionId?: string;
     }> {}
 
 export const TalkSurveyPoll = React.forwardRef<HTMLDivElement, SurveyPollProps>(
@@ -46,7 +46,7 @@ export const TalkSurveyPoll = React.forwardRef<HTMLDivElement, SurveyPollProps>(
       await log('Answer selected', { title, question: questionTitle });
     }
 
-    function onAnswer(key: string, value: 'yes' | 'no' | string) {
+    function onAnswer(key: string, value: AnswerValue) {
       setAnswer(key, value);
 
       void logAnswer(key);

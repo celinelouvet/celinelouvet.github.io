@@ -1,9 +1,11 @@
 import { z } from 'zod';
 
+import { ChoiceValueSchema } from './SurveyPoll';
+
 const surveySchema = z.object({
   surveyId: z.string(),
   title: z.string(),
-  values: z.record(z.string(), z.enum(['yes', 'no']).or(z.string())),
+  values: z.record(z.string(), ChoiceValueSchema.or(z.string())),
 });
 export type SurveyResult = z.infer<typeof surveySchema>;
 

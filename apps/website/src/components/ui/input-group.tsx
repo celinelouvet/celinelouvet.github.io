@@ -7,10 +7,9 @@ export interface InputGroupProps extends BoxProps {
   endElementProps?: InputElementProps;
   startElement?: React.ReactNode;
   endElement?: React.ReactNode;
-  // oxlint-disable-next-line typescript/no-explicit-any
-  children: React.ReactElement<any>;
-  startOffset?: InputElementProps['paddingStart'];
-  endOffset?: InputElementProps['paddingEnd'];
+  children: React.ReactElement<InputElementProps>;
+  startOffset?: string;
+  endOffset?: string;
 }
 
 export const InputGroup = React.forwardRef<HTMLDivElement, InputGroupProps>(

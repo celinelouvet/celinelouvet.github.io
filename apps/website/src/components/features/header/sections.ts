@@ -20,6 +20,6 @@ export const sections = [
   },
 ] satisfies Section[];
 
-export const url2slugs: Map<string, Slug> = new Map(
+export const url2slugs = new Map<string, Slug>(
   sections.map((section) => [section.to, section.slug]),
 );

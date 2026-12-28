@@ -28,7 +28,7 @@ export const SurveyResultsBreakdown: Story = {
       initialState: true,
       optional: false,
     },
-    results: { yes: 10, no: 20 } as Record<string, number>,
+    results: { yes: 10, no: 20 },
   },
 
   render: ({ question, results }) => {

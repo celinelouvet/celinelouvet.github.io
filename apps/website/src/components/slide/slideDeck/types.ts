@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { type Slide } from 'src/components/slide/types';
+
 export enum ViewTypes {
   content = 'content',
   notes = 'notes',
@@ -8,7 +10,7 @@ export enum ViewTypes {
 }
 
 const BaseSchema = z.object({
-  slides: z.array(z.any()),
+  slides: z.array(z.custom<Slide>()),
 });
 
 const ContentSchema = BaseSchema.merge(

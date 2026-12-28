@@ -1,3 +1,4 @@
+import type * as React from 'react';
 import { z } from 'zod';
 
 export enum SlideContentTypes {
@@ -50,7 +51,7 @@ const ContentFullContentSchema = z
 const Content2ColumnsSchema = z
   .object({
     type: z.literal(SlideContentTypes.content2Columns),
-    column1: z.any(),
+    column1: z.custom<React.ReactNode>(),
   })
   .merge(WithColorMode);
 
@@ -76,7 +77,7 @@ const ContentSectionTitleWithThinColumnSchema = z
   .object({
     type: z.literal(SlideContentTypes.sectionTitleWithThinColumn),
     title: z.string(),
-    column1: z.any(),
+    column1: z.custom<React.ReactNode>(),
   })
   .merge(WithTopRightCorner);
 
@@ -92,7 +93,7 @@ const ContentTitleWith2ColumnsSchema = z
   .object({
     type: z.literal(SlideContentTypes.titleWith2Columns),
     title: z.string(),
-    column1: z.any(),
+    column1: z.custom<React.ReactNode>(),
   })
   .merge(WithTopRightCorner);
 
@@ -100,7 +101,7 @@ const ContentTitleWithThinColumnSchema = z
   .object({
     type: z.literal(SlideContentTypes.titleWithThinColumn),
     title: z.string(),
-    column1: z.any(),
+    column1: z.custom<React.ReactNode>(),
   })
   .merge(WithTopRightCorner);
 
@@ -108,8 +109,8 @@ const ContentTitleWithThin2ColumnsSchema = z
   .object({
     type: z.literal(SlideContentTypes.titleWithThin2Columns),
     title: z.string(),
-    column1: z.any(),
-    column2: z.any(),
+    column1: z.custom<React.ReactNode>(),
+    column2: z.custom<React.ReactNode>(),
   })
   .merge(WithTopRightCorner);
 
