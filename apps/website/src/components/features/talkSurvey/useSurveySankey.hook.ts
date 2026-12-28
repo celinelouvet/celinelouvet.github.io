@@ -1,4 +1,4 @@
-import { type SurveyPoll, type SurveyPollChoiceQuestion } from '@repo/models';
+import { type ChoiceValue, type SurveyPoll, type SurveyPollChoiceQuestion } from '@repo/models';
 import * as React from 'react';
 
 import { survey } from 'src/data/talks/highwayToFail/survey.fr';
@@ -36,10 +36,10 @@ export function useSurveySankeyData(
 
 function buildSankeyData(
   questions: QuestionToShow[],
-  results: Record<string, Record<'yes' | 'no', number>>,
+  results: Record<string, Record<ChoiceValue, number>>,
 ): DataNode[] {
   const links = questions.flatMap(({ id: sourceId, question }) => {
-    const questionResults = results[sourceId] ?? ({} as Record<'yes' | 'no', number>);
+    const questionResults = results[sourceId] ?? ({} as Record<ChoiceValue, number>);
 
     return question.choices.map(
       (choice) =>

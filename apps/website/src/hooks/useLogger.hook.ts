@@ -13,7 +13,7 @@ export const useLogger = () => {
       message: string,
       metadata: Record<string, string | boolean | null | undefined> = {},
     ) => {
-      const theme = document.getElementsByTagName('body')[0]!.getAttribute('class');
+      const theme = document.getElementsByTagName('body')[0].getAttribute('class');
 
       const colorMode = theme?.includes('dark') ? 'dark' : 'light';
       const body = { message, metadata: { ...metadata, colorMode, language } };

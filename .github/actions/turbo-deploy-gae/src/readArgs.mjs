@@ -1,5 +1,3 @@
-/* oxlint-disable no-undef */
-
 const ACCEPTED_ENVS = ['prod', 'staging'];
 
 /** @type {() => string} */

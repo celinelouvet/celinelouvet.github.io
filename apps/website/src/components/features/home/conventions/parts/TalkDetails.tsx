@@ -38,7 +38,7 @@ export const TalkDetails: React.FC<TalkDetailsProps> = function TalkDetails({ ta
 
         <HStack alignItems="baseline" gap="8">
           {talk.descriptions && talk.descriptions.length > 0 ? (
-            <Link.Internal to={link} onClick={() => log('talk from home')}>
+            <Link.Internal to={link} onClick={() => void log('talk from home')}>
               {t('seeAbstract')}
             </Link.Internal>
           ) : null}

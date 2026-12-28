@@ -1,4 +1,5 @@
 import {
+  type ChoiceValue,
   type SurveyPoll,
   type SurveyPollChoiceQuestion,
   type SurveyResult,
@@ -9,7 +10,6 @@ import * as React from 'react';
 import { useSurveyInfos } from 'src/components/features/talkSurvey/useSurveyInfos.hook';
 import { useApi } from 'src/hooks';
 
-type ChoiceValue = 'yes' | 'no';
 type ReducedResults = Record<string, Record<ChoiceValue, number>>;
 type QuestionToShow = {
   id: string;

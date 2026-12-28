@@ -1,6 +1,7 @@
 import { defineConfig } from 'oxlint';
 
 import { tsPracticesOverrides } from './practices.config.ts';
+import { typeCheckedOverrides } from './typeChecked.config.ts';
 
 export const tsConfig = defineConfig({
   plugins: ['eslint', 'typescript', 'unicorn', 'oxc', 'import'],
@@ -162,6 +163,7 @@ export const tsConfig = defineConfig({
         ],
       },
     },
+    ...typeCheckedOverrides,
     ...tsPracticesOverrides,
   ],
 });

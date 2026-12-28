@@ -1,6 +1,5 @@
 import { type SurveyByConvention, type SurveyPoll, SurveyState } from '@repo/models';
 
-import { type TalkSubject } from 'src/data';
 import { useResume } from 'src/hooks';
 
 const defaultSurveyId = 'default';
@@ -56,11 +55,12 @@ export function useSurveyInfos(
     return emptySurvey;
   }
 
-  if (!talkSubjects.has(parsedTalkSubjectId)) {
+  const talkSubject = talkSubjects.get(parsedTalkSubjectId);
+  if (!talkSubject) {
     return emptySurvey;
   }
 
-  const { survey: surveyPoll } = talkSubjects.get(parsedTalkSubjectId) as TalkSubject;
+  const { survey: surveyPoll } = talkSubject;
 
   if (!surveyPoll) {
     return emptySurvey;

@@ -10,8 +10,8 @@ export interface SurveyResultsProps
   extends
     StackProps,
     React.PropsWithChildren<{
-      talkSubjectId?: string | string[];
-      conventionId?: string | string[];
+      talkSubjectId?: string;
+      conventionId?: string;
     }> {}
 
 export const TalkSurveyResults = React.forwardRef<HTMLDivElement, SurveyResultsProps>(

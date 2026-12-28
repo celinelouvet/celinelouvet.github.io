@@ -15,7 +15,7 @@ export const ResumePrintPage = React.forwardRef<HTMLDivElement, BoxProps>(
     const { i18n } = useTranslation();
 
     React.useEffect(() => {
-      i18n.changeLanguage(language);
+      void i18n.changeLanguage(language);
     }, [i18n, language]);
 
     if (!language) {

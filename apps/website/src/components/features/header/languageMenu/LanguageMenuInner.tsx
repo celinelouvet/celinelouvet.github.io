@@ -18,7 +18,7 @@ export const LanguageMenuInner: React.FC<LanguageMenuInnerProps> = function Lang
   const { t } = useTranslation('header', { keyPrefix: 'languages' });
   const { language, changeLanguage } = useLanguage({
     onChange: (newValue: string, oldValue: string) => {
-      log(`Language change`, { from: oldValue, to: newValue });
+      void log(`Language change`, { from: oldValue, to: newValue });
     },
   });
 

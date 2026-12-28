@@ -38,9 +38,9 @@ export const MoreLessCollapsible: React.FC<MoreLessCollapsibleProps> = ({
   const collapsible = useCollapsible({
     defaultOpen: false,
     lazyMount: true,
-    onOpenChange: async ({ open }) => {
+    onOpenChange: ({ open }) => {
       const content = { newState: open ? 'Open' : 'Close', ...logMetadata };
-      await log('Collapsible', content);
+      void log('Collapsible', content);
     },
   });
 

@@ -2,7 +2,7 @@ import { Slider as ChakraSlider, For, HStack } from '@chakra-ui/react';
 import * as React from 'react';
 
 export interface SliderProps extends ChakraSlider.RootProps {
-  marks?: Array<number | { value: number; label: React.ReactNode }>;
+  marks?: (number | { value: number; label: React.ReactNode })[];
   label?: React.ReactNode;
   showValue?: boolean;
 }
@@ -16,7 +16,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(function Sli
     return mark;
   });
 
-  const hasMarkLabel = !!marks?.some((mark) => mark.label);
+  const hasMarkLabel = marks?.some((mark) => Boolean(mark.label)) ?? false;
 
   return (
     <ChakraSlider.Root ref={ref} thumbAlignment="center" {...restProps}>
@@ -52,7 +52,7 @@ function SliderThumbs(props: { value?: number[] }) {
 }
 
 interface SliderMarksProps {
-  marks?: Array<number | { value: number; label: React.ReactNode }>;
+  marks?: (number | { value: number; label: React.ReactNode })[];
 }
 
 const SliderMarks = React.forwardRef<HTMLDivElement, SliderMarksProps>(

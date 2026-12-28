@@ -36,7 +36,7 @@ export const Subject: React.FC<PossibleSubjectProps> = function Subject({ subjec
         <Card.Root size="sm" variant="subtle">
           <Card.Header>
             <LinkOverlay asChild>
-              <NavLink to={link} onClick={() => log('Talk', { topic })}>
+              <NavLink to={link} onClick={() => void log('Talk', { topic })}>
                 <Flex width="100%" alignItems="baseline" gap="8">
                   <H3Heading>{topic}</H3Heading>
 
@@ -59,7 +59,7 @@ export const Subject: React.FC<PossibleSubjectProps> = function Subject({ subjec
                 <Box>
                   <LinkOverlay asChild>
                     <Button asChild variant="solid-link" size="sm">
-                      <Link.Internal to={link} onClick={() => log('Talk', { topic })}>
+                      <Link.Internal to={link} onClick={() => void log('Talk', { topic })}>
                         {t('seeAbstract')}
                       </Link.Internal>
                     </Button>

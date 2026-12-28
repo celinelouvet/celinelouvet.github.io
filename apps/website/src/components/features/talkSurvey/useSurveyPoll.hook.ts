@@ -1,4 +1,5 @@
 import {
+  type ChoiceValue,
   type SurveyPoll,
   type SurveyPollQuestion,
   type SurveyResult,
@@ -8,7 +9,7 @@ import * as React from 'react';
 
 import { useSurveyInfos } from './useSurveyInfos.hook';
 
-type AnswerValue = 'yes' | 'no' | string;
+export type AnswerValue = ChoiceValue | (string & {});
 export type SurveyAnswer = {
   question: SurveyPollQuestion;
   answer: AnswerValue | null;

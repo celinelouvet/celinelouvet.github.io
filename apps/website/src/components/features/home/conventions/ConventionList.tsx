@@ -36,7 +36,7 @@ export const ConventionList: React.FC<ConventionListProps> = function Convention
         ))}
 
         <Center>
-          <Link.Internal variant="underline" to="/talks" onClick={() => log('See talks')}>
+          <Link.Internal variant="underline" to="/talks" onClick={() => void log('See talks')}>
             {t('seeAll')}
           </Link.Internal>
         </Center>

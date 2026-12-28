@@ -1,6 +1,6 @@
-import { type Resume, type TalkSubject } from 'src/data';
+import { type Resume } from 'src/data';
 
-export const useTalk = (resume: Resume, talkSubjectId?: string | string[]) => {
+export function useTalk(resume: Resume, talkSubjectId?: string | string[]) {
   if (!talkSubjectId) {
     return {
       talkSubject: null,
@@ -22,10 +22,10 @@ export const useTalk = (resume: Resume, talkSubjectId?: string | string[]) => {
 
   const id = getTalkSubjectId(talkSubjectId);
 
-  const talkSubject = resume.talkSubjects.get(id) as TalkSubject;
+  const talkSubject = resume.talkSubjects.get(id)!;
 
   return {
     talkSubjectId: id,
     talkSubject,
   };
-};
+}

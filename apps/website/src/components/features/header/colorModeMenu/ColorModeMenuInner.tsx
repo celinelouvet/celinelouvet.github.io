@@ -20,7 +20,7 @@ export const ColorModeMenuInner: React.FC<ColorModeMenuInnerProps> = function Co
   const { t } = useTranslation('header', { keyPrefix: 'colorModes' });
   const { colorMode, changeColorMode } = useChangeColorMode({
     onChange: (newMode, oldMode) => {
-      log(`Color mode change`, { from: oldMode, to: newMode });
+      void log(`Color mode change`, { from: oldMode, to: newMode });
     },
   });
 
