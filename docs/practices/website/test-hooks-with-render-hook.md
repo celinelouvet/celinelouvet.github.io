@@ -55,7 +55,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useSurveyResults } from './useSurveyResults.hook';
 
 const respondWith = (body: unknown) =>
-  vi.fn(async () => new Response(JSON.stringify(body)));
+  vi.fn(() => Promise.resolve(new Response(JSON.stringify(body))));
 
 afterEach(() => {
   cleanup();
@@ -101,6 +101,7 @@ Flag any violations with a reference to this practice and a suggestion for how t
 
 ## Stage History
 
-| Stage    | Date       | Notes                                |
-| -------- | ---------- | ------------------------------------ |
-| Standard | 2026-12-25 | Added with the website's first tests |
+| Stage    | Date       | Notes                                                               |
+| -------- | ---------- | ------------------------------------------------------------------- |
+| Standard | 2026-12-25 | Added with the website's first tests                                |
+| Standard | 2026-12-28 | `fetch` stub returns `Promise.resolve` (`typescript/require-await`) |

@@ -1,61 +1,11 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { mkdir, rm, writeFile } from 'node:fs/promises';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { promisify } from 'node:util';
 
 import { describe, test } from 'vitest';
 
-const websiteDir = resolve(dirname(fileURLToPath(import.meta.url)), '../../../apps/website');
-
-interface Diagnostic {
-  code: string;
-  severity: string;
-  message: string;
-  help?: string;
-}
-
-interface Message {
-  ruleId: string;
-  severity: string;
-  message: string;
-}
-
-const runOxlint = async (relPath: string): Promise<string> => {
-  try {
-    const { stdout } = await promisify(execFile)(
-      'pnpm',
-      ['exec', 'oxlint', '--type-aware', '--format', 'json', relPath],
-      { cwd: websiteDir },
-    );
-    return stdout;
-  } catch (error) {
-    const { stdout } = error as { stdout?: string };
-    if (!stdout) throw error;
-    return stdout;
-  }
-};
-
-const lintFixture = async (relPath: string, code: string): Promise<Message[]> => {
-  const filePath = join(websiteDir, relPath);
-  const fixtureDir = join(websiteDir, relPath.split('/__fx__')[0] ?? '', '__fx__');
-  await mkdir(dirname(filePath), { recursive: true });
-  try {
-    await writeFile(filePath, code);
-    const { diagnostics } = JSON.parse(await runOxlint(relPath)) as { diagnostics: Diagnostic[] };
-    return diagnostics.map((d) => ({
-      ruleId: d.code,
-      severity: d.severity,
-      message: `${d.message} ${d.help ?? ''}`,
-    }));
-  } finally {
-    await rm(relPath.includes('/__fx__') ? fixtureDir : filePath, {
-      recursive: true,
-      force: true,
-    });
-  }
-};
+import { type Message, lintFixture, websiteDir } from './lintFixture.ts';
 
 const warningsFor = (messages: Message[], docPath: string) =>
   messages.filter((m) => m.severity === 'warning' && m.message.includes(docPath));
