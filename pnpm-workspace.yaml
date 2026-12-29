@@ -6,6 +6,8 @@ packages:
 savePrefix: ''
 minimumReleaseAge: 4320
 allowBuilds:
+  cpu-features: false
   esbuild: true
   protobufjs: false
   puppeteer: true
+  ssh2: false

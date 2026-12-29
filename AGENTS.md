@@ -16,7 +16,7 @@ Prefix every command with `nvm use` (Node 26, see `.nvmrc`).
 - `nvm use && pnpm run typecheck` — `tsc --noEmit` everywhere
 - `nvm use && pnpm run lint` / `pnpm run lint:fix` — oxlint everywhere (type-aware)
 - `nvm use && pnpm run format` / `pnpm run format:check` — oxfmt everywhere (writes / checks)
-- `nvm use && pnpm run test` — Vitest in apps and packages, `node --test` in tools; the API tests need the Datastore emulator on `localhost:8081` (`docker compose up -d datastore-dsui`)
+- `nvm use && pnpm run test` — Vitest in apps and packages, `node --test` in tools; the API tests start GCP's Datastore emulator with Testcontainers (Docker, or podman with `DOCKER_HOST=unix://$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}')` and `TESTCONTAINERS_RYUK_DISABLED=true`); the optional `datastore-dsui` compose service is a data viewer whose emulator they reuse with `DATASTORE_EMULATOR_HOST=localhost:8081`
 - `nvm use && pnpm run storybook` — Storybook on port 6006
 - `nvm use && pnpm run slides -- <talkSubjectId>` — print a slide deck to PDF in `_generated/`
 - `nvm use && pnpm run resume` — print the resume to PDF in `_generated/`
