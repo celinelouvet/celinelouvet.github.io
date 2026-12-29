@@ -77,6 +77,12 @@ jobs:
       - name: Lint code and types
         run: pnpm run lint
 
+      - name: Test the website
+        run: pnpm --filter website test
+
+      - name: Test the API
+        run: pnpm --filter api test
+
       - name: Test lint rules and lint-on-edit hook
         run: |
           pnpm --filter @repo/oxlint-config test

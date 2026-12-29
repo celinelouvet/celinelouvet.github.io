@@ -25,7 +25,7 @@ After each edit, a Claude Code hook lints the file and reports problems: fix err
 
 Run `pnpm run format` before committing: CI fails on unformatted files.
 
-CI runs build, typecheck, lint and a format check. oxlint, oxfmt and TypeScript already enforce import order, type-only imports, quotes, strictness and promise handling: don't restate or fight them.
+CI runs build, typecheck, lint, the website and API tests and a format check. oxlint, oxfmt and TypeScript already enforce import order, type-only imports, quotes, strictness and promise handling: don't restate or fight them.
 
 ## Always
 
