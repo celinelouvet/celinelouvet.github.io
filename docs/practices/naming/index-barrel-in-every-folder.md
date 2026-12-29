@@ -60,6 +60,9 @@ import { useQuestionResults } from 'src/components/core';
   import, `export … from`, `import()` or side-effect import (stylesheets included) that reaches a
   file past the nearest `index.ts` of a folder that doesn't contain the importer. It resolves `./`,
   `../` and the `src/` alias, and ignores a `?query` suffix. Off for stories, tests and fixtures.
+- knip (`pnpm run knip`) reports index exports that nothing uses, in every workspace. It counts
+  stories, tests and the folder's own files importing through the index as users. See
+  `docs/practices/monorepo/check-unused-code-with-knip.md`.
 
 ### AI Review Instructions
 

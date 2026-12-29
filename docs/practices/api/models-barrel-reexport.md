@@ -53,6 +53,7 @@ import { ChoiceValueSchema } from './ChoiceValue';
 
 - Linter rule: `typescript/consistent-type-exports` reports `export *` of a file that only exports
   types
+- knip (`pnpm run knip`) reports exports that api and website don't use
 
 ### AI Review Instructions
 

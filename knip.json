@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreExportsUsedInFile": true,
+  "workspaces": {
+    "apps/website": {
+      "entry": ["server/index.ts"],
+      "ignore": ["src/components/slideDecks/permissionsMysteries/**"],
+      "ignoreDependencies": ["@fontsource/.+"]
+    },
+    "packages/config-oxlint": { "ignoreDependencies": ["eslint-plugin-storybook"] }
+  }
+}

@@ -7,6 +7,7 @@ import { slotRecipe as thumbsDownSlotRecipe } from './thumbsDown';
 import { slotRecipe as thumbsUpSlotRecipe } from './thumbsUp';
 
 export { Failure } from './failure';
+/** @public */
 export { Question } from './question';
 export { Quote } from './quote';
 export { ThumbsDown } from './thumbsDown';

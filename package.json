@@ -19,6 +19,7 @@
     "dev": "turbo run dev",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
+    "knip": "knip",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",
     "test": "turbo run test",
@@ -31,6 +32,7 @@
     "turbo": "2.11.17"
   },
   "devDependencies": {
+    "knip": "6.58.0",
     "oxfmt": "0.84.0"
   },
   "engines": {
