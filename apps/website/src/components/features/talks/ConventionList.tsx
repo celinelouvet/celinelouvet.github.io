@@ -2,7 +2,7 @@ import { Box, Stack } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { H2Heading } from 'src/components/core';
-import { type ConventionWithTalks } from 'src/data';
+import type { ConventionWithTalks } from 'src/data';
 
 import { ConventionDetails } from './conventionDetails';
 

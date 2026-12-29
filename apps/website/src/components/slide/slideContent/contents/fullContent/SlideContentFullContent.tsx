@@ -1,7 +1,9 @@
-import { Box, type BoxProps } from '@chakra-ui/react';
+import { Box } from '@chakra-ui/react';
+import type { BoxProps } from '@chakra-ui/react';
 import type * as React from 'react';
 
-import { type ContentFullContent, colorMode } from '../../types';
+import { colorMode } from '../../types';
+import type { ContentFullContent } from '../../types';
 
 type SlideContentFullContentProps = Omit<BoxProps, 'children'> &
   React.PropsWithChildren<ContentFullContent>;

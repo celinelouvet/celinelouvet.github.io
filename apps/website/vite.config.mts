@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react';
-import { type UserConfigFnObject, defineConfig, loadEnv } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
+import type { UserConfigFnObject } from 'vite';
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {

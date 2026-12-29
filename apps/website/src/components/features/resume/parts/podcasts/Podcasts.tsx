@@ -3,7 +3,7 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { H2Heading } from 'src/components/core';
-import { type Resume } from 'src/data';
+import type { Resume } from 'src/data';
 
 import { PodcastDetails } from './PodcastDetails';
 

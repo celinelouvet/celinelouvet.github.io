@@ -1,4 +1,4 @@
-import { type ThemingConfig } from '@chakra-ui/react';
+import type { ThemingConfig } from '@chakra-ui/react';
 
 import { h5HeadingRecipe } from './H5Heading.recipe';
 

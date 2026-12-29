@@ -1,4 +1,4 @@
-import { type ThemingConfig } from '@chakra-ui/react';
+import type { ThemingConfig } from '@chakra-ui/react';
 
 import { recipe as h1HeadingRecipe } from './h1Heading';
 import { recipe as h2HeadingRecipe } from './h2Heading';

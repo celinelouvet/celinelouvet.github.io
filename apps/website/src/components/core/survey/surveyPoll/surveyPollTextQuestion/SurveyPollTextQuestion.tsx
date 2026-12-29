@@ -1,12 +1,6 @@
-import {
-  type BoxProps,
-  Card,
-  type SlotRecipeProps,
-  Text,
-  Textarea,
-  useSlotRecipe,
-} from '@chakra-ui/react';
-import { type SurveyPollTextQuestion as SurveyPollTextQuestionModel } from '@repo/models';
+import { Card, Text, Textarea, useSlotRecipe } from '@chakra-ui/react';
+import type { BoxProps, SlotRecipeProps } from '@chakra-ui/react';
+import type { SurveyPollTextQuestion as SurveyPollTextQuestionModel } from '@repo/models';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -1,9 +1,10 @@
-import { Box, type BoxProps, Center, Stack, Text } from '@chakra-ui/react';
+import { Box, Center, Stack, Text } from '@chakra-ui/react';
+import type { BoxProps } from '@chakra-ui/react';
 import type * as React from 'react';
 
 import { H2Heading } from 'src/components/core';
 
-import { type ContentAbstract } from '../../types';
+import type { ContentAbstract } from '../../types';
 
 type SlideContentAbstractProps = Omit<BoxProps, 'children'> &
   React.PropsWithChildren<ContentAbstract>;

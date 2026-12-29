@@ -1,11 +1,13 @@
-import { type BoxProps, Text } from '@chakra-ui/react';
+import { Text } from '@chakra-ui/react';
+import type { BoxProps } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { SlideDeckForContent } from './SlideDeckForContent';
 import { SlideDeckForNotes } from './SlideDeckForNotes';
 import { SlideDeckForPrint } from './SlideDeckForPrint';
 import { SlideDeckForPrintNotes } from './SlideDeckForPrintNotes';
-import { type All, ViewTypes } from './types';
+import { ViewTypes } from './types';
+import type { All } from './types';
 
 export type SlideDeckProps = Omit<BoxProps, 'children'> & React.PropsWithChildren<All>;
 

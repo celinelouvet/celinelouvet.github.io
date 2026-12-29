@@ -1,5 +1,5 @@
 import { Stack } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { basicPodcast, fullPodcast } from '../fixtures';
 import { PodcastDetails as PodcastDetailsComponent } from './PodcastDetails';

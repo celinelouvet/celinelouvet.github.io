@@ -1,5 +1,5 @@
 import { Flex } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
 import { ColorModeMenuInner as ColorModeMenuComponent } from './ColorModeMenuInner';

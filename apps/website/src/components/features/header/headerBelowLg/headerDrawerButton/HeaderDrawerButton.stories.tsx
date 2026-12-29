@@ -1,5 +1,5 @@
 import { Stack } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { HeaderDrawerButton as HeaderDrawerButtonComponent } from './HeaderDrawerButton';
 

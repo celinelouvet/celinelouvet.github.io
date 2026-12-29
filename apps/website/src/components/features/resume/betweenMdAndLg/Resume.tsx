@@ -1,7 +1,7 @@
 import { Box, Stack } from '@chakra-ui/react';
 import type * as React from 'react';
 
-import { type Resume } from 'src/data';
+import type { Resume } from 'src/data';
 
 import { Content } from './Content';
 import { MainTitle } from './MainTitle';

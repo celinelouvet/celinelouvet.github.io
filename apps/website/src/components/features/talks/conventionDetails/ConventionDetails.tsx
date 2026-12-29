@@ -3,7 +3,7 @@ import type * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from 'src/components/core';
-import { type ConventionWithTalks } from 'src/data';
+import type { ConventionWithTalks } from 'src/data';
 
 import { Header, TalkDetails } from './parts';
 

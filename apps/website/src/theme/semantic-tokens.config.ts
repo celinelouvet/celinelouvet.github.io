@@ -1,4 +1,4 @@
-import { type ThemingConfig } from '@chakra-ui/react';
+import type { ThemingConfig } from '@chakra-ui/react';
 
 const pictureInPx = 200;
 const halfPictureInPx = pictureInPx / 2;

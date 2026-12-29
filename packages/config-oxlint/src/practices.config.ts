@@ -1,4 +1,4 @@
-import { type OxlintOverride } from 'oxlint';
+import type { OxlintOverride } from 'oxlint';
 
 export const see = (topicAndId: string): string => `See docs/practices/${topicAndId}.md`;
 

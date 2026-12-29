@@ -1,11 +1,11 @@
 import { compareDesc } from 'date-fns';
 
-import {
-  type Convention,
-  type ConventionWithDate,
-  type Talk,
-  type TalkSubject,
-  type TalkWithConventions,
+import type {
+  Convention,
+  ConventionWithDate,
+  Talk,
+  TalkSubject,
+  TalkWithConventions,
 } from 'src/data';
 
 type FullTalk = TalkSubject & Talk & { convention: ConventionWithDate };

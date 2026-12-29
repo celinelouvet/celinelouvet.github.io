@@ -6,7 +6,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { survey as highwayToFailSurvey } from 'src/data/talks/highwayToFail/survey.fr';
 
-import { type SurveyAnswer, useSurveyPoll } from './useSurveyPoll.hook';
+import { useSurveyPoll } from './useSurveyPoll.hook';
+import type { SurveyAnswer } from './useSurveyPoll.hook';
 
 const renderSurveyPoll = () => renderHook(() => useSurveyPoll('highway_to_fail', 'lyoncraft_2024'));
 

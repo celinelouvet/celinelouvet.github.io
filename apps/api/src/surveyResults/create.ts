@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto';
 
 import { Datastore } from '@google-cloud/datastore';
-import { type SurveyResult, asSurveyResult } from '@repo/models';
+import { asSurveyResult } from '@repo/models';
+import type { SurveyResult } from '@repo/models';
 
 import type { APIHandler } from '../type';
 

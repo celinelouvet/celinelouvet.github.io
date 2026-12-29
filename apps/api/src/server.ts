@@ -1,5 +1,6 @@
 import cors from 'cors';
-import express, { type Express, type Request, type Response, json, urlencoded } from 'express';
+import express, { json, urlencoded } from 'express';
+import type { Express, Request, Response } from 'express';
 import morgan from 'morgan';
 
 import { createLog } from './logger';

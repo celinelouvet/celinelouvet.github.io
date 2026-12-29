@@ -1,4 +1,5 @@
-import { Avatar, type SlotRecipeProps, useSlotRecipe } from '@chakra-ui/react';
+import { Avatar, useSlotRecipe } from '@chakra-ui/react';
+import type { SlotRecipeProps } from '@chakra-ui/react';
 import * as React from 'react';
 
 type PictureVariantProps = SlotRecipeProps<'picture'>;

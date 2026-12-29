@@ -1,4 +1,5 @@
-import { Box, ButtonGroup, HStack, IconButton, type StackProps } from '@chakra-ui/react';
+import { Box, ButtonGroup, HStack, IconButton } from '@chakra-ui/react';
+import type { StackProps } from '@chakra-ui/react';
 import * as React from 'react';
 import { FaPause, FaPlay, FaUndo } from 'react-icons/fa';
 import { useStopwatch } from 'react-timer-hook';

@@ -1,4 +1,5 @@
-import { Box, Stack, type StackProps } from '@chakra-ui/react';
+import { Box, Stack } from '@chakra-ui/react';
+import type { StackProps } from '@chakra-ui/react';
 import { SurveyState } from '@repo/models';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,7 +8,8 @@ import { H2Heading, H3Heading, Link } from 'src/components/core';
 import { useApi, useLogger } from 'src/hooks';
 
 import { QuestionContent } from './QuestionContent';
-import { type AnswerValue, useSurveyPoll } from './useSurveyPoll.hook';
+import { useSurveyPoll } from './useSurveyPoll.hook';
+import type { AnswerValue } from './useSurveyPoll.hook';
 
 export interface SurveyPollProps
   extends

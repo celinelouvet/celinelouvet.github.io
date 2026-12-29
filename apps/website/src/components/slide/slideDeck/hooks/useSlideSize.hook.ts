@@ -1,4 +1,4 @@
-import { type WindowSize } from './types';
+import type { WindowSize } from './types';
 
 const defaultFontSize = 18;
 const defaultContentHeight = 450;

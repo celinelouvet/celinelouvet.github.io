@@ -1,4 +1,5 @@
-import { Box, type BoxProps } from '@chakra-ui/react';
+import { Box } from '@chakra-ui/react';
+import type { BoxProps } from '@chakra-ui/react';
 import type * as React from 'react';
 
 type PostItProps = Omit<BoxProps, 'color'> & {

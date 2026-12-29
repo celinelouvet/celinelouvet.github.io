@@ -1,7 +1,7 @@
 import { Flex, Grid, Stack, useToken } from '@chakra-ui/react';
 import type * as React from 'react';
 
-import { type Resume } from 'src/data';
+import type { Resume } from 'src/data';
 
 import { Biography } from './biography';
 import { Conventions } from './conventions';

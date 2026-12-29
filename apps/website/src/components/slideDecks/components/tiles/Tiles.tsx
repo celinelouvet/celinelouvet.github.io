@@ -1,4 +1,5 @@
-import { Center, HStack, Stack, type StackProps, Text, chakra } from '@chakra-ui/react';
+import { Center, HStack, Stack, Text, chakra } from '@chakra-ui/react';
+import type { StackProps } from '@chakra-ui/react';
 import type * as React from 'react';
 
 import { getColors } from './colors';

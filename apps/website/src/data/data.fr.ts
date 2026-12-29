@@ -1,7 +1,7 @@
 import { formatDuration, intervalToDuration } from 'date-fns';
 import { fr } from 'date-fns/locale';
 
-import { type Resume } from './models';
+import type { Resume } from './models';
 import {
   certifications,
   conventions,

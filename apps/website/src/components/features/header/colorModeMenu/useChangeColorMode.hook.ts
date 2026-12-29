@@ -2,7 +2,8 @@ import * as React from 'react';
 
 import { useColorMode } from 'src/components/ui';
 
-import { type ColorMode, isColorMode } from './colorModes';
+import { isColorMode } from './colorModes';
+import type { ColorMode } from './colorModes';
 
 type UseChangeColorModeProps = {
   onChange: (newMode: ColorMode, oldMode: string | undefined) => void;

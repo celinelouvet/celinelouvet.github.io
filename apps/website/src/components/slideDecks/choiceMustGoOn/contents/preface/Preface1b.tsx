@@ -2,7 +2,8 @@ import { Text } from '@chakra-ui/react';
 
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
-import { type Tile, Tiles } from '../../../components/tiles';
+import { Tiles } from '../../../components/tiles';
+import type { Tile } from '../../../components/tiles';
 
 const reasons = [
   { text: 'Budget respecté', shown: false },

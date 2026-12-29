@@ -2,7 +2,7 @@ import { Center, Flex, Stack } from '@chakra-ui/react';
 import type * as React from 'react';
 
 import { Picture } from 'src/components/core';
-import { type Resume } from 'src/data';
+import type { Resume } from 'src/data';
 
 import { Content } from './Content';
 import { MainTitle } from './MainTitle';

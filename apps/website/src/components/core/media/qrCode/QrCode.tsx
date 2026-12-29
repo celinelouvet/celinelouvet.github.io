@@ -1,4 +1,5 @@
-import { QrCode as ChakraQrCode, type SlotRecipeProps, useSlotRecipe } from '@chakra-ui/react';
+import { QrCode as ChakraQrCode, useSlotRecipe } from '@chakra-ui/react';
+import type { SlotRecipeProps } from '@chakra-ui/react';
 import * as React from 'react';
 
 type QrCodeVariantProps = SlotRecipeProps<'qrCode'> & { value?: string };

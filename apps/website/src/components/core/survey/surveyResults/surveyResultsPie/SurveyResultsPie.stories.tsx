@@ -1,6 +1,6 @@
 import { Box, Card, Center, Stack } from '@chakra-ui/react';
-import { type SurveyPollChoice } from '@repo/models';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import type { SurveyPollChoice } from '@repo/models';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { H3Heading } from 'src/components/core';
 import { ColorModeButton } from 'src/components/ui';

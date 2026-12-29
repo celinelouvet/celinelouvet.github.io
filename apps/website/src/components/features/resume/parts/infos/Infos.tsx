@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { BsBicycle, BsEnvelopeFill, BsGeoAltFill, BsGlobe, BsHourglassSplit } from 'react-icons/bs';
 
 import { H2Heading, List } from 'src/components/core';
-import { type Resume } from 'src/data';
+import type { Resume } from 'src/data';
 import { useNow } from 'src/hooks';
 
 type InfosProps = {

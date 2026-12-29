@@ -1,6 +1,6 @@
 import { Box, Stack } from '@chakra-ui/react';
-import { type SurveyPollTextQuestion as SurveyPollTextQuestionModel } from '@repo/models';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import type { SurveyPollTextQuestion as SurveyPollTextQuestionModel } from '@repo/models';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
 import { H1Heading } from 'src/components/core';

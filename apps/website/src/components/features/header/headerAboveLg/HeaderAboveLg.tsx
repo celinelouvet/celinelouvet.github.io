@@ -1,11 +1,13 @@
-import { Box, type BoxProps, ButtonGroup, Flex, For } from '@chakra-ui/react';
+import { Box, ButtonGroup, Flex, For } from '@chakra-ui/react';
+import type { BoxProps } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { HeaderContainer } from 'src/components/core';
 
 import { ColorModeMenu } from '../colorModeMenu';
 import { LanguageMenu } from '../languageMenu';
-import { type Section, sections } from '../sections';
+import { sections } from '../sections';
+import type { Section } from '../sections';
 import { HeaderButton } from './headerButton';
 
 export const HeaderAboveLg = React.forwardRef<HTMLDivElement, BoxProps>(

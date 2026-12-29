@@ -1,10 +1,11 @@
-import { Box, type BoxProps, Center, Flex, Stack } from '@chakra-ui/react';
+import { Box, Center, Flex, Stack } from '@chakra-ui/react';
+import type { BoxProps } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { SlideTimer } from '../slideTimer';
-import { type Slide } from '../types';
+import type { Slide } from '../types';
 import { useCurrentPosition, useSlideSize } from './hooks';
-import { type Notes } from './types';
+import type { Notes } from './types';
 
 const slideBorder = {
   borderStyle: 'solid',

@@ -1,11 +1,13 @@
-import { Box, type BoxProps, Center, HStack, Stack } from '@chakra-ui/react';
+import { Box, Center, HStack, Stack } from '@chakra-ui/react';
+import type { BoxProps } from '@chakra-ui/react';
 import type * as React from 'react';
 import { BsArrowRight } from 'react-icons/bs';
 
 import { H2Heading, List, Picture } from 'src/components/core';
 import { socialIcon } from 'src/lib';
 
-import { type ContentIntroduction, SlideContentTypes, colorMode } from '../../types';
+import { SlideContentTypes, colorMode } from '../../types';
+import type { ContentIntroduction } from '../../types';
 import { SlideContentWith2Columns } from '../content2Columns';
 
 type SlideContentIntroductionProps = Omit<BoxProps, 'children'> &

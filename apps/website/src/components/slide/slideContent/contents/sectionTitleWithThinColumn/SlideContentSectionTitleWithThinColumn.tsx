@@ -1,9 +1,10 @@
-import { Box, type BoxProps, Center, HStack } from '@chakra-ui/react';
+import { Box, Center, HStack } from '@chakra-ui/react';
+import type { BoxProps } from '@chakra-ui/react';
 import type * as React from 'react';
 
 import { H1Heading } from 'src/components/core';
 
-import { type ContentSectionTitleWithThinColumn } from '../../types';
+import type { ContentSectionTitleWithThinColumn } from '../../types';
 
 type SlideContentSectionTitleWithThinColumnProps = Omit<BoxProps, 'children'> &
   React.PropsWithChildren<ContentSectionTitleWithThinColumn>;

@@ -2,7 +2,7 @@ import { Box, Button, Wrap } from '@chakra-ui/react';
 import type * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { type ConventionWithTalks, type Podcast, type TalkSubject } from 'src/data';
+import type { ConventionWithTalks, Podcast, TalkSubject } from 'src/data';
 
 type MenuProps = {
   subjects: Map<string, TalkSubject>;

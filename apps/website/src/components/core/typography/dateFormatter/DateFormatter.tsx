@@ -1,9 +1,5 @@
-import {
-  type RecipeVariantProps as ChakraRecipeVariantProps,
-  type TextProps,
-  chakra,
-  useRecipe,
-} from '@chakra-ui/react';
+import { chakra, useRecipe } from '@chakra-ui/react';
+import type { RecipeVariantProps as ChakraRecipeVariantProps, TextProps } from '@chakra-ui/react';
 import { format, formatDuration, intervalToDuration } from 'date-fns';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';

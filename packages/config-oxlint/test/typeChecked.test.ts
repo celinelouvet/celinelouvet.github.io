@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 
 import { describe, test } from 'vitest';
 
-import { type Message, lintFixture } from './lintFixture.ts';
+import { lintFixture } from './lintFixture.ts';
+import type { Message } from './lintFixture.ts';
 
 const hasError = (messages: Message[], ruleId: string) =>
   messages.some((m) => m.ruleId === ruleId && m.severity === 'error');

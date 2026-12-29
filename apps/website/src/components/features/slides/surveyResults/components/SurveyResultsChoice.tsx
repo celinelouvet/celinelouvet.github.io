@@ -1,5 +1,5 @@
 import { Box, Flex, HStack, Stack, Text } from '@chakra-ui/react';
-import { type SurveyPollChoiceQuestion } from '@repo/models';
+import type { SurveyPollChoiceQuestion } from '@repo/models';
 import { useTranslation } from 'react-i18next';
 
 import { SurveyResultsBreakdown } from 'src/components/core';

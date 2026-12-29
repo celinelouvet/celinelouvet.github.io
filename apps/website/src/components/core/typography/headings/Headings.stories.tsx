@@ -1,5 +1,5 @@
 import { Grid, GridItem, Heading } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Tag } from 'src/components/ui';
 

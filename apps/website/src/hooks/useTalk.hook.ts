@@ -1,4 +1,4 @@
-import { type Resume } from 'src/data';
+import type { Resume } from 'src/data';
 
 export function useTalk(resume: Resume, talkSubjectId?: string | string[]) {
   if (!talkSubjectId) {

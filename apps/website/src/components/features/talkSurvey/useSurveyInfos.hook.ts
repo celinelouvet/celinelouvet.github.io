@@ -1,4 +1,5 @@
-import { type SurveyByConvention, type SurveyPoll, SurveyState } from '@repo/models';
+import { SurveyState } from '@repo/models';
+import type { SurveyByConvention, SurveyPoll } from '@repo/models';
 
 import { useResume } from 'src/hooks';
 

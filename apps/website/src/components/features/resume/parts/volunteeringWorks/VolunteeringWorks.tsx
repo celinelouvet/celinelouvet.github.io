@@ -3,7 +3,7 @@ import type * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { H2Heading } from 'src/components/core';
-import { type Volunteering } from 'src/data';
+import type { Volunteering } from 'src/data';
 
 import { VolunteeringContent } from './VolunteeringContent';
 

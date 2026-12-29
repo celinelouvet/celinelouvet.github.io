@@ -1,5 +1,6 @@
-import { Card, Flex, type SlotRecipeProps, Stack, Text, useSlotRecipe } from '@chakra-ui/react';
-import { type SurveyPollChoiceQuestion } from '@repo/models';
+import { Card, Flex, Stack, Text, useSlotRecipe } from '@chakra-ui/react';
+import type { SlotRecipeProps } from '@chakra-ui/react';
+import type { SurveyPollChoiceQuestion } from '@repo/models';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 

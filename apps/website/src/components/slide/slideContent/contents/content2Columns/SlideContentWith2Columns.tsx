@@ -1,7 +1,9 @@
-import { Box, type BoxProps, Stack } from '@chakra-ui/react';
+import { Box, Stack } from '@chakra-ui/react';
+import type { BoxProps } from '@chakra-ui/react';
 import type * as React from 'react';
 
-import { type Content2Columns, SlideContentTypes, colorMode } from '../../types';
+import { SlideContentTypes, colorMode } from '../../types';
+import type { Content2Columns } from '../../types';
 import { SlideContentFullContent } from '../fullContent';
 
 type SlideContentWith2ColumnsProps = Omit<BoxProps, 'children'> &

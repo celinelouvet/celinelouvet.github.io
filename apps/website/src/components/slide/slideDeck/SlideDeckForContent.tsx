@@ -1,8 +1,9 @@
-import { Box, type BoxProps } from '@chakra-ui/react';
+import { Box } from '@chakra-ui/react';
+import type { BoxProps } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { useCurrentPosition, useSlideSize, useWindowSize } from './hooks';
-import { type Content } from './types';
+import type { Content } from './types';
 
 type SlideDeckForContentProps = Omit<BoxProps, 'children'> & React.PropsWithChildren<Content>;
 

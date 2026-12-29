@@ -1,4 +1,5 @@
-import { Center, type StackProps as ChakraStackProps, Stack } from '@chakra-ui/react';
+import { Center, Stack } from '@chakra-ui/react';
+import type { StackProps as ChakraStackProps } from '@chakra-ui/react';
 import type * as React from 'react';
 
 import { Picture } from 'src/components/core';

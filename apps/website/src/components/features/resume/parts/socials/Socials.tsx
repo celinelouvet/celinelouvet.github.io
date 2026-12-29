@@ -3,7 +3,7 @@ import type * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { H2Heading, List } from 'src/components/core';
-import { type Social } from 'src/data';
+import type { Social } from 'src/data';
 import { socialIcon } from 'src/lib';
 
 export type SocialsProps = {

@@ -5,7 +5,8 @@ import { promisify } from 'node:util';
 
 import { describe, test } from 'vitest';
 
-import { type Message, lintFixture, websiteDir } from './lintFixture.ts';
+import { lintFixture, websiteDir } from './lintFixture.ts';
+import type { Message } from './lintFixture.ts';
 
 const warningsFor = (messages: Message[], docPath: string) =>
   messages.filter((m) => m.severity === 'warning' && m.message.includes(docPath));

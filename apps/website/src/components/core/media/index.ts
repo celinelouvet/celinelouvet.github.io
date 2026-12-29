@@ -1,4 +1,4 @@
-import { type ThemingConfig } from '@chakra-ui/react';
+import type { ThemingConfig } from '@chakra-ui/react';
 
 import { slotRecipe as pictureSlotRecipe } from './picture';
 import { slotRecipe as qrCodeSlotRecipe } from './qrCode';

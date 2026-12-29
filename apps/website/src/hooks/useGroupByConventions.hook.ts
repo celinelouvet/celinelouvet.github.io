@@ -1,6 +1,6 @@
 import { compareDesc, isAfter, isBefore } from 'date-fns';
 
-import { type Convention, type ConventionWithTalks, type Talk, type TalkSubject } from 'src/data';
+import type { Convention, ConventionWithTalks, Talk, TalkSubject } from 'src/data';
 
 type HookType = {
   conventions: Map<string, Convention>;
