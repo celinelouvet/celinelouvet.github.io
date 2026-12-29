@@ -16,8 +16,9 @@ paths:
 
 ## Rule
 
-Name hook files `useX.hook.ts`. Shared hooks live in `apps/website/src/hooks` and are re-exported by
-name from `hooks/index.ts`.
+Name hook files `useX.hook.ts`. App-wide hooks live in `apps/website/src/hooks` and are re-exported
+by name from `hooks/index.ts`; a hook owned by a feature lives in that feature's folder and is
+exported from its `index.ts`.
 
 ## Rationale
 

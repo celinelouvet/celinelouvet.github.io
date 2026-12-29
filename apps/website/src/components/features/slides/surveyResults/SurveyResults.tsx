@@ -1,8 +1,8 @@
 import type { SurveyPollChoiceQuestion } from '@repo/models';
 import type * as React from 'react';
 
+import { useSurveyResults } from 'src/components/features/talkSurvey';
 import { SlideDeck, SlideNote, ViewTypes } from 'src/components/slide';
-import { useSurveyResults } from 'src/hooks';
 
 import { Error, Loader, NoSurveyFound } from './components';
 import { SurveyResultsChoice } from './components/SurveyResultsChoice';

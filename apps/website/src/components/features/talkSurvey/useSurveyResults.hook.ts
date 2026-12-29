@@ -2,8 +2,9 @@ import { asSurveyResults } from '@repo/models';
 import type { ChoiceValue, SurveyPoll, SurveyPollChoiceQuestion, SurveyResult } from '@repo/models';
 import * as React from 'react';
 
-import { useSurveyInfos } from 'src/components/features/talkSurvey/useSurveyInfos.hook';
 import { useApi } from 'src/hooks';
+
+import { useSurveyInfos } from './useSurveyInfos.hook';
 
 type ReducedResults = Record<string, Record<ChoiceValue, number>>;
 type QuestionToShow = {

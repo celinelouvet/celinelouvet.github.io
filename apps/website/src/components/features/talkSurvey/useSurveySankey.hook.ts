@@ -2,7 +2,8 @@ import type { ChoiceValue, SurveyPoll, SurveyPollChoiceQuestion } from '@repo/mo
 import * as React from 'react';
 
 import { survey } from 'src/data/talks/highwayToFail/survey.fr';
-import { useSurveyResults } from 'src/hooks';
+
+import { useSurveyResults } from './useSurveyResults.hook';
 
 type QuestionToShow = {
   id: string;
