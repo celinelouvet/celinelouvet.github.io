@@ -1,4 +1,5 @@
-import { type Section, url2slugs } from './sections';
+import { url2slugs } from './sections';
+import type { Section } from './sections';
 
 export function useActiveSection(asPath: string): Section {
   const root = keepRoot(asPath);

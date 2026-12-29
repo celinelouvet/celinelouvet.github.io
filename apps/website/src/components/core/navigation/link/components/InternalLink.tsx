@@ -1,6 +1,7 @@
 'use client';
 
-import { Link, type LinkProps, type RecipeProps } from '@chakra-ui/react';
+import { Link } from '@chakra-ui/react';
+import type { LinkProps, RecipeProps } from '@chakra-ui/react';
 import * as React from 'react';
 import { NavLink } from 'react-router';
 

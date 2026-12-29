@@ -1,6 +1,8 @@
-import { Box, Skeleton, Stack, type StackProps, useToken } from '@chakra-ui/react';
+import { Box, Skeleton, Stack, useToken } from '@chakra-ui/react';
+import type { StackProps } from '@chakra-ui/react';
 import * as React from 'react';
-import { Chart, type ReactGoogleChartProps } from 'react-google-charts';
+import { Chart } from 'react-google-charts';
+import type { ReactGoogleChartProps } from 'react-google-charts';
 import { useTranslation } from 'react-i18next';
 
 import { H2Heading } from 'src/components/core';

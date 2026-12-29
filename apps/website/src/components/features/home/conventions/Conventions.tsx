@@ -1,7 +1,7 @@
 import type * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { type Resume } from 'src/data';
+import type { Resume } from 'src/data';
 import { useGroupByConventions } from 'src/hooks';
 
 import { ConventionList } from './ConventionList';

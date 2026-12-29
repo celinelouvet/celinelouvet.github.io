@@ -1,4 +1,4 @@
-import { type SurveyPollChoiceQuestion } from '@repo/models';
+import type { SurveyPollChoiceQuestion } from '@repo/models';
 import { useTranslation } from 'react-i18next';
 
 import { useColorModeToken } from './useColorModeToken.hook';

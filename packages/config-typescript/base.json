@@ -7,6 +7,7 @@
     "allowImportingTsExtensions": true,
     "inlineSources": false,
     "isolatedModules": true,
+    "verbatimModuleSyntax": true,
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "noUnusedLocals": false,

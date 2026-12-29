@@ -1,9 +1,10 @@
-import { Box, type BoxProps, Center, Grid } from '@chakra-ui/react';
+import { Box, Center, Grid } from '@chakra-ui/react';
+import type { BoxProps } from '@chakra-ui/react';
 import * as React from 'react';
 
-import { type Slide } from '../types';
+import type { Slide } from '../types';
 import { useSlideSize, useWindowSize } from './hooks';
-import { type PrintNotes } from './types';
+import type { PrintNotes } from './types';
 
 export type SlideDeckForPrintNotesProps = Omit<BoxProps, 'children'> &
   React.PropsWithChildren<PrintNotes>;

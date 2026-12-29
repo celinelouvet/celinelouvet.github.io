@@ -1,4 +1,5 @@
-import { Box, Stack, type StackProps } from '@chakra-ui/react';
+import { Box, Stack } from '@chakra-ui/react';
+import type { StackProps } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { TimeText } from 'src/components/core';

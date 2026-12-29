@@ -1,8 +1,9 @@
 import { Box, Stack, Text } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import type * as React from 'react';
 
-import { type Tile, Tiles as TilesComponent } from './Tiles';
+import { Tiles as TilesComponent } from './Tiles';
+import type { Tile } from './Tiles';
 
 const meta = {
   title: 'Talks/Tiles',

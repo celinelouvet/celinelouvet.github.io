@@ -1,4 +1,5 @@
-import { type RecipeVariantProps, type TextProps, chakra, useRecipe } from '@chakra-ui/react';
+import { chakra, useRecipe } from '@chakra-ui/react';
+import type { RecipeVariantProps, TextProps } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { timeTextRecipe } from './TimeText.recipe';

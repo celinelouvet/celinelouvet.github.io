@@ -1,7 +1,8 @@
-import { Box, Stack, type StackProps, Timeline } from '@chakra-ui/react';
+import { Box, Stack, Timeline } from '@chakra-ui/react';
+import type { StackProps } from '@chakra-ui/react';
 import * as React from 'react';
 
-import { type Experience } from 'src/data';
+import type { Experience } from 'src/data';
 
 import { ExperienceDetails } from './ExperienceDetails';
 

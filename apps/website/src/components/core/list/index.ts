@@ -1,10 +1,8 @@
-import {
-  List as ChakraList,
-  type ListRootProps as ChakraListRootProps,
-  type ThemingConfig,
-} from '@chakra-ui/react';
+import { List as ChakraList } from '@chakra-ui/react';
+import type { ListRootProps as ChakraListRootProps, ThemingConfig } from '@chakra-ui/react';
 
-import { LinkItem, type LinkItemProps, TextItem, type TextItemProps } from './components';
+import { LinkItem, TextItem } from './components';
+import type { LinkItemProps, TextItemProps } from './components';
 import { listSlotRecipe } from './List.slot-recipe';
 
 export const listSlotRecipes = {

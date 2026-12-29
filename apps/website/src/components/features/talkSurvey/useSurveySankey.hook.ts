@@ -1,4 +1,4 @@
-import { type ChoiceValue, type SurveyPoll, type SurveyPollChoiceQuestion } from '@repo/models';
+import type { ChoiceValue, SurveyPoll, SurveyPollChoiceQuestion } from '@repo/models';
 import * as React from 'react';
 
 import { survey } from 'src/data/talks/highwayToFail/survey.fr';

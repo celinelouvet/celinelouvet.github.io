@@ -3,7 +3,7 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { H2Heading } from 'src/components/core';
-import { type TalkSubject } from 'src/data';
+import type { TalkSubject } from 'src/data';
 
 import { Subject } from './Subject';
 

@@ -1,4 +1,5 @@
-import { Alert, type SlotRecipeProps, Stack, useSlotRecipe } from '@chakra-ui/react';
+import { Alert, Stack, useSlotRecipe } from '@chakra-ui/react';
+import type { SlotRecipeProps } from '@chakra-ui/react';
 import * as React from 'react';
 import { FaBomb } from 'react-icons/fa';
 

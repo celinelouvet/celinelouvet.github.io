@@ -1,4 +1,5 @@
-import { Icon, Link, type LinkProps, type RecipeProps } from '@chakra-ui/react';
+import { Icon, Link } from '@chakra-ui/react';
+import type { LinkProps, RecipeProps } from '@chakra-ui/react';
 import * as React from 'react';
 import { LuExternalLink } from 'react-icons/lu';
 

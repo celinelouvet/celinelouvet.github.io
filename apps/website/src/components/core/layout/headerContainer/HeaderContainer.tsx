@@ -1,9 +1,5 @@
-import {
-  Container as ChakraContainer,
-  type ContainerProps,
-  type RecipeVariantProps,
-  useRecipe,
-} from '@chakra-ui/react';
+import { Container as ChakraContainer, useRecipe } from '@chakra-ui/react';
+import type { ContainerProps, RecipeVariantProps } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { headerContainerRecipe } from './HeaderContainer.recipe';

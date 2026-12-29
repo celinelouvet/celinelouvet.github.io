@@ -1,12 +1,6 @@
-import {
-  Card,
-  HStack,
-  RadioGroup,
-  type SlotRecipeProps,
-  Text,
-  useSlotRecipe,
-} from '@chakra-ui/react';
-import { type SurveyPollChoiceQuestion as SurveyPollChoiceQuestionModel } from '@repo/models';
+import { Card, HStack, RadioGroup, Text, useSlotRecipe } from '@chakra-ui/react';
+import type { SlotRecipeProps } from '@chakra-ui/react';
+import type { SurveyPollChoiceQuestion as SurveyPollChoiceQuestionModel } from '@repo/models';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 

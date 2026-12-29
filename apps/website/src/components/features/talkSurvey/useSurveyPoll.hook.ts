@@ -1,10 +1,5 @@
-import {
-  type ChoiceValue,
-  type SurveyPoll,
-  type SurveyPollQuestion,
-  type SurveyResult,
-  SurveyState,
-} from '@repo/models';
+import { SurveyState } from '@repo/models';
+import type { ChoiceValue, SurveyPoll, SurveyPollQuestion, SurveyResult } from '@repo/models';
 import * as React from 'react';
 
 import { useSurveyInfos } from './useSurveyInfos.hook';

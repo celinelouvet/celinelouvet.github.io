@@ -1,5 +1,5 @@
 import { Grid, GridItem, Text } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import * as React from 'react';
 
 import { H2Heading, Picture as PictureComponent } from 'src/components/core';

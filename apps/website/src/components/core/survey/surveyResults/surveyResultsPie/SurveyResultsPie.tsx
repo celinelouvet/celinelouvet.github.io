@@ -1,5 +1,6 @@
-import { Box, type BoxProps, Center, type RecipeVariantProps, useRecipe } from '@chakra-ui/react';
-import { type SurveyPollChoiceQuestion } from '@repo/models';
+import { Box, Center, useRecipe } from '@chakra-ui/react';
+import type { BoxProps, RecipeVariantProps } from '@chakra-ui/react';
+import type { SurveyPollChoiceQuestion } from '@repo/models';
 import * as React from 'react';
 import { PieChart } from 'react-minimal-pie-chart';
 

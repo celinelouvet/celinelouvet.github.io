@@ -1,4 +1,4 @@
-import { type SurveyPollQuestion as SurveyPollQuestionModel } from '@repo/models';
+import type { SurveyPollQuestion as SurveyPollQuestionModel } from '@repo/models';
 import type * as React from 'react';
 
 import {

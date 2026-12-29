@@ -1,9 +1,10 @@
-import { Flex, Grid, Stack, type StackProps, Text } from '@chakra-ui/react';
+import { Flex, Grid, Stack, Text } from '@chakra-ui/react';
+import type { StackProps } from '@chakra-ui/react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { H4Heading } from 'src/components/core';
-import { type Experience, type Platform } from 'src/data';
+import type { Experience, Platform } from 'src/data';
 
 export interface StacksProps
   extends

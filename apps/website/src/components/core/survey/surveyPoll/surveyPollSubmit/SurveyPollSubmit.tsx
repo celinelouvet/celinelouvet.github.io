@@ -1,12 +1,5 @@
-import {
-  type BoxProps,
-  Button,
-  Center,
-  Dialog,
-  type RecipeVariantProps,
-  Text,
-  useRecipe,
-} from '@chakra-ui/react';
+import { Button, Center, Dialog, Text, useRecipe } from '@chakra-ui/react';
+import type { BoxProps, RecipeVariantProps } from '@chakra-ui/react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { BsCheckCircleFill } from 'react-icons/bs';

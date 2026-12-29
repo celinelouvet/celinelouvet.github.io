@@ -1,4 +1,5 @@
-import { Box, type RecipeVariantProps, type TextProps, chakra, useRecipe } from '@chakra-ui/react';
+import { Box, chakra, useRecipe } from '@chakra-ui/react';
+import type { RecipeVariantProps, TextProps } from '@chakra-ui/react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 

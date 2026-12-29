@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { Datastore } from '@google-cloud/datastore';
 import { z } from 'zod';
 
-import { type APIHandler } from './type';
+import type { APIHandler } from './type';
 
 const loggerSchema = z.object({
   message: z.string(),

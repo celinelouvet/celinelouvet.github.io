@@ -1,9 +1,9 @@
 import { Box, Card, Stack } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import type * as React from 'react';
 
 import { H3Heading, PageContainer } from 'src/components/core';
-import { type Podcast } from 'src/data';
+import type { Podcast } from 'src/data';
 
 import { author, basicPodcast, description, episode, fullPodcast, title } from './fixtures';
 import { PodcastDetails as PodcastDetailsComponent } from './PodcastDetails';

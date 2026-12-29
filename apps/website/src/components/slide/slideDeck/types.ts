@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { type Slide } from 'src/components/slide/types';
+import type { Slide } from 'src/components/slide/types';
 
 export enum ViewTypes {
   content = 'content',

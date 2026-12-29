@@ -1,5 +1,5 @@
 import { Card, For, Grid, GridItem, Stack, Text } from '@chakra-ui/react';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { H3Heading } from '../headings';
 import { RemoteText } from './RemoteText';

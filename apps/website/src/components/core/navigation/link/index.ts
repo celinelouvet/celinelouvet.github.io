@@ -1,11 +1,8 @@
-import { Link as ChakraLink, type LinkProps as ChakraLinkProps } from '@chakra-ui/react';
+import { Link as ChakraLink } from '@chakra-ui/react';
+import type { LinkProps as ChakraLinkProps } from '@chakra-ui/react';
 
-import {
-  ExternalLink,
-  type ExternalLinkProps,
-  InternalLink,
-  type InternalLinkProps,
-} from './components';
+import { ExternalLink, InternalLink } from './components';
+import type { ExternalLinkProps, InternalLinkProps } from './components';
 
 export type LinkParts = typeof ChakraLink & {
   External: typeof ExternalLink;

@@ -1,7 +1,7 @@
 import type * as React from 'react';
 
 import { H3Heading } from 'src/components/core';
-import { type Podcast } from 'src/data';
+import type { Podcast } from 'src/data';
 
 export type EpisodeTextProps = Pick<Podcast, 'episode'>;
 

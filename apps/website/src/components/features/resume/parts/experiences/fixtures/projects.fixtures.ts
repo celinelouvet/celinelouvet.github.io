@@ -1,4 +1,4 @@
-import { type Project } from 'src/data';
+import type { Project } from 'src/data';
 
 // Projects
 export const project1 = {

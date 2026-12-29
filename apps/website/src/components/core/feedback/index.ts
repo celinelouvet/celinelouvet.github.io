@@ -1,4 +1,4 @@
-import { type ThemingConfig } from '@chakra-ui/react';
+import type { ThemingConfig } from '@chakra-ui/react';
 
 import { slotRecipe as failureSlotRecipe } from './failure';
 import { slotRecipe as questionSlotRecipe } from './question';

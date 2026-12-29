@@ -1,4 +1,5 @@
-import { List, type ListRootProps } from '@chakra-ui/react';
+import { List } from '@chakra-ui/react';
+import type { ListRootProps } from '@chakra-ui/react';
 
 export type ProgressiveItem = {
   text: string;

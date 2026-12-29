@@ -2,7 +2,7 @@ import { Box } from '@chakra-ui/react';
 import type * as React from 'react';
 
 import { H1Heading, H2Heading } from 'src/components/core';
-import { type Resume } from 'src/data';
+import type { Resume } from 'src/data';
 
 type MainTitleProps = {
   resume: Resume;

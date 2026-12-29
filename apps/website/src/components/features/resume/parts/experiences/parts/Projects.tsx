@@ -3,7 +3,7 @@ import type * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { H4Heading } from 'src/components/core';
-import { type Project } from 'src/data';
+import type { Project } from 'src/data';
 
 export type ProjectsProps = {
   projects?: Project[];

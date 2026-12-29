@@ -3,7 +3,7 @@ import { compareDesc } from 'date-fns';
 import type * as React from 'react';
 
 import { H2Heading } from 'src/components/core';
-import { type Podcast } from 'src/data';
+import type { Podcast } from 'src/data';
 
 import { PodcastDetails } from './podcastDetails';
 

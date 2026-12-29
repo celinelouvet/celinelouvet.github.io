@@ -2,7 +2,7 @@ import { Box, Flex, HStack, Stack, chakra } from '@chakra-ui/react';
 import type * as React from 'react';
 
 import { DateFormatter, H3Heading } from 'src/components/core';
-import { type Podcast } from 'src/data';
+import type { Podcast } from 'src/data';
 
 import { AuthorText, DescriptionText, TitleText } from './parts';
 

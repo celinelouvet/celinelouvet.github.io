@@ -1,10 +1,5 @@
-import {
-  Icon,
-  IconButton,
-  type IconButtonProps,
-  type RecipeVariantProps,
-  useRecipe,
-} from '@chakra-ui/react';
+import { Icon, IconButton, useRecipe } from '@chakra-ui/react';
+import type { IconButtonProps, RecipeVariantProps } from '@chakra-ui/react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { BsList } from 'react-icons/bs';

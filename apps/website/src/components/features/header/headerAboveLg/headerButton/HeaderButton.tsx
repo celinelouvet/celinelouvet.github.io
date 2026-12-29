@@ -1,9 +1,10 @@
-import { Button, type ButtonProps, type RecipeVariantProps, useRecipe } from '@chakra-ui/react';
+import { Button, useRecipe } from '@chakra-ui/react';
+import type { ButtonProps, RecipeVariantProps } from '@chakra-ui/react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router';
 
-import { type Section } from '../../sections';
+import type { Section } from '../../sections';
 import { headerButtonRecipe } from './HeaderButton.recipe';
 
 type HeaderButtonVariantProps = RecipeVariantProps<typeof headerButtonRecipe> & {

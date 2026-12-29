@@ -15,7 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router';
 
 import { H3Heading, Link } from 'src/components/core';
-import { type TalkSubject } from 'src/data';
+import type { TalkSubject } from 'src/data';
 import { useLogger } from 'src/hooks';
 
 export type PossibleSubjectProps = {

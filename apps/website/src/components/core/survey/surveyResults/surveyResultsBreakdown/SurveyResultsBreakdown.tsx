@@ -1,11 +1,6 @@
-import {
-  Grid,
-  type RecipeVariantProps,
-  type StackProps,
-  chakra,
-  useRecipe,
-} from '@chakra-ui/react';
-import { type SurveyPollChoiceQuestion } from '@repo/models';
+import { Grid, chakra, useRecipe } from '@chakra-ui/react';
+import type { RecipeVariantProps, StackProps } from '@chakra-ui/react';
+import type { SurveyPollChoiceQuestion } from '@repo/models';
 import * as React from 'react';
 import { BsArrowRight } from 'react-icons/bs';
 

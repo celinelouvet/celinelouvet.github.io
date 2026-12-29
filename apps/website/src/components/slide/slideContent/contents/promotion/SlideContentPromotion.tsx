@@ -1,19 +1,11 @@
-import {
-  Box,
-  type BoxProps,
-  Center,
-  Flex,
-  Grid,
-  GridItem,
-  Icon,
-  Stack,
-  chakra,
-} from '@chakra-ui/react';
+import { Box, Center, Flex, Grid, GridItem, Icon, Stack, chakra } from '@chakra-ui/react';
+import type { BoxProps } from '@chakra-ui/react';
 import type * as React from 'react';
 
 import { DateFormatter, H2Heading, H3Heading, Picture } from 'src/components/core';
 
-import { type ContentPromotion, SlideContentTypes, colorMode } from '../../types';
+import { SlideContentTypes, colorMode } from '../../types';
+import type { ContentPromotion } from '../../types';
 import { SlideContentWith2Columns } from '../content2Columns';
 import { promotionIcon } from './icons';
 

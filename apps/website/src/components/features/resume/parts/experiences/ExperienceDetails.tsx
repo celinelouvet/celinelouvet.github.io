@@ -2,7 +2,7 @@ import { Stack } from '@chakra-ui/react';
 import type * as React from 'react';
 
 import { H3Heading, MoreLessCollapsible } from 'src/components/core';
-import { type Experience } from 'src/data';
+import type { Experience } from 'src/data';
 
 import { Descriptions, Infos, Projects, RoleText, Stacks, Tasks } from './parts';
 import { Subjobs } from './Subjobs';

@@ -1,6 +1,7 @@
 import { Box, ChakraProvider } from '@chakra-ui/react';
 import { withThemeByClassName } from '@storybook/addon-themes';
-import { Decorator, type Parameters, type Preview, StoryFn } from '@storybook/react-vite';
+import { Decorator, StoryFn } from '@storybook/react-vite';
+import type { Parameters, Preview } from '@storybook/react-vite';
 import * as React from 'react';
 import { MemoryRouter } from 'react-router';
 

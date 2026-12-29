@@ -1,6 +1,7 @@
 import * as React from 'react';
 
-import { type SlideDeck, type SlideDeckKey, slideDecks } from 'src/components/slideDecks';
+import { slideDecks } from 'src/components/slideDecks';
+import type { SlideDeck, SlideDeckKey } from 'src/components/slideDecks';
 
 function findSlideDeck(talkSubjectId?: string): SlideDeck | null {
   if (talkSubjectId && talkSubjectId in slideDecks) {

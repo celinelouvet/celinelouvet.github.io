@@ -1,7 +1,8 @@
-import { type StackProps as ChakraStackProps, HStack, Stack } from '@chakra-ui/react';
+import { HStack, Stack } from '@chakra-ui/react';
+import type { StackProps as ChakraStackProps } from '@chakra-ui/react';
 import type * as React from 'react';
 
-import { type Resume } from 'src/data';
+import type { Resume } from 'src/data';
 
 import {
   Certifications,

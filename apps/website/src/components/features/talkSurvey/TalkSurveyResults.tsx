@@ -1,5 +1,6 @@
-import { Box, Skeleton, Stack, type StackProps } from '@chakra-ui/react';
-import { type SurveyPollChoiceQuestion } from '@repo/models';
+import { Box, Skeleton, Stack } from '@chakra-ui/react';
+import type { StackProps } from '@chakra-ui/react';
+import type { SurveyPollChoiceQuestion } from '@repo/models';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -1,4 +1,4 @@
-import { type ThemingConfig } from '@chakra-ui/react';
+import type { ThemingConfig } from '@chakra-ui/react';
 
 import { surveyPollChoiceQuestionSlotRecipe } from './SurveyPollChoiceQuestion.slot-recipe';
 

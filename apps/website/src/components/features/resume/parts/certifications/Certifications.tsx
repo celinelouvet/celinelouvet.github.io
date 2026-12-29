@@ -3,7 +3,7 @@ import type * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { H2Heading } from 'src/components/core';
-import { type Certification } from 'src/data';
+import type { Certification } from 'src/data';
 
 import { CertificationContent } from './CertificationContent';
 

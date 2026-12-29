@@ -1,5 +1,6 @@
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
-import { type Tile, Tiles } from 'src/components/slideDecks/components';
+import { Tiles } from 'src/components/slideDecks/components';
+import type { Tile } from 'src/components/slideDecks/components';
 
 const data = [
   { text: 'Besoin fonctionnel', shown: false },

@@ -1,9 +1,5 @@
-import {
-  type HeadingProps as ChakraHeadingProps,
-  type RecipeVariantProps,
-  chakra,
-  useRecipe,
-} from '@chakra-ui/react';
+import { chakra, useRecipe } from '@chakra-ui/react';
+import type { HeadingProps as ChakraHeadingProps, RecipeVariantProps } from '@chakra-ui/react';
 import * as React from 'react';
 
 import { h3HeadingRecipe } from './H3Heading.recipe';
