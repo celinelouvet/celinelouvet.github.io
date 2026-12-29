@@ -142,7 +142,6 @@ export type Resume = {
   volunteering: Volunteering[];
 };
 
-export type ConventionTalk = Convention & TalkSubject & Talk;
 export type ConventionWithDate = Convention & { when: string };
 export type TalkWithConventions = TalkSubject & Talk & { conventions: ConventionWithDate[] };
 

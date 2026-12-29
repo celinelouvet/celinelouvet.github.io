@@ -7,9 +7,9 @@ import { useParams } from 'react-router';
 import { ResumePrint } from 'src/components/features';
 import { useResume } from 'src/hooks';
 
-export type ResumePrintPageProps = Omit<BoxProps, 'children'>;
+type ResumePrintPageProps = Omit<BoxProps, 'children'>;
 
-export const ResumePrintPage = React.forwardRef<HTMLDivElement, BoxProps>(
+export const ResumePrintPage = React.forwardRef<HTMLDivElement, ResumePrintPageProps>(
   function ResumePrintPage(props, ref) {
     const { language } = useParams();
     const resume = useResume();

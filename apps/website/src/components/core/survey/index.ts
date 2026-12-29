@@ -4,12 +4,7 @@ import { surveyPollRecipes, surveyPollSlotRecipes } from './surveyPoll';
 import { surveyResultsRecipes, surveyResultsSlotRecipes } from './surveyResults';
 
 export { SurveyPollChoiceQuestion, SurveyPollSubmit, SurveyPollTextQuestion } from './surveyPoll';
-export {
-  SurveyQuestionResults,
-  SurveyResultsBreakdown,
-  SurveyResultsPie,
-  useQuestionResults,
-} from './surveyResults';
+export { SurveyQuestionResults, SurveyResultsBreakdown, useQuestionResults } from './surveyResults';
 
 export const surveySlotRecipes = {
   ...surveyPollSlotRecipes,

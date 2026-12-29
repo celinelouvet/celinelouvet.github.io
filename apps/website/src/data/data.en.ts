@@ -27,7 +27,7 @@ const fromFirstExperience = formatDuration(experience, {
   locale: enUS,
 });
 
-export const resume = {
+const resume = {
   firstname: 'Céline',
   lastname: 'Louvet',
   birthdate: '1980-12-02',

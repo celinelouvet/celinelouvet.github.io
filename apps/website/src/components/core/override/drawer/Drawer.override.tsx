@@ -34,11 +34,8 @@ export const CloseTrigger = React.forwardRef<HTMLButtonElement, ChakraDrawer.Clo
   },
 );
 
-export const ActionTrigger = ChakraDrawer.ActionTrigger;
 export const Backdrop = ChakraDrawer.Backdrop;
 export const Body = ChakraDrawer.Body;
-export const Description = ChakraDrawer.Description;
-export const Footer = ChakraDrawer.Footer;
 export const Header = ChakraDrawer.Header;
 export const Root = ChakraDrawer.Root;
 export const Title = ChakraDrawer.Title;

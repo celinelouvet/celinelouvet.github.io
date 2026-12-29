@@ -38,7 +38,7 @@ writes it in one pass.
 ```tsx
 import { type Resume } from 'src/data';
 import { Collapsible, type CollapsibleRootProps, useCollapsible } from '@chakra-ui/react';
-export { Link, type LinkProps } from './link';
+export { type Resume } from './models';
 ```
 
 ### Good
@@ -55,9 +55,10 @@ import type { CollapsibleRootProps } from '@chakra-ui/react';
 ```
 
 ```tsx
-// apps/website/src/components/core/navigation/index.ts
-export { Link } from './link';
-export type { LinkProps } from './link';
+// apps/website/src/data/index.ts
+export { default as enResume } from './data.en';
+export { default as frResume } from './data.fr';
+export type * from './models';
 ```
 
 ## Enforcement
