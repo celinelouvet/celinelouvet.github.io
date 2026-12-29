@@ -2,8 +2,7 @@ import { Datastore, PropertyFilter, and } from '@google-cloud/datastore';
 import { asQueryListBySurveyId, asSurveyResults } from '@repo/models';
 
 import type { APIHandler } from '../type';
-
-const KIND = 'SurveyResults';
+import { KIND } from './kind';
 
 const listBySurveyId = async (surveyId: string) => {
   console.log(`[${KIND}] Listing by surveyId "${surveyId}"`);

@@ -2,8 +2,7 @@ import { Datastore } from '@google-cloud/datastore';
 import { asSurveyResults } from '@repo/models';
 
 import type { APIHandler } from '../type';
-
-const KIND = 'SurveyResults';
+import { KIND } from './kind';
 
 const listAll = async () => {
   console.log(`[${KIND}] Listing all survey results`);

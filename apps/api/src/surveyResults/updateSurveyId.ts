@@ -1,8 +1,7 @@
 import { Datastore, PropertyFilter, and } from '@google-cloud/datastore';
 
 import type { APIHandler } from '../type';
-
-const KIND = 'SurveyResults';
+import { KIND } from './kind';
 
 type UpdateInput = { oldSurveyId: string; newSurveyId: string };
 type RawSurveyResult = {

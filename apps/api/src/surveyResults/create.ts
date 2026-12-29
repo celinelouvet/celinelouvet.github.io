@@ -5,8 +5,7 @@ import { asSurveyResult } from '@repo/models';
 import type { SurveyResult } from '@repo/models';
 
 import type { APIHandler } from '../type';
-
-const KIND = 'SurveyResults';
+import { KIND } from './kind';
 
 const create = async ({ surveyId, title, values }: SurveyResult) => {
   console.log(`[${KIND}] Create result for surveyId "${surveyId}"`);
