@@ -33,5 +33,3 @@ i18next.on('languageChanged', (langKey) => {
     document.documentElement.lang = langKey;
   }
 });
-
-export default i18next;

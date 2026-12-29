@@ -27,7 +27,6 @@ export const tsPracticesOverrides: OxlintOverride[] = [
       '**/src/data/**',
       '**/src/locales/**',
       '**/src/App.tsx',
-      '**/src/lib/i18n/config.ts',
       '**/*.plugin.ts',
     ],
     rules: {
