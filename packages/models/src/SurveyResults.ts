@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { ChoiceValueSchema } from './SurveyPoll';
+import { ChoiceValueSchema } from './ChoiceValue';
 
 const surveySchema = z.object({
   surveyId: z.string(),

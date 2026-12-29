@@ -1,67 +1,72 @@
 ---
 id: models-barrel-reexport
-title: Re-export everything from the @repo/models index
+title: Re-export from the @repo/models index what consumers use
 stage: standard
 applies_to: [typescript]
 file_patterns: ["packages/models/src/**/*.ts"]
 created: 2026-12-22
 enforcement: review
-lint: none
+lint: typescript/consistent-type-exports
 paths:
   - "packages/models/src/**/*.ts"
 ---
 
-# Re-export everything from the @repo/models index
+# Re-export from the @repo/models index what consumers use
 
 ## Rule
 
-Re-export every model file from `packages/models/src/index.ts`, using `export type *` for files that
-only export types.
+Re-export from `packages/models/src/index.ts` what api and website use, and nothing else. Use
+`export type *` or `export type { … }` when they only need a file's types.
 
 ## Rationale
 
-Consumers import from `@repo/models` only; `export type *` keeps type-only files out of the runtime
-bundle.
+`index.ts` is the package's only entry point (the `exports` field of `package.json` and the tsup
+`entryPoints`), so consumers import from `@repo/models` only. A model file stays out of the runtime
+bundle only if no exported value imports it: a schema shared between model files lives in its own
+file, so that importing it doesn't pull in the other schemas.
 
 ## Examples
 
 ### Bad
 
 ```typescript
-// packages/models/src/index.ts
-export * from './SurveyPoll'; // type-only file
-export * from './SurveyResults';
-// SurveyState.ts missing
+// packages/models/src/SurveyResults.ts
+import { ChoiceValueSchema } from './SurveyPoll'; // bundles every SurveyPoll schema
 ```
 
 ### Good
 
 ```typescript
 // packages/models/src/index.ts
+export type * from './ChoiceValue';
 export type * from './SurveyPoll';
 export * from './SurveyResults';
 export * from './SurveyState';
+
+// packages/models/src/SurveyResults.ts
+import { ChoiceValueSchema } from './ChoiceValue';
 ```
 
 ## Enforcement
 
 ### Automated
 
-- Linter rule: `none`: missing re-exports are not checked by oxlint
+- Linter rule: `typescript/consistent-type-exports` reports `export *` of a file that only exports
+  types
 
 ### AI Review Instructions
 
 When reviewing a PR that touches files matching `packages/models/src/**/*.ts`, check for:
 
-- [ ] A new model file not re-exported from `packages/models/src/index.ts`
-- [ ] `export *` for a file that only exports types (use `export type *`)
-- [ ] `export type *` for a file that exports runtime values (`asX` helpers, enums)
-- [ ] Consumers importing from a deep path (`@repo/models/src/…`) instead of `@repo/models`
+- [ ] A model file api or website needs that is not re-exported from `packages/models/src/index.ts`
+- [ ] `export type *` hiding a value (`asX` helper, enum) that a consumer needs at runtime
+- [ ] A schema shared between model files that lives in one of them instead of its own file
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 
 ## Stage History
 
-| Stage    | Date       | Notes               |
-| -------- | ---------- | ------------------- |
-| Standard | 2026-12-22 | Extracted from code |
+| Stage    | Date       | Notes                                                       |
+| -------- | ---------- | ----------------------------------------------------------- |
+| Standard | 2026-12-22 | Extracted from code                                         |
+| Standard | 2026-12-29 | Export what consumers use; shared schemas in their own file |
