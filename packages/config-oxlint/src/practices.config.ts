@@ -2,11 +2,19 @@ import type { OxlintOverride } from 'oxlint';
 
 export const see = (topicAndId: string): string => `See docs/practices/${topicAndId}.md`;
 
+const typeExportSyntaxRules = [
+  {
+    selector: "ExportSpecifier[exportKind='type']",
+    message: `Export types with \`export type { X }\`. ${see('website/type-only-imports')}`,
+  },
+];
+
 export const tsPracticesOverrides: OxlintOverride[] = [
   {
     files: ['**/*.{ts,tsx,mts}'],
     rules: {
       'import/no-default-export': 'error',
+      'eslint-js/no-restricted-syntax': ['warn', ...typeExportSyntaxRules],
     },
   },
   {
@@ -55,6 +63,7 @@ const websiteSyntaxRules = [
     selector: "ObjectPattern > RestElement[argument.name='rest']",
     message: `Name rest props \`restProps\`. ${see('website/name-rest-props-rest-props')}`,
   },
+  ...typeExportSyntaxRules,
   {
     selector: 'TSEnumDeclaration',
     message: `Use a string-literal union and a type guard instead of an enum. ${see('website/string-literal-unions-over-enums')}`,

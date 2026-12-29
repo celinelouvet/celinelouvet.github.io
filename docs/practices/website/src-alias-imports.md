@@ -30,7 +30,7 @@ file moves deeper or shallower, and show at a glance which module a dependency c
 ```tsx
 // apps/website/src/components/slide/slideDeck/SlideDeckForNotes.tsx
 import { SlideTimer } from '../slideTimer';
-import { type Slide } from '../types';
+import type { Slide } from '../types';
 ```
 
 ### Good

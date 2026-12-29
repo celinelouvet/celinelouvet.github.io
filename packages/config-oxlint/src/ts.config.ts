@@ -5,6 +5,7 @@ import { typeCheckedOverrides } from './typeChecked.config.ts';
 
 export const tsConfig = defineConfig({
   plugins: ['eslint', 'typescript', 'unicorn', 'oxc', 'import'],
+  jsPlugins: [{ name: 'eslint-js', specifier: 'oxlint-plugin-eslint' }],
   categories: {
     correctness: 'off',
   },
@@ -151,16 +152,17 @@ export const tsConfig = defineConfig({
         'typescript/consistent-type-exports': [
           'error',
           {
-            fixMixedExportsWithInlineTypeSpecifier: true,
+            fixMixedExportsWithInlineTypeSpecifier: false,
           },
         ],
         'typescript/consistent-type-imports': [
           'error',
           {
             prefer: 'type-imports',
-            fixStyle: 'inline-type-imports',
+            fixStyle: 'separate-type-imports',
           },
         ],
+        'import/consistent-type-specifier-style': ['error', 'prefer-top-level'],
       },
     },
     ...typeCheckedOverrides,

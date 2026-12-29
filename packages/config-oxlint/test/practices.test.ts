@@ -5,7 +5,7 @@ import { promisify } from 'node:util';
 
 import { describe, test } from 'vitest';
 
-import { lintFixture, websiteDir } from './lintFixture.ts';
+import { fixFixture, lintFixture, websiteDir } from './lintFixture.ts';
 import type { Message } from './lintFixture.ts';
 
 const warningsFor = (messages: Message[], docPath: string) =>
@@ -136,7 +136,7 @@ describe('website practices (warnings)', () => {
   test('allows type-only react imports', () =>
     expectNoWarning(
       FEATURE,
-      "import { type ReactNode } from 'react';\nimport type * as R from 'react';\nexport type X = ReactNode | R.ReactElement;\n",
+      "import type { ReactNode } from 'react';\nimport type * as R from 'react';\nexport type X = ReactNode | R.ReactElement;\n",
       'website/react-namespace-import.md',
     ));
 
@@ -214,4 +214,96 @@ describe('website practices (warnings)', () => {
       "export enum E {\n  A = 'A',\n}\n",
       'website/string-literal-unions-over-enums.md',
     ));
+});
+
+describe('type-only imports', () => {
+  const SPECIFIER_STYLE = 'import(consistent-type-specifier-style)';
+  const hasError = (messages: Message[], ruleId: string) =>
+    messages.some((m) => m.ruleId === ruleId && m.severity === 'error');
+  const hasRule = (messages: Message[], ruleId: string) =>
+    messages.some((m) => m.ruleId === ruleId);
+
+  test('lint:fix writes import type for type-only names in one pass', async () => {
+    const fixed = await fixFixture(
+      FEATURE,
+      "import { ReactNode } from 'react';\nexport const f = (n: ReactNode) => n;\n",
+    );
+    assert.match(fixed, /^import type \{ ReactNode ?\} from 'react';$/m);
+  });
+
+  test('lint:fix splits a mixed import into import type and a value import', async () => {
+    const fixed = await fixFixture(
+      FEATURE,
+      "import { ReactNode, useState } from 'react';\nexport const f = (n: ReactNode) => useState(n);\n",
+    );
+    assert.match(fixed, /^import type \{ ReactNode ?\} from 'react';$/m);
+    assert.match(fixed, /^import \{ useState \} from 'react';$/m);
+  });
+
+  test('inline type on every name errors', async () => {
+    const messages = await lintFixture(
+      FEATURE,
+      "import { type ReactNode } from 'react';\nexport const f = (n: ReactNode) => n;\n",
+    );
+    assert.ok(hasError(messages, SPECIFIER_STYLE), JSON.stringify(messages));
+  });
+
+  test('inline type in a mixed import errors', async () => {
+    const messages = await lintFixture(
+      FEATURE,
+      "import { type ReactNode, useState } from 'react';\nexport const f = (n: ReactNode) => useState(n);\n",
+    );
+    assert.ok(hasError(messages, SPECIFIER_STYLE), JSON.stringify(messages));
+  });
+
+  test('lint:fix moves inline types of a mixed import to import type', async () => {
+    const fixed = await fixFixture(
+      FEATURE,
+      "import { type ReactNode, useState } from 'react';\nexport const f = (n: ReactNode) => useState(n);\n",
+    );
+    assert.match(fixed, /^import type \{ ReactNode ?\} from 'react';$/m);
+    assert.match(fixed, /^import \{ useState \} from 'react';$/m);
+  });
+
+  test('import type is allowed', async () => {
+    const messages = await lintFixture(
+      FEATURE,
+      "import type { ReactNode } from 'react';\nexport const f = (n: ReactNode) => n;\n",
+    );
+    assert.ok(
+      !hasRule(messages, SPECIFIER_STYLE) &&
+        !hasRule(messages, 'typescript(consistent-type-imports)'),
+      JSON.stringify(messages),
+    );
+  });
+
+  test('namespace type import is allowed', async () => {
+    const messages = await lintFixture(
+      FEATURE,
+      "import type * as React from 'react';\nexport const f = (n: React.ReactNode) => n;\n",
+    );
+    assert.ok(!hasRule(messages, SPECIFIER_STYLE), JSON.stringify(messages));
+  });
+});
+
+describe('type-only exports', () => {
+  const DOC = 'website/type-only-imports.md';
+
+  test('inline type in a re-export warns', () =>
+    expectWarning(FEATURE, "export { type ReactNode } from 'react';\n", DOC));
+
+  test('inline type in a mixed re-export warns', () =>
+    expectWarning(FEATURE, "export { type ReactNode, useState } from 'react';\n", DOC));
+
+  test('inline type in a re-export warns outside the React sources', () =>
+    expectWarning('server/__fx__/fx.ts', "export { type Express } from 'express';\n", DOC));
+
+  test('export type is allowed', () =>
+    expectNoWarning(FEATURE, "export type { ReactNode } from 'react';\n", DOC));
+
+  test('lint:fix splits a mixed re-export into export type and a value export', async () => {
+    const fixed = await fixFixture(FEATURE, "export { ReactNode, useState } from 'react';\n");
+    assert.match(fixed, /^export type \{ ReactNode ?\} from 'react';$/m);
+    assert.match(fixed, /^export \{ useState \} from 'react';$/m);
+  });
 });
