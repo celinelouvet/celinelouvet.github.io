@@ -9,27 +9,27 @@ import { ConventionDetails } from './conventionDetails';
 type ConventionListProps = {
   title: string;
   conventions: ConventionWithTalks[];
+} & React.RefAttributes<HTMLDivElement>;
+
+export const ConventionList: React.FC<ConventionListProps> = function ConventionList(props) {
+  const { conventions, title, ref } = props;
+
+  if (conventions.length === 0) {
+    return null;
+  }
+
+  return (
+    <Box ref={ref}>
+      <H2Heading>{title}</H2Heading>
+
+      <Stack gap="6">
+        {conventions.map((talk) => (
+          <ConventionDetails key={key(talk)} convention={talk} />
+        ))}
+      </Stack>
+    </Box>
+  );
 };
-
-export const ConventionList = React.forwardRef<HTMLDivElement, ConventionListProps>(
-  function ConventionList({ conventions, title }, ref) {
-    if (conventions.length === 0) {
-      return null;
-    }
-
-    return (
-      <Box ref={ref}>
-        <H2Heading>{title}</H2Heading>
-
-        <Stack gap="6">
-          {conventions.map((talk) => (
-            <ConventionDetails key={key(talk)} convention={talk} />
-          ))}
-        </Stack>
-      </Box>
-    );
-  },
-);
 
 function key({ name, start }: ConventionWithTalks) {
   return `${name}-${start}`;

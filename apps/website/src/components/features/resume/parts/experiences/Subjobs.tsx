@@ -9,12 +9,13 @@ import { ExperienceDetails } from './ExperienceDetails';
 export interface SubjobsProps
   extends
     Omit<StackProps, 'children'>,
+    React.RefAttributes<HTMLDivElement>,
     React.PropsWithChildren<{
       job: Experience;
     }> {}
 
-export const Subjobs = React.forwardRef<HTMLDivElement, SubjobsProps>(function Subjobs(props, ref) {
-  const { job, ...restProps } = props;
+export const Subjobs: React.FC<SubjobsProps> = function Subjobs(props) {
+  const { job, ref, ...restProps } = props;
 
   const { subjobs, summarize } = job;
 
@@ -65,4 +66,4 @@ export const Subjobs = React.forwardRef<HTMLDivElement, SubjobsProps>(function S
       </Box>
     </>
   );
-});
+};

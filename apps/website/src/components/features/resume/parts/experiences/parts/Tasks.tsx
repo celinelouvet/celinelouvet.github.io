@@ -9,12 +9,13 @@ import type { Experience } from 'src/data';
 export interface TasksProps
   extends
     Omit<StackProps, 'children'>,
+    React.RefAttributes<HTMLDivElement>,
     React.PropsWithChildren<{
       job: Experience;
     }> {}
 
-export const Tasks = React.forwardRef<HTMLDivElement, TasksProps>(function Tasks(props, ref) {
-  const { job, ...restProps } = props;
+export const Tasks: React.FC<TasksProps> = function Tasks(props) {
+  const { job, ref, ...restProps } = props;
 
   const { t } = useTranslation('resume', {
     keyPrefix: 'experiences.experience',
@@ -54,4 +55,4 @@ export const Tasks = React.forwardRef<HTMLDivElement, TasksProps>(function Tasks
       </Grid>
     </Stack>
   );
-});
+};

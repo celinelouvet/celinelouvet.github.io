@@ -17,30 +17,29 @@ const resumeLayouts = {
 export interface ResumeProps
   extends
     Omit<BoxProps, 'children'>,
+    React.RefAttributes<HTMLDivElement>,
     React.PropsWithChildren<{
       resume: Resume;
     }> {}
 
-export const ResumeLayout = React.forwardRef<HTMLDivElement, ResumeProps>(
-  function ResumeLayout(props, ref) {
-    const { resume, ...restProps } = props;
+export const ResumeLayout: React.FC<ResumeProps> = function ResumeLayout(props) {
+  const { resume, ref, ...restProps } = props;
 
-    const layout = useBreakpointValue({
-      base: 'belowMd',
-      md: 'betweenMdAndLg',
-      lg: 'aboveLg',
-    } as const);
+  const layout = useBreakpointValue({
+    base: 'belowMd',
+    md: 'betweenMdAndLg',
+    lg: 'aboveLg',
+  } as const);
 
-    if (!layout) {
-      return null;
-    }
+  if (!layout) {
+    return null;
+  }
 
-    const ResumeContent = resumeLayouts[layout];
+  const ResumeContent = resumeLayouts[layout];
 
-    return (
-      <Box ref={ref} {...restProps}>
-        <ResumeContent resume={resume} />
-      </Box>
-    );
-  },
-);
+  return (
+    <Box ref={ref} {...restProps}>
+      <ResumeContent resume={resume} />
+    </Box>
+  );
+};

@@ -12,21 +12,24 @@ type HeaderDrawerButtonVariantProps = RecipeVariantProps<typeof headerDrawerButt
 };
 
 export interface HeaderDrawerButtonProps
-  extends ButtonProps, React.PropsWithChildren<HeaderDrawerButtonVariantProps> {}
+  extends
+    ButtonProps,
+    React.RefAttributes<HTMLButtonElement>,
+    React.PropsWithChildren<HeaderDrawerButtonVariantProps> {}
 
-export const HeaderDrawerButton = React.forwardRef<HTMLButtonElement, HeaderDrawerButtonProps>(
-  function HeaderDrawerButton(props, ref) {
-    const { section, ...restProps } = props;
+export const HeaderDrawerButton: React.FC<HeaderDrawerButtonProps> = function HeaderDrawerButton(
+  props,
+) {
+  const { section, ref, ...restProps } = props;
 
-    const recipe = useRecipe({ recipe: headerDrawerButtonRecipe });
-    const styles = recipe(restProps);
+  const recipe = useRecipe({ recipe: headerDrawerButtonRecipe });
+  const styles = recipe(restProps);
 
-    const { t } = useTranslation('header', { keyPrefix: 'nav' });
+  const { t } = useTranslation('header', { keyPrefix: 'nav' });
 
-    return (
-      <Button asChild size="2xl" variant="plain" ref={ref} css={styles} {...restProps}>
-        <NavLink to={section.to}>{t(section.slug)}</NavLink>
-      </Button>
-    );
-  },
-);
+  return (
+    <Button asChild size="2xl" variant="plain" ref={ref} css={styles} {...restProps}>
+      <NavLink to={section.to}>{t(section.slug)}</NavLink>
+    </Button>
+  );
+};

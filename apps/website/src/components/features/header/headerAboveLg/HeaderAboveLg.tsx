@@ -10,25 +10,27 @@ import { sections } from '../sections';
 import type { Section } from '../sections';
 import { HeaderButton } from './headerButton';
 
-export const HeaderAboveLg = React.forwardRef<HTMLDivElement, BoxProps>(
-  function HeaderAboveLg(props, ref) {
-    return (
-      <Box ref={ref} {...props}>
-        <Flex bgGradient="brand" marginBottom="3" paddingBottom="1.5">
-          <HeaderContainer>
-            <ButtonGroup gap="4">
-              <For each={sections}>
-                {(section: Section) => <HeaderButton key={section.slug} section={section} />}
-              </For>
-            </ButtonGroup>
-          </HeaderContainer>
-        </Flex>
+interface HeaderAboveLgProps extends BoxProps, React.RefAttributes<HTMLDivElement> {}
 
-        <Flex alignItems="center" justifyContent="end" gap="2" paddingRight="6">
-          <LanguageMenu />
-          <ColorModeMenu />
-        </Flex>
-      </Box>
-    );
-  },
-);
+export const HeaderAboveLg: React.FC<HeaderAboveLgProps> = function HeaderAboveLg(props) {
+  const { ref, ...restProps } = props;
+
+  return (
+    <Box ref={ref} {...restProps}>
+      <Flex bgGradient="brand" marginBottom="3" paddingBottom="1.5">
+        <HeaderContainer>
+          <ButtonGroup gap="4">
+            <For each={sections}>
+              {(section: Section) => <HeaderButton key={section.slug} section={section} />}
+            </For>
+          </ButtonGroup>
+        </HeaderContainer>
+      </Flex>
+
+      <Flex alignItems="center" justifyContent="end" gap="2" paddingRight="6">
+        <LanguageMenu />
+        <ColorModeMenu />
+      </Flex>
+    </Box>
+  );
+};

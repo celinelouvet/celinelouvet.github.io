@@ -13,39 +13,41 @@ import { HeaderDrawer } from './headerDrawer';
 import { HeaderMenuTitle } from './headerMenuTitle';
 import { HeaderMenuTrigger } from './headerMenuTrigger';
 
-export const HeaderBelowLg = React.forwardRef<HTMLDivElement, BoxProps>(
-  function HeaderBelowLg(props, ref) {
-    const { pathname } = useLocation();
-    const { slug: activeSlug } = useActiveSection(pathname);
+interface HeaderBelowLgProps extends BoxProps, React.RefAttributes<HTMLDivElement> {}
 
-    const { open, onToggle } = useDisclosure();
-    const { firstname, lastname } = useResume();
+export const HeaderBelowLg: React.FC<HeaderBelowLgProps> = function HeaderBelowLg(props) {
+  const { ref, ...restProps } = props;
 
-    const fullname = `${firstname} ${lastname}`;
+  const { pathname } = useLocation();
+  const { slug: activeSlug } = useActiveSection(pathname);
 
-    return (
-      <Box ref={ref} {...props}>
-        <Flex backgroundGradient="brand" marginBottom="3" paddingBottom="1.5" paddingLeft="4">
-          <HeaderContainer justifyContent="space-between">
-            <HeaderMenuTitle slug={activeSlug} />
-            <HeaderMenuTrigger open={open} toggle={onToggle} />
-          </HeaderContainer>
-        </Flex>
+  const { open, onToggle } = useDisclosure();
+  const { firstname, lastname } = useResume();
 
-        <Flex
-          alignItems={{ base: 'stretch', sm: 'center' }}
-          justifyContent={{ base: 'center', sm: 'flex-end' }}
-          direction={{ base: 'column', sm: 'row' }}
-          gap="2"
-          paddingLeft="6"
-          paddingRight="6"
-        >
-          <LanguageMenu />
-          <ColorModeMenu />
-        </Flex>
+  const fullname = `${firstname} ${lastname}`;
 
-        <HeaderDrawer title={fullname} open={open} toggle={onToggle} />
-      </Box>
-    );
-  },
-);
+  return (
+    <Box ref={ref} {...restProps}>
+      <Flex backgroundGradient="brand" marginBottom="3" paddingBottom="1.5" paddingLeft="4">
+        <HeaderContainer justifyContent="space-between">
+          <HeaderMenuTitle slug={activeSlug} />
+          <HeaderMenuTrigger open={open} toggle={onToggle} />
+        </HeaderContainer>
+      </Flex>
+
+      <Flex
+        alignItems={{ base: 'stretch', sm: 'center' }}
+        justifyContent={{ base: 'center', sm: 'flex-end' }}
+        direction={{ base: 'column', sm: 'row' }}
+        gap="2"
+        paddingLeft="6"
+        paddingRight="6"
+      >
+        <LanguageMenu />
+        <ColorModeMenu />
+      </Flex>
+
+      <HeaderDrawer title={fullname} open={open} toggle={onToggle} />
+    </Box>
+  );
+};
