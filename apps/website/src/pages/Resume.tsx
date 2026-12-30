@@ -6,19 +6,19 @@ import { PageContainer } from 'src/components/core';
 import { Header, Resume as ResumeContent } from 'src/components/features';
 import { useResume } from 'src/hooks';
 
-type ResumePageProps = Omit<BoxProps, 'children'>;
+type ResumePageProps = Omit<BoxProps, 'children'> & React.RefAttributes<HTMLDivElement>;
 
-export const ResumePage = React.forwardRef<HTMLDivElement, ResumePageProps>(
-  function ResumePage(props, ref) {
-    const resume = useResume();
+export const ResumePage: React.FC<ResumePageProps> = function ResumePage(props) {
+  const { ref, ...restProps } = props;
 
-    return (
-      <Box ref={ref} {...props}>
-        <Header />
-        <PageContainer>
-          <ResumeContent resume={resume} />
-        </PageContainer>
-      </Box>
-    );
-  },
-);
+  const resume = useResume();
+
+  return (
+    <Box ref={ref} {...restProps}>
+      <Header />
+      <PageContainer>
+        <ResumeContent resume={resume} />
+      </PageContainer>
+    </Box>
+  );
+};
