@@ -34,11 +34,12 @@ type SurveyResultsBreakdownVariantProps = RecipeVariantProps<
 export interface SurveyResultsBreakdownProps
   extends
     Omit<StackProps, 'question' | 'results'>,
+    React.RefAttributes<HTMLDivElement>,
     React.PropsWithChildren<SurveyResultsBreakdownVariantProps> {}
 
-export const SurveyResultsBreakdown = React.forwardRef<HTMLDivElement, SurveyResultsBreakdownProps>(
-  function SurveyResultsBreakdown(props, ref) {
-    const { question, results, ...restProps } = props;
+export const SurveyResultsBreakdown: React.FC<SurveyResultsBreakdownProps> =
+  function SurveyResultsBreakdown(props) {
+    const { question, results, ref, ...restProps } = props;
 
     const { total, data } = useQuestionResults(question, results);
 
@@ -64,5 +65,4 @@ export const SurveyResultsBreakdown = React.forwardRef<HTMLDivElement, SurveyRes
           : null}
       </Grid>
     );
-  },
-);
+  };

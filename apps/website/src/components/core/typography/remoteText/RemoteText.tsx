@@ -12,27 +12,28 @@ type RemoteTextVariantProps = RecipeVariantProps<typeof remoteTextRecipe> & {
 };
 
 export interface RemoteTextProps
-  extends Omit<TextProps, 'children'>, React.PropsWithChildren<RemoteTextVariantProps> {}
+  extends
+    Omit<TextProps, 'children'>,
+    React.RefAttributes<HTMLSpanElement>,
+    React.PropsWithChildren<RemoteTextVariantProps> {}
 
-export const RemoteText = React.forwardRef<HTMLSpanElement, RemoteTextProps>(
-  function RemoteText(props, ref) {
-    const { remote, ...restProps } = props;
+export const RemoteText: React.FC<RemoteTextProps> = function RemoteText(props) {
+  const { remote, ref, ...restProps } = props;
 
-    const { t } = useTranslation('common', { keyPrefix: 'remoteType' });
-    const recipe = useRecipe({ recipe: remoteTextRecipe });
-    const styles = recipe(restProps);
+  const { t } = useTranslation('common', { keyPrefix: 'remoteType' });
+  const recipe = useRecipe({ recipe: remoteTextRecipe });
+  const styles = recipe(restProps);
 
-    if (!remote || remote === 'NONE') {
-      return null;
-    }
+  if (!remote || remote === 'NONE') {
+    return null;
+  }
 
-    return (
-      <chakra.span css={styles} {...restProps} ref={ref}>
-        <Box display={{ base: 'none', md: 'inline', _print: 'inline' }}>
-          <chakra.span marginRight="2">—</chakra.span>
-        </Box>
-        <chakra.span>{t(remote)}</chakra.span>
-      </chakra.span>
-    );
-  },
-);
+  return (
+    <chakra.span css={styles} {...restProps} ref={ref}>
+      <Box display={{ base: 'none', md: 'inline', _print: 'inline' }}>
+        <chakra.span marginRight="2">—</chakra.span>
+      </Box>
+      <chakra.span>{t(remote)}</chakra.span>
+    </chakra.span>
+  );
+};

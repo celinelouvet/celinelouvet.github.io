@@ -12,11 +12,14 @@ type SurveyPollTextQuestionVariantProps = SlotRecipeProps<'surveyPollTextQuestio
 };
 
 export interface SurveyPollTextQuestionProps
-  extends BoxProps, React.PropsWithChildren<SurveyPollTextQuestionVariantProps> {}
+  extends
+    BoxProps,
+    React.RefAttributes<HTMLDivElement>,
+    React.PropsWithChildren<SurveyPollTextQuestionVariantProps> {}
 
-export const SurveyPollTextQuestion = React.forwardRef<HTMLDivElement, SurveyPollTextQuestionProps>(
-  function SurveyPollTextQuestion(props, ref) {
-    const { question, onAnswer, ...restProps } = props;
+export const SurveyPollTextQuestion: React.FC<SurveyPollTextQuestionProps> =
+  function SurveyPollTextQuestion(props) {
+    const { question, onAnswer, ref, ...restProps } = props;
 
     const recipe = useSlotRecipe({ key: 'surveyPollTextQuestion' });
     const styles = recipe(restProps);
@@ -51,5 +54,4 @@ export const SurveyPollTextQuestion = React.forwardRef<HTMLDivElement, SurveyPol
         </Card.Body>
       </Card.Root>
     );
-  },
-);
+  };

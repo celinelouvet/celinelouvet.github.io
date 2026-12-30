@@ -7,10 +7,14 @@ type QuoteVariantProps = SlotRecipeProps<'quote'> & {
   title?: string;
 };
 
-export interface QuoteProps extends Alert.RootProps, React.PropsWithChildren<QuoteVariantProps> {}
+export interface QuoteProps
+  extends
+    Alert.RootProps,
+    React.RefAttributes<HTMLDivElement>,
+    React.PropsWithChildren<QuoteVariantProps> {}
 
-export const Quote = React.forwardRef<HTMLDivElement, QuoteProps>(function Quote(props, ref) {
-  const { title, children, ...restProps } = props;
+export const Quote: React.FC<QuoteProps> = function Quote(props) {
+  const { title, children, ref, ...restProps } = props;
 
   const recipe = useSlotRecipe({ key: 'quote' });
   const styles = recipe(restProps);
@@ -24,4 +28,4 @@ export const Quote = React.forwardRef<HTMLDivElement, QuoteProps>(function Quote
       </Stack>
     </Alert.Root>
   );
-});
+};

@@ -19,42 +19,43 @@ type DateFormatterVariantProps = RecipeVariantProps & {
 };
 
 export interface DateFormatterProps
-  extends Omit<TextProps, 'children'>, React.PropsWithChildren<DateFormatterVariantProps> {}
+  extends
+    Omit<TextProps, 'children'>,
+    React.RefAttributes<HTMLSpanElement>,
+    React.PropsWithChildren<DateFormatterVariantProps> {}
 
-export const DateFormatter = React.forwardRef<HTMLSpanElement, DateFormatterProps>(
-  function DateFormatter(props, ref) {
-    const { type, ...restProps } = props;
+export const DateFormatter: React.FC<DateFormatterProps> = function DateFormatter(props) {
+  const { type, ref, ...restProps } = props;
 
-    const recipe = useRecipe({ recipe: dateFormatterRecipe });
-    const styles = recipe(restProps);
+  const recipe = useRecipe({ recipe: dateFormatterRecipe });
+  const styles = recipe(restProps);
 
-    if (type === 'date') {
-      return (
-        <chakra.span css={styles} {...restProps} ref={ref}>
-          <DateText {...restProps} />
-        </chakra.span>
-      );
-    }
+  if (type === 'date') {
+    return (
+      <chakra.span css={styles} {...restProps} ref={ref}>
+        <DateText {...restProps} />
+      </chakra.span>
+    );
+  }
 
-    if (type === 'period') {
-      return (
-        <chakra.span css={styles} {...restProps} ref={ref}>
-          <PeriodText {...restProps} />
-        </chakra.span>
-      );
-    }
+  if (type === 'period') {
+    return (
+      <chakra.span css={styles} {...restProps} ref={ref}>
+        <PeriodText {...restProps} />
+      </chakra.span>
+    );
+  }
 
-    if (type === 'duration') {
-      return (
-        <chakra.span css={styles} {...restProps} ref={ref}>
-          <DurationText {...restProps} />
-        </chakra.span>
-      );
-    }
+  if (type === 'duration') {
+    return (
+      <chakra.span css={styles} {...restProps} ref={ref}>
+        <DurationText {...restProps} />
+      </chakra.span>
+    );
+  }
 
-    return null;
-  },
-);
+  return null;
+};
 
 const DateText: React.FC<{ when?: string; dateFormat?: string }> = ({ when, dateFormat }) => {
   if (!when || !dateFormat) {

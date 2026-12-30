@@ -18,11 +18,12 @@ type SurveyQuestionResultsVariantProps = SlotRecipeProps<'surveyQuestionResults'
 export interface SurveyQuestionResultsProps
   extends
     Omit<Card.RootProps, 'question' | 'results'>,
+    React.RefAttributes<HTMLDivElement>,
     React.PropsWithChildren<SurveyQuestionResultsVariantProps> {}
 
-export const SurveyQuestionResults = React.forwardRef<HTMLDivElement, SurveyQuestionResultsProps>(
-  function SurveyQuestionResults(props, ref) {
-    const { question, results, ...restProps } = props;
+export const SurveyQuestionResults: React.FC<SurveyQuestionResultsProps> =
+  function SurveyQuestionResults(props) {
+    const { question, results, ref, ...restProps } = props;
 
     const recipe = useSlotRecipe({ key: 'surveyQuestionResults' });
     const styles = recipe(restProps);
@@ -63,5 +64,4 @@ export const SurveyQuestionResults = React.forwardRef<HTMLDivElement, SurveyQues
         </Card.Body>
       </Card.Root>
     );
-  },
-);
+  };

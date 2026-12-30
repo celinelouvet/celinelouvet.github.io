@@ -8,23 +8,24 @@ type ThumbsUpVariantProps = SlotRecipeProps<'thumbsUp'> & {
 };
 
 export interface ThumbsUpProps
-  extends Alert.RootProps, React.PropsWithChildren<ThumbsUpVariantProps> {}
+  extends
+    Alert.RootProps,
+    React.RefAttributes<HTMLDivElement>,
+    React.PropsWithChildren<ThumbsUpVariantProps> {}
 
-export const ThumbsUp = React.forwardRef<HTMLDivElement, ThumbsUpProps>(
-  function ThumbsUp(props, ref) {
-    const { title, children, ...restProps } = props;
+export const ThumbsUp: React.FC<ThumbsUpProps> = function ThumbsUp(props) {
+  const { title, children, ref, ...restProps } = props;
 
-    const recipe = useSlotRecipe({ key: 'thumbsUp' });
-    const styles = recipe(restProps);
+  const recipe = useSlotRecipe({ key: 'thumbsUp' });
+  const styles = recipe(restProps);
 
-    return (
-      <Alert.Root status="success" css={styles.root} ref={ref} {...restProps}>
-        <Alert.Indicator css={styles.indicator} as={FaThumbsUp} />
-        <Stack width="100%" height="100%">
-          {title ? <Alert.Title css={styles.title}>{title}</Alert.Title> : null}
-          <Alert.Description css={styles.description}>{children}</Alert.Description>
-        </Stack>
-      </Alert.Root>
-    );
-  },
-);
+  return (
+    <Alert.Root status="success" css={styles.root} ref={ref} {...restProps}>
+      <Alert.Indicator css={styles.indicator} as={FaThumbsUp} />
+      <Stack width="100%" height="100%">
+        {title ? <Alert.Title css={styles.title}>{title}</Alert.Title> : null}
+        <Alert.Description css={styles.description}>{children}</Alert.Description>
+      </Stack>
+    </Alert.Root>
+  );
+};

@@ -8,17 +8,20 @@ import { closeButtonRecipe } from './CloseButton.recipe';
 type CloseButtonVariantProps = RecipeVariantProps<typeof closeButtonRecipe>;
 
 export interface CloseButtonProps
-  extends Omit<IconButtonProps, 'children'>, React.PropsWithChildren<CloseButtonVariantProps> {}
+  extends
+    Omit<IconButtonProps, 'children'>,
+    React.RefAttributes<HTMLButtonElement>,
+    React.PropsWithChildren<CloseButtonVariantProps> {}
 
-export const CloseButton = React.forwardRef<HTMLButtonElement, CloseButtonProps>(
-  function CloseButton(props, ref) {
-    const recipe = useRecipe({ recipe: closeButtonRecipe });
-    const styles = recipe(props);
+export const CloseButton: React.FC<CloseButtonProps> = function CloseButton(props) {
+  const { ref, ...restProps } = props;
 
-    return (
-      <IconButton variant="ghost" aria-label="Close" ref={ref} css={styles} {...props}>
-        <BsXLg />
-      </IconButton>
-    );
-  },
-);
+  const recipe = useRecipe({ recipe: closeButtonRecipe });
+  const styles = recipe(restProps);
+
+  return (
+    <IconButton variant="ghost" aria-label="Close" ref={ref} css={styles} {...restProps}>
+      <BsXLg />
+    </IconButton>
+  );
+};

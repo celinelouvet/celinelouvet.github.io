@@ -11,26 +11,27 @@ type TimeTextVariantProps = RecipeVariantProps<typeof timeTextRecipe> & {
 };
 
 export interface TimeTextProps
-  extends Omit<TextProps, 'children'>, React.PropsWithChildren<TimeTextVariantProps> {}
+  extends
+    Omit<TextProps, 'children'>,
+    React.RefAttributes<HTMLSpanElement>,
+    React.PropsWithChildren<TimeTextVariantProps> {}
 
-export const TimeText = React.forwardRef<HTMLSpanElement, TimeTextProps>(
-  function TimeText(props, ref) {
-    const { hours, minutes = 0, seconds = 0, ...restProps } = props;
+export const TimeText: React.FC<TimeTextProps> = function TimeText(props) {
+  const { hours, minutes = 0, seconds = 0, ref, ...restProps } = props;
 
-    const recipe = useRecipe({ recipe: timeTextRecipe });
-    const styles = recipe();
+  const recipe = useRecipe({ recipe: timeTextRecipe });
+  const styles = recipe();
 
-    const pad = (value?: number) => (value !== undefined ? value.toString().padStart(2, '0') : '');
+  const pad = (value?: number) => (value !== undefined ? value.toString().padStart(2, '0') : '');
 
-    const text = [hours, minutes, seconds]
-      .filter((value) => value !== undefined)
-      .map((value) => pad(value))
-      .join(':');
+  const text = [hours, minutes, seconds]
+    .filter((value) => value !== undefined)
+    .map((value) => pad(value))
+    .join(':');
 
-    return (
-      <chakra.span css={styles} {...restProps} ref={ref}>
-        {text}
-      </chakra.span>
-    );
-  },
-);
+  return (
+    <chakra.span css={styles} {...restProps} ref={ref}>
+      {text}
+    </chakra.span>
+  );
+};
