@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import type { WindowSize } from './types';
 
-export const useWindowSize = (ref: React.ForwardedRef<HTMLDivElement>): WindowSize => {
+export function useWindowSize(): WindowSize {
   const [size, setSize] = React.useState({ width: 0, height: 0, ratio: 0 });
 
   React.useEffect(() => {
@@ -23,7 +23,7 @@ export const useWindowSize = (ref: React.ForwardedRef<HTMLDivElement>): WindowSi
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('orientationchange', handleResize);
     };
-  }, [ref]);
+  }, []);
 
   return size;
-};
+}

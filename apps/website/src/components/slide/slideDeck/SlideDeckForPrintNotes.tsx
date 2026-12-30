@@ -7,13 +7,14 @@ import { useSlideSize, useWindowSize } from './hooks';
 import type { PrintNotes } from './types';
 
 export type SlideDeckForPrintNotesProps = Omit<BoxProps, 'children'> &
+  React.RefAttributes<HTMLDivElement> &
   React.PropsWithChildren<PrintNotes>;
 
-export const SlideDeckForPrintNotes = React.forwardRef<HTMLDivElement, SlideDeckForPrintNotesProps>(
-  function SlideDeckForPrintNotes(props, ref) {
-    const { slides, ...restProps } = props;
+export const SlideDeckForPrintNotes: React.FC<SlideDeckForPrintNotesProps> =
+  function SlideDeckForPrintNotes(props) {
+    const { slides, ref, ...restProps } = props;
 
-    const windowSize = useWindowSize(ref);
+    const windowSize = useWindowSize();
     const contentProps = useSlideSize(windowSize);
 
     return (
@@ -33,13 +34,12 @@ export const SlideDeckForPrintNotes = React.forwardRef<HTMLDivElement, SlideDeck
         })}
       </>
     );
-  },
-);
+  };
 
-type SlideProps = React.PropsWithChildren<{ slide: Slide }>;
+type SlideProps = React.RefAttributes<HTMLDivElement> & React.PropsWithChildren<{ slide: Slide }>;
 
-export const Content = React.forwardRef<HTMLDivElement, SlideProps>(function Content(props, ref) {
-  const { slide, ...restProps } = props;
+export const Content: React.FC<SlideProps> = function Content(props) {
+  const { slide, ref, ...restProps } = props;
   const { content, note } = slide;
 
   const slideBorder = {
@@ -79,4 +79,4 @@ export const Content = React.forwardRef<HTMLDivElement, SlideProps>(function Con
       </Box>
     </Grid>
   );
-});
+};

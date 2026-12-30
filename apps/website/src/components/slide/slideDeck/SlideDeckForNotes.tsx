@@ -76,50 +76,52 @@ const Slide: React.FC<SlideProps> = ({ slides, position, preview = false }) => {
   );
 };
 
-export type SlideDeckForNotesProps = Omit<BoxProps, 'children'> & React.PropsWithChildren<Notes>;
+export type SlideDeckForNotesProps = Omit<BoxProps, 'children'> &
+  React.RefAttributes<HTMLDivElement> &
+  React.PropsWithChildren<Notes>;
 
-export const SlideDeckForNotes = React.forwardRef<HTMLDivElement, SlideDeckForNotesProps>(
-  function SlideDeckForNotes(props, ref) {
-    const { slides, messageRoot, ...restProps } = props;
+export const SlideDeckForNotes: React.FC<SlideDeckForNotesProps> = function SlideDeckForNotes(
+  props,
+) {
+  const { slides, messageRoot, ref, ...restProps } = props;
 
-    const currentPosition = useCurrentPosition(messageRoot, slides.length);
+  const currentPosition = useCurrentPosition(messageRoot, slides.length);
 
-    return (
-      <Box
-        width="100%"
+  return (
+    <Box
+      width="100%"
+      height="100%"
+      color="brand.100"
+      display="flex"
+      overflow="hidden"
+      {...restProps}
+      ref={ref}
+    >
+      <Stack
+        backgroundColor="brand.800"
         height="100%"
-        color="brand.100"
-        display="flex"
-        overflow="hidden"
-        {...restProps}
-        ref={ref}
+        width="50%"
+        paddingX="4"
+        alignItems="center"
+        gap="brand.100"
       >
-        <Stack
-          backgroundColor="brand.800"
-          height="100%"
-          width="50%"
-          paddingX="4"
-          alignItems="center"
-          gap="brand.100"
-        >
-          <Box>
-            <SlideTimer />
-          </Box>
-          <Box width="100%">
-            <Center width="100%">
-              <Slide slides={slides} position={currentPosition} />
-            </Center>
-          </Box>
-          <Flex width="100%" justifyContent="flex-end" wrap="wrap">
-            <Box>
-              <Slide slides={slides} position={currentPosition + 1} preview />
-            </Box>
-          </Flex>
-        </Stack>
-        <Box flex="1" height="100%">
-          <Note slides={slides} position={currentPosition} />
+        <Box>
+          <SlideTimer />
         </Box>
+        <Box width="100%">
+          <Center width="100%">
+            <Slide slides={slides} position={currentPosition} />
+          </Center>
+        </Box>
+        <Flex width="100%" justifyContent="flex-end" wrap="wrap">
+          <Box>
+            <Slide slides={slides} position={currentPosition + 1} preview />
+          </Box>
+        </Flex>
+      </Stack>
+      <Box flex="1" height="100%">
+        <Note slides={slides} position={currentPosition} />
       </Box>
-    );
-  },
-);
+    </Box>
+  );
+};
