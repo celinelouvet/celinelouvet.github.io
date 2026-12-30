@@ -29,28 +29,28 @@ those components.
 ### Bad
 
 ```typescript
-export type Workshop = {
+export interface Workshop {
   topic: string;
   date: string;
-};
+}
 ```
 
 ### Good
 
 ```typescript
 // apps/website/src/data/models.ts
-export type Convention = {
+export interface Convention {
   name: string;
   language: string;
   start: string;
   end?: string;
   // …
-};
+}
 
-export type Period = {
+export interface Period {
   from: string;
   to?: string;
-};
+}
 ```
 
 ## Enforcement
@@ -64,7 +64,7 @@ export type Period = {
 When reviewing a PR that touches files matching `apps/website/src/data/**/*.ts`, check for:
 
 - [ ] A new date field named other than `from` / `to`, `start` / `end` or `when` (`date`, `startDate`, `begin`)
-- [ ] A date range declared with its own fields instead of intersecting `Period`
+- [ ] A date range declared with its own fields instead of extending `Period`
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 

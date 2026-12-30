@@ -41,13 +41,13 @@ describe('type-checked rules', () => {
     assert.ok(hasError(messages, 'typescript(array-type)'), JSON.stringify(messages));
   });
 
-  test('type alias for an object is not flagged yet', async () => {
+  test('type alias for an object errors', async () => {
     const messages = await lintFixture(
       'src/components/features/__fx__/fx.ts',
       'export type X = { a: string };\n',
     );
     assert.ok(
-      !messages.some((m) => m.ruleId === 'typescript(consistent-type-definitions)'),
+      hasError(messages, 'typescript(consistent-type-definitions)'),
       JSON.stringify(messages),
     );
   });

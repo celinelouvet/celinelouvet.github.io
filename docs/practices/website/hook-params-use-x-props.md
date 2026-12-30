@@ -15,7 +15,7 @@ paths:
 
 ## Rule
 
-When a hook takes an object parameter, type it with a local `type UseXProps = {...}`.
+When a hook takes an object parameter, type it with a local `interface UseXProps {...}`.
 
 ## Rationale
 
@@ -27,20 +27,20 @@ The name ties the type to its hook the same way `XProps` ties props to a compone
 
 ```typescript
 // apps/website/src/hooks/useGroupByConventions.hook.ts
-type HookType = {
+interface HookType {
   conventions: Map<string, Convention>;
   talks: Talk[];
   talkSubjects: Map<string, TalkSubject>;
-};
+}
 ```
 
 ### Good
 
 ```typescript
 // apps/website/src/components/features/header/languageMenu/useLanguage.hook.ts
-type UseLanguageProps = {
+interface UseLanguageProps {
   onChange: (newValue: string, oldValue: string) => void;
-};
+}
 
 export function useLanguage({ onChange }: UseLanguageProps) {
 ```
@@ -63,6 +63,7 @@ Flag any violations with a reference to this practice and a suggestion for how t
 
 ## Stage History
 
-| Stage    | Date       | Notes               |
-| -------- | ---------- | ------------------- |
-| Standard | 2026-12-22 | Extracted from code |
+| Stage    | Date       | Notes                                                  |
+| -------- | ---------- | ------------------------------------------------------ |
+| Standard | 2026-12-22 | Extracted from code                                    |
+| Standard | 2026-12-30 | `interface`, not `type` (`interface-for-object-types`) |
