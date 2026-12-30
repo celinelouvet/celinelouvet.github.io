@@ -16,8 +16,8 @@ paths:
 
 ## Rule
 
-Export with `export const` / `export function`, never `export default`, except in `App.tsx`, the i18n
-config, data files, locale indexes, slide files, the Storybook `meta` and oxlint plugins (`*.plugin.ts`).
+Export with `export const` / `export function`, never `export default`, except in `App.tsx`, data files,
+locale indexes, slide files, the Storybook `meta` and oxlint plugins (`*.plugin.ts`).
 
 ## Rationale
 
@@ -49,7 +49,7 @@ export const Home: React.FC<HomeProps> = function Home({ resume }) {
 
 ### Automated
 
-- Linter rule: `import/no-default-export` (error), in `packages/config-oxlint/src/practices.config.ts`, off for config files, Storybook, slide decks, `src/data`, `src/locales`, `App.tsx`, `lib/i18n/config.ts` and `*.plugin.ts`. The lint-on-edit hook (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
+- Linter rule: `import/no-default-export` (error), in `packages/config-oxlint/src/practices.config.ts`, off for config files, Storybook, slide decks, `src/data`, `src/locales`, `App.tsx` and `*.plugin.ts`. The lint-on-edit hook (`.claude/hooks/lint-edited-file.sh`) reports it to Claude after each edit.
 
 ### AI Review Instructions
 
@@ -57,7 +57,7 @@ When reviewing a PR that touches files matching `apps/website/src/**/*.ts` or
 `apps/website/src/**/*.tsx`, check for:
 
 - [ ] `export default` in a component, hook, util or barrel
-- [ ] Do not flag `App.tsx`, `lib/i18n/config.ts`, data files, locale `index.ts` files, slide files,
+- [ ] Do not flag `App.tsx`, data files, locale `index.ts` files, slide files,
       oxlint plugins or `export default meta` in stories
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.

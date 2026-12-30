@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const ChoiceValueSchema = z.enum(['yes', 'no']);
+import { ChoiceValueSchema } from './ChoiceValue';
 
 const NextSchema = z.union([z.literal('submit'), z.string()]);
 
@@ -56,7 +56,6 @@ const SurveyPollSchema = z.object({
   surveys: z.array(SurveyByConventionSchema),
 });
 
-export type ChoiceValue = z.infer<typeof ChoiceValueSchema>;
 export type SurveyPollChoice = z.infer<typeof SurveyPollChoiceSchema>;
 export type SurveyPollChoiceQuestion = z.infer<typeof SurveyPollChoiceQuestionSchema>;
 export type SurveyPollTextQuestion = z.infer<typeof SurveyPollTextQuestionSchema>;

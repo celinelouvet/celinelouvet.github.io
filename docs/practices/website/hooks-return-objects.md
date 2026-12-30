@@ -55,7 +55,7 @@ export function useLanguage({ onChange }: UseLanguageProps) {
 When reviewing a PR that touches files matching `apps/website/src/**/*.hook.ts`, check for:
 
 - [ ] A new hook returning a bare value or an array tuple
-- [ ] Do not flag untouched older hooks (`useResume`, `useHeadingSize`)
+- [ ] Do not flag untouched older hooks (`useResume`)
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 

@@ -6,9 +6,9 @@ import { PageContainer } from 'src/components/core';
 import { Header, Resume as ResumeContent } from 'src/components/features';
 import { useResume } from 'src/hooks';
 
-export type ResumePageProps = Omit<BoxProps, 'children'>;
+type ResumePageProps = Omit<BoxProps, 'children'>;
 
-export const ResumePage = React.forwardRef<HTMLDivElement, BoxProps>(
+export const ResumePage = React.forwardRef<HTMLDivElement, ResumePageProps>(
   function ResumePage(props, ref) {
     const resume = useResume();
 

@@ -22,8 +22,6 @@ export const colorMode = {
   dark: 'dark',
 } as const;
 
-export type ColorMode = keyof typeof colorMode;
-
 const WithColorMode = z.object({
   colormode: z.enum([colorMode.light, colorMode.dark]).default(colorMode.light),
 });

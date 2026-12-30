@@ -16,6 +16,7 @@ Prefix every command with `nvm use` (Node 26, see `.nvmrc`).
 - `nvm use && pnpm run typecheck` — `tsc --noEmit` everywhere
 - `nvm use && pnpm run lint` / `pnpm run lint:fix` — oxlint everywhere (type-aware)
 - `nvm use && pnpm run format` / `pnpm run format:check` — oxfmt everywhere (writes / checks)
+- `nvm use && pnpm run knip` — unused files, exports and dependencies (knip)
 - `nvm use && pnpm run test` — Vitest in apps and packages, `node --test` in tools; the API tests start GCP's Datastore emulator with Testcontainers (Docker, or podman with `DOCKER_HOST=unix://$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}')` and `TESTCONTAINERS_RYUK_DISABLED=true`); the optional `datastore-dsui` compose service is a data viewer whose emulator they reuse with `DATASTORE_EMULATOR_HOST=localhost:8081`
 - `nvm use && pnpm run storybook` — Storybook on port 6006
 - `nvm use && pnpm run slides -- <talkSubjectId>` — print a slide deck to PDF in `_generated/`
@@ -25,12 +26,12 @@ After each edit, a Claude Code hook lints the file and reports problems: fix err
 
 Run `pnpm run format` before committing: CI fails on unformatted files.
 
-CI runs build, typecheck, lint, the website and API tests and a format check. oxlint, oxfmt and TypeScript already enforce import order, type-only imports, quotes, strictness and promise handling: don't restate or fight them.
+CI runs build, typecheck, lint, knip, the website and API tests and a format check. oxlint, oxfmt and TypeScript already enforce import order, type-only imports, quotes, strictness and promise handling: don't restate or fight them.
 
 ## Always
 
 - Follow the existing patterns; when old and new code differ, copy the newest (e.g. the `permissionsMysteries` deck).
-- Named exports only; default exports only in `App.tsx`, the i18n config, data files, locale indexes, slide files, Storybook `meta` and oxlint plugins.
+- Named exports only; default exports only in `App.tsx`, data files, locale indexes, slide files, Storybook `meta` and oxlint plugins.
 - Import across modules with the `src/...` alias (website); `./` within a module; avoid `../`.
 - Pin exact dependency versions (no `^`/`~`).
 - Validate untrusted data with the `asX` zod helpers from `@repo/models`.

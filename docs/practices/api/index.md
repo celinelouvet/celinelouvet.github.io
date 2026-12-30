@@ -20,4 +20,4 @@ Read the practices relevant to your change.
 | [datastore-entity-versioning](datastore-entity-versioning.md)                   | Entities have `id`, `timestamp`, `version: process.env.VERSION_NAME`; queries filter by `version`                  |
 | [validate-with-shared-zod-models](validate-with-shared-zod-models.md)           | Validate untrusted data with `asX(data: unknown)` helpers from `@repo/models`; no local schemas or `in` checks     |
 | [infer-types-from-zod-schemas](infer-types-from-zod-schemas.md)                 | Derive types with `z.infer<typeof xSchema>`; never duplicate a schema by hand                                      |
-| [models-barrel-reexport](models-barrel-reexport.md)                             | Re-export everything from `packages/models/src/index.ts`, `export type *` for type-only files                      |
+| [models-barrel-reexport](models-barrel-reexport.md)                             | Re-export from `packages/models/src/index.ts` what consumers use; `export type *` when they need only types        |

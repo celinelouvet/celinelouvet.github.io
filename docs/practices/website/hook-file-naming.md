@@ -42,7 +42,6 @@ surveyResults/
 // apps/website/src/hooks/index.ts
 export { useApi } from './useApi.hook';
 export { useGroupByConventions } from './useGroupByConventions.hook';
-export { useHeadingSize } from './useHeadingSize.hook';
 export { useLogger } from './useLogger.hook';
 // …
 ```
