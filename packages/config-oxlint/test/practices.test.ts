@@ -216,6 +216,40 @@ describe('website practices (warnings)', () => {
     ));
 });
 
+describe('ref as a prop', () => {
+  const SHAPE_DOC = 'website/core-component-shape.md';
+  const CORE = 'src/components/core/__fx__/Fx.tsx';
+  const FORWARD_REF =
+    "import * as React from 'react';\nexport const Fx = React.forwardRef<HTMLDivElement, object>(function Fx(props, ref) {\n  return <div ref={ref} {...props} />;\n});\n";
+  const errorsFor = (messages: Message[]) =>
+    messages.filter((m) => m.severity === 'error' && m.message.includes(SHAPE_DOC));
+
+  test('reports React.forwardRef in a component', async () => {
+    const messages = await lintFixture(CORE, FORWARD_REF);
+    assert.ok(errorsFor(messages).length > 0, JSON.stringify(messages));
+  });
+
+  test('warns on a named forwardRef import', () =>
+    expectWarning(
+      CORE,
+      "import { forwardRef } from 'react';\nexport const fx = forwardRef;\n",
+      'website/react-namespace-import.md',
+    ));
+
+  test('accepts forwardRef in a vendored Chakra snippet', async () => {
+    const messages = await lintFixture(UI, FORWARD_REF);
+    assert.equal(errorsFor(messages).length, 0, JSON.stringify(messages));
+  });
+
+  test('accepts ref as a prop', async () => {
+    const messages = await lintFixture(
+      CORE,
+      "import * as React from 'react';\nexport const Fx: React.FC<React.RefAttributes<HTMLDivElement>> = function Fx(props) {\n  const { ref, ...restProps } = props;\n  return <div ref={ref} {...restProps} />;\n};\n",
+    );
+    assert.equal(errorsFor(messages).length, 0, JSON.stringify(messages));
+  });
+});
+
 describe('type-only imports', () => {
   const SPECIFIER_STYLE = 'import(consistent-type-specifier-style)';
   const hasError = (messages: Message[], ruleId: string) =>
