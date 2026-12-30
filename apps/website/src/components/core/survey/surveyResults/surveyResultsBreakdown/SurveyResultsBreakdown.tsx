@@ -4,7 +4,7 @@ import type { SurveyPollChoiceQuestion } from '@repo/models';
 import * as React from 'react';
 import { BsArrowRight } from 'react-icons/bs';
 
-import { useQuestionResults } from '../useQuestionResults';
+import { useQuestionResults } from '../useQuestionResults.hook';
 import { surveyResultsBreakdownRecipe } from './SurveyResultsBreakdown.recipe';
 
 type VoteResult = {

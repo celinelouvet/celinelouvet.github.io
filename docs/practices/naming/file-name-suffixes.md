@@ -22,7 +22,7 @@ Mark a file's role with its suffix: `.recipe.ts`, `.slot-recipe.ts`, `.override.
 
 ## Rationale
 
-Suffixes let tooling and readers find every recipe, story, hook or fixture by glob. Most files follow them; the few exceptions (`.recipe.tsx` headings, `useQuestionResults.ts`) are the odd ones out.
+Suffixes let tooling and readers find every recipe, story, hook or fixture by glob. Most files follow them; the few exceptions (`.recipe.tsx` headings) are the odd ones out.
 
 ## Examples
 
@@ -31,7 +31,6 @@ Suffixes let tooling and readers find every recipe, story, hook or fixture by gl
 ```text
 # from the repo (older exceptions)
 apps/website/src/components/core/typography/headings/h2Heading/H2Heading.recipe.tsx
-apps/website/src/components/core/survey/surveyResults/useQuestionResults.ts
 ```
 
 ### Good
@@ -58,7 +57,7 @@ When reviewing a PR that touches files matching `apps/**/*.ts` or `apps/**/*.tsx
 
 - [ ] A new recipe, slot recipe, override, story, hook, config, fixtures or lazy-loaded slide visual file without its suffix
 - [ ] A new recipe file ending in `.recipe.tsx` instead of `.recipe.ts`
-- [ ] Do not flag the existing `.recipe.tsx` headings, `TimeText.recipe.tsx` or `useQuestionResults.ts` unless the PR touches them
+- [ ] Do not flag the existing `.recipe.tsx` headings, or `TimeText.recipe.tsx` unless the PR touches them
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 

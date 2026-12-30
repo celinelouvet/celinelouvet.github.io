@@ -23,14 +23,14 @@ exported from its `index.ts`.
 ## Rationale
 
 The `.hook.ts` suffix marks hooks the same way `.recipe.ts` and `.stories.tsx` mark other file kinds;
-only `useQuestionResults.ts` lacks it.
+`useQuestionResults.ts` was the last hook without it.
 
 ## Examples
 
 ### Bad
 
 ```text
-# apps/website/src/components/core/survey/surveyResults
+# apps/website/src/components/core/survey/surveyResults, before 2026-12-29
 surveyResults/
 ├── useColorModeToken.hook.ts
 └── useQuestionResults.ts

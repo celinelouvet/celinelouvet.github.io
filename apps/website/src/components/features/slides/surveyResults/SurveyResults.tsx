@@ -4,8 +4,7 @@ import type * as React from 'react';
 import { useSurveyResults } from 'src/components/features/talkSurvey';
 import { SlideDeck, SlideNote, ViewTypes } from 'src/components/slide';
 
-import { Error, Loader, NoSurveyFound } from './components';
-import { SurveyResultsChoice } from './components/SurveyResultsChoice';
+import { Error, Loader, NoSurveyFound, SurveyResultsChoice } from './components';
 
 type SurveyResultsProps = {
   talkSubjectId?: string;

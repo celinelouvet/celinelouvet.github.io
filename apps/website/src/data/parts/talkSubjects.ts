@@ -1,5 +1,6 @@
+import { highwayToFailSurveyFr } from 'src/data/talks/highwayToFail';
+
 import type { TalkSubject } from '../models';
-import { survey as highwayToFailSurveyFr } from '../talks/highwayToFail/survey.fr';
 
 export const talkSubjects_fr = new Map<string, TalkSubject>([
   ['gcp_datastore_search', { topic: 'Google Datastore & Search API', availableForCfp: false }],

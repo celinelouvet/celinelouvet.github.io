@@ -3,7 +3,7 @@ import type { SurveyPollChoiceQuestion } from '@repo/models';
 import type * as React from 'react';
 import { PieChart } from 'react-minimal-pie-chart';
 
-import { useQuestionResults } from 'src/components/core/survey/surveyResults/useQuestionResults';
+import { useQuestionResults } from 'src/components/core';
 
 type SurveyResultsPieProps = {
   question: SurveyPollChoiceQuestion;

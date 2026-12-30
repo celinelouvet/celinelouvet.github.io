@@ -5,7 +5,7 @@ import * as React from 'react';
 import { PieChart } from 'react-minimal-pie-chart';
 
 import { useColorModeToken } from '../useColorModeToken.hook';
-import { useQuestionResults } from '../useQuestionResults';
+import { useQuestionResults } from '../useQuestionResults.hook';
 import { surveyResultsPieRecipe } from './SurveyResultsPie.recipe';
 
 type SurveyResultsPieVariantProps = RecipeVariantProps<typeof surveyResultsPieRecipe> & {
