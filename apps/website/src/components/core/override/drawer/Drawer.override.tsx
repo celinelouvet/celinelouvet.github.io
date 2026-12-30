@@ -3,36 +3,37 @@ import * as React from 'react';
 
 import { CloseButton } from '../closeButton';
 
-interface ContentProps extends ChakraDrawer.ContentProps {
+interface ContentProps extends ChakraDrawer.ContentProps, React.RefAttributes<HTMLDivElement> {
   portalled?: boolean;
   portalRef?: React.RefObject<HTMLElement | null>;
   offset?: ChakraDrawer.ContentProps['padding'];
 }
 
-export const Content = React.forwardRef<HTMLDivElement, ContentProps>(
-  function DrawerContent(props, ref) {
-    const { children, portalled = true, portalRef, offset, ...rest } = props;
-    return (
-      <Portal disabled={!portalled} container={portalRef}>
-        <ChakraDrawer.Positioner padding={offset}>
-          <ChakraDrawer.Content ref={ref} {...rest} asChild={false}>
-            {children}
-          </ChakraDrawer.Content>
-        </ChakraDrawer.Positioner>
-      </Portal>
-    );
-  },
-);
+export const Content: React.FC<ContentProps> = function DrawerContent(props) {
+  const { children, portalled = true, portalRef, offset, ref, ...restProps } = props;
+  return (
+    <Portal disabled={!portalled} container={portalRef}>
+      <ChakraDrawer.Positioner padding={offset}>
+        <ChakraDrawer.Content ref={ref} {...restProps} asChild={false}>
+          {children}
+        </ChakraDrawer.Content>
+      </ChakraDrawer.Positioner>
+    </Portal>
+  );
+};
 
-export const CloseTrigger = React.forwardRef<HTMLButtonElement, ChakraDrawer.CloseTriggerProps>(
-  function DrawerCloseTrigger(props, ref) {
-    return (
-      <ChakraDrawer.CloseTrigger position="absolute" top="2" insetEnd="2" {...props} asChild>
-        <CloseButton size="sm" ref={ref} />
-      </ChakraDrawer.CloseTrigger>
-    );
-  },
-);
+interface CloseTriggerProps
+  extends ChakraDrawer.CloseTriggerProps, React.RefAttributes<HTMLButtonElement> {}
+
+export const CloseTrigger: React.FC<CloseTriggerProps> = function DrawerCloseTrigger(props) {
+  const { ref, ...restProps } = props;
+
+  return (
+    <ChakraDrawer.CloseTrigger position="absolute" top="2" insetEnd="2" {...restProps} asChild>
+      <CloseButton size="sm" ref={ref} />
+    </ChakraDrawer.CloseTrigger>
+  );
+};
 
 export const Backdrop = ChakraDrawer.Backdrop;
 export const Body = ChakraDrawer.Body;

@@ -59,7 +59,7 @@ check for:
 
 - [ ] A new or rewritten feature component declared as an arrow function
 - [ ] A feature component declared as `function X()` without the `React.FC<XProps>` annotation
-- [ ] Do not flag untouched older arrow components, stories, or components needing `forwardRef`
+- [ ] Do not flag untouched older arrow components or stories
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 

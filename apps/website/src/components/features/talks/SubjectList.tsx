@@ -9,12 +9,11 @@ import { Subject } from './Subject';
 
 type SubjectListProps = {
   subjects: Map<string, TalkSubject>;
-};
+} & React.RefAttributes<HTMLDivElement>;
 
-export const SubjectList = React.forwardRef<HTMLDivElement, SubjectListProps>(function SubjectList(
-  { subjects },
-  ref,
-) {
+export const SubjectList: React.FC<SubjectListProps> = function SubjectList(props) {
+  const { subjects, ref } = props;
+
   const { t } = useTranslation('talks');
 
   if (subjects.size === 0) {
@@ -34,4 +33,4 @@ export const SubjectList = React.forwardRef<HTMLDivElement, SubjectListProps>(fu
       </Stack>
     </Box>
   );
-});
+};

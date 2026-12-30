@@ -8,23 +8,24 @@ type QuestionVariantProps = SlotRecipeProps<'question'> & {
 };
 
 export interface QuestionProps
-  extends Alert.RootProps, React.PropsWithChildren<QuestionVariantProps> {}
+  extends
+    Alert.RootProps,
+    React.RefAttributes<HTMLDivElement>,
+    React.PropsWithChildren<QuestionVariantProps> {}
 
-export const Question = React.forwardRef<HTMLDivElement, QuestionProps>(
-  function Question(props, ref) {
-    const { title, children, ...restProps } = props;
+export const Question: React.FC<QuestionProps> = function Question(props) {
+  const { title, children, ref, ...restProps } = props;
 
-    const recipe = useSlotRecipe({ key: 'question' });
-    const styles = recipe(restProps);
+  const recipe = useSlotRecipe({ key: 'question' });
+  const styles = recipe(restProps);
 
-    return (
-      <Alert.Root status="warning" css={styles.root} ref={ref} {...restProps}>
-        <Alert.Indicator as={FaQuestion} css={styles.indicator} />
-        <Stack width="100%" height="100%">
-          {title ? <Alert.Title css={styles.title}>{title}</Alert.Title> : null}
-          <Alert.Description css={styles.description}>{children}</Alert.Description>
-        </Stack>
-      </Alert.Root>
-    );
-  },
-);
+  return (
+    <Alert.Root status="warning" css={styles.root} ref={ref} {...restProps}>
+      <Alert.Indicator as={FaQuestion} css={styles.indicator} />
+      <Stack width="100%" height="100%">
+        {title ? <Alert.Title css={styles.title}>{title}</Alert.Title> : null}
+        <Alert.Description css={styles.description}>{children}</Alert.Description>
+      </Stack>
+    </Alert.Root>
+  );
+};

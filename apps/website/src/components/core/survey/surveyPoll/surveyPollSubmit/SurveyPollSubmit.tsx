@@ -13,70 +13,71 @@ type SurveyPollSubmitVariantProps = RecipeVariantProps<typeof surveyPollSubmitRe
 };
 
 export interface SurveyPollSubmitProps
-  extends Omit<BoxProps, 'onSubmit'>, React.PropsWithChildren<SurveyPollSubmitVariantProps> {}
+  extends
+    Omit<BoxProps, 'onSubmit'>,
+    React.RefAttributes<HTMLDivElement>,
+    React.PropsWithChildren<SurveyPollSubmitVariantProps> {}
 
-export const SurveyPollSubmit = React.forwardRef<HTMLDivElement, SurveyPollSubmitProps>(
-  function SurveyPollSubmit(props, ref) {
-    const { onSubmit, ...restProps } = props;
+export const SurveyPollSubmit: React.FC<SurveyPollSubmitProps> = function SurveyPollSubmit(props) {
+  const { onSubmit, ref, ...restProps } = props;
 
-    const [sent, setSent] = React.useState(false);
-    const [open, setOpen] = React.useState(false);
-    const { t } = useTranslation('components', { keyPrefix: 'survey' });
+  const [sent, setSent] = React.useState(false);
+  const [open, setOpen] = React.useState(false);
+  const { t } = useTranslation('components', { keyPrefix: 'survey' });
 
-    const recipe = useRecipe({ recipe: surveyPollSubmitRecipe });
-    const styles = recipe(restProps);
+  const recipe = useRecipe({ recipe: surveyPollSubmitRecipe });
+  const styles = recipe(restProps);
 
-    const onClick: React.FormEventHandler = (event) => {
-      event.preventDefault();
+  const onClick: React.FormEventHandler = (event) => {
+    event.preventDefault();
 
-      setSent(true);
+    setSent(true);
 
-      setTimeout(() => {
-        setOpen(true);
-      }, 500);
-      onSubmit();
-    };
+    setTimeout(() => {
+      setOpen(true);
+    }, 500);
+    onSubmit();
+  };
 
-    return (
-      <Center ref={ref} css={styles} {...restProps}>
-        {sent ? (
-          <>
-            <Button type="submit" disabled width="100%">
-              <BsCheckCircleFill />
-              {t('submit')}
-            </Button>
-          </>
-        ) : (
-          <Button type="submit" onClick={onClick} width="100%">
+  return (
+    <Center ref={ref} css={styles} {...restProps}>
+      {sent ? (
+        <>
+          <Button type="submit" disabled width="100%">
+            <BsCheckCircleFill />
             {t('submit')}
           </Button>
-        )}
+        </>
+      ) : (
+        <Button type="submit" onClick={onClick} width="100%">
+          {t('submit')}
+        </Button>
+      )}
 
-        <Dialog.Root
-          placement="center"
-          motionPreset="slide-in-bottom"
-          open={open}
-          lazyMount
-          onOpenChange={(event) => {
-            setOpen(event.open);
-          }}
-        >
-          <Dialog.Backdrop />
-          <Dialog.Positioner>
-            <Dialog.Content>
-              <Dialog.CloseTrigger asChild>
-                <CloseButton />
-              </Dialog.CloseTrigger>
-              <Dialog.Title> </Dialog.Title>
-              <Dialog.Body>
-                <Center width="100%" height="100%">
-                  <Text>{t('thanks')}</Text>
-                </Center>
-              </Dialog.Body>
-            </Dialog.Content>
-          </Dialog.Positioner>
-        </Dialog.Root>
-      </Center>
-    );
-  },
-);
+      <Dialog.Root
+        placement="center"
+        motionPreset="slide-in-bottom"
+        open={open}
+        lazyMount
+        onOpenChange={(event) => {
+          setOpen(event.open);
+        }}
+      >
+        <Dialog.Backdrop />
+        <Dialog.Positioner>
+          <Dialog.Content>
+            <Dialog.CloseTrigger asChild>
+              <CloseButton />
+            </Dialog.CloseTrigger>
+            <Dialog.Title> </Dialog.Title>
+            <Dialog.Body>
+              <Center width="100%" height="100%">
+                <Text>{t('thanks')}</Text>
+              </Center>
+            </Dialog.Body>
+          </Dialog.Content>
+        </Dialog.Positioner>
+      </Dialog.Root>
+    </Center>
+  );
+};

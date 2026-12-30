@@ -5,10 +5,13 @@ import * as React from 'react';
 type PictureVariantProps = SlotRecipeProps<'picture'>;
 
 export interface PictureProps
-  extends Omit<Avatar.RootProps, 'size'>, React.PropsWithChildren<PictureVariantProps> {}
+  extends
+    Omit<Avatar.RootProps, 'size'>,
+    React.RefAttributes<HTMLDivElement>,
+    React.PropsWithChildren<PictureVariantProps> {}
 
-export const Picture = React.forwardRef<HTMLDivElement, PictureProps>(function Picture(props, ref) {
-  const { size, ...restProps } = props;
+export const Picture: React.FC<PictureProps> = function Picture(props) {
+  const { size, ref, ...restProps } = props;
   const recipe = useSlotRecipe({ key: 'picture' });
   const styles = recipe(props);
 
@@ -18,4 +21,4 @@ export const Picture = React.forwardRef<HTMLDivElement, PictureProps>(function P
       <Avatar.Image src="/square-gray.png" css={styles.image} />
     </Avatar.Root>
   );
-});
+};

@@ -10,16 +10,17 @@ type InternalLinkVariantProps = RecipeProps<'link'> & {
 };
 
 export interface InternalLinkProps
-  extends LinkProps, React.PropsWithChildren<InternalLinkVariantProps> {}
+  extends
+    LinkProps,
+    React.RefAttributes<HTMLAnchorElement>,
+    React.PropsWithChildren<InternalLinkVariantProps> {}
 
-export const InternalLink = React.forwardRef<HTMLAnchorElement, InternalLinkProps>(
-  function InternalLink(props, ref) {
-    const { children, to, ...restProps } = props;
+export const InternalLink: React.FC<InternalLinkProps> = function InternalLink(props) {
+  const { children, to, ref, ...restProps } = props;
 
-    return (
-      <Link asChild variant="plain" ref={ref} {...restProps}>
-        <NavLink to={to}>{children}</NavLink>
-      </Link>
-    );
-  },
-);
+  return (
+    <Link asChild variant="plain" ref={ref} {...restProps}>
+      <NavLink to={to}>{children}</NavLink>
+    </Link>
+  );
+};

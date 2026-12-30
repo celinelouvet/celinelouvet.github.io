@@ -7,19 +7,20 @@ import { pageContainerRecipe } from './PageContainer.recipe';
 type PageContainerVariantProps = RecipeVariantProps<typeof pageContainerRecipe>;
 
 export interface PageContainerProps
-  extends ContainerProps, React.PropsWithChildren<PageContainerVariantProps> {}
+  extends
+    ContainerProps,
+    React.RefAttributes<HTMLDivElement>,
+    React.PropsWithChildren<PageContainerVariantProps> {}
 
-export const PageContainer = React.forwardRef<HTMLDivElement, PageContainerProps>(
-  function PageContainer(props, ref) {
-    const { children, ...restProps } = props;
+export const PageContainer: React.FC<PageContainerProps> = function PageContainer(props) {
+  const { children, ref, ...restProps } = props;
 
-    const recipe = useRecipe({ recipe: pageContainerRecipe });
-    const styles = recipe(restProps);
+  const recipe = useRecipe({ recipe: pageContainerRecipe });
+  const styles = recipe(restProps);
 
-    return (
-      <ChakraContainer css={styles} ref={ref} {...restProps}>
-        {children}
-      </ChakraContainer>
-    );
-  },
-);
+  return (
+    <ChakraContainer css={styles} ref={ref} {...restProps}>
+      {children}
+    </ChakraContainer>
+  );
+};

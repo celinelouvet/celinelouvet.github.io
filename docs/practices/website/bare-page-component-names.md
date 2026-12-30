@@ -31,7 +31,7 @@ short.
 // apps/website/src/pages/Resume.tsx
 import { Header, Resume as ResumeContent } from 'src/components/features';
 // …
-export const ResumePage = React.forwardRef<HTMLDivElement, BoxProps>(
+export const ResumePage: React.FC<ResumePageProps> = function ResumePage(props) {
 ```
 
 ### Good

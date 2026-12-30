@@ -11,22 +11,23 @@ type SlideNotePropsVariantProps = {
 };
 
 export interface SlideNoteProps
-  extends Omit<StackProps, 'children'>, React.PropsWithChildren<SlideNotePropsVariantProps> {}
+  extends
+    Omit<StackProps, 'children'>,
+    React.RefAttributes<HTMLDivElement>,
+    React.PropsWithChildren<SlideNotePropsVariantProps> {}
 
-export const SlideNote = React.forwardRef<HTMLDivElement, SlideNoteProps>(
-  function SlideNote(props, ref) {
-    const { hours, minutes, seconds, children, ...restProps } = props;
-    return (
-      <Stack gap="brand.100" padding="brand.300" ref={ref} {...restProps}>
-        {hours || minutes || seconds ? (
-          <Box textAlign="center" backgroundColor="brand.600" borderRadius="md" paddingY="1">
-            <TimeText {...{ hours, minutes, seconds }} />
-          </Box>
-        ) : null}
-        <Box lineHeight="2" fontSize="1.8em">
-          {children}
+export const SlideNote: React.FC<SlideNoteProps> = function SlideNote(props) {
+  const { hours, minutes, seconds, children, ref, ...restProps } = props;
+  return (
+    <Stack gap="brand.100" padding="brand.300" ref={ref} {...restProps}>
+      {hours || minutes || seconds ? (
+        <Box textAlign="center" backgroundColor="brand.600" borderRadius="md" paddingY="1">
+          <TimeText {...{ hours, minutes, seconds }} />
         </Box>
-      </Stack>
-    );
-  },
-);
+      ) : null}
+      <Box lineHeight="2" fontSize="1.8em">
+        {children}
+      </Box>
+    </Stack>
+  );
+};

@@ -15,12 +15,13 @@ paths:
 
 ## Rule
 
-`React.FC` components type their props with a local, non-exported `type XProps = {...}`.
+`React.FC` components whose props don't extend Chakra props type them with a local, non-exported
+`type XProps = {...}`. Props that extend Chakra props follow `component-props-interface`.
 
 ## Rationale
 
 FC component props are specific to the component and not reused elsewhere, so a local `type` is the
-smallest public surface; exported interfaces are kept for forwardRef components that wrap Chakra.
+smallest public surface; exported interfaces are kept for components whose props extend Chakra's.
 
 ## Examples
 
@@ -53,15 +54,17 @@ export const Header: React.FC<HeaderProps> = function Header({ convention }) {
 
 When reviewing a PR that touches files matching `apps/website/src/components/**/*.tsx`, check for:
 
-- [ ] An `interface` for the props of a `React.FC` component
+- [ ] An `interface` for `React.FC` props that don't extend Chakra props
 - [ ] FC props types exported without another module importing them
 - [ ] Props typed inline in the signature (`({ a }: { a: string })`) instead of `XProps`
-- [ ] Do not flag forwardRef components (see `forward-ref-props-interface`) or `components/ui`
+- [ ] Do not flag props that extend Chakra props (see `component-props-interface`) or
+      `components/ui`
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
 
 ## Stage History
 
-| Stage    | Date       | Notes               |
-| -------- | ---------- | ------------------- |
-| Standard | 2026-12-22 | Extracted from code |
+| Stage    | Date       | Notes                                          |
+| -------- | ---------- | ---------------------------------------------- |
+| Standard | 2026-12-22 | Extracted from code                            |
+| Standard | 2026-12-30 | Scoped to props that don't extend Chakra props |

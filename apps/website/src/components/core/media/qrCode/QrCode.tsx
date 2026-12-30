@@ -5,10 +5,13 @@ import * as React from 'react';
 type QrCodeVariantProps = SlotRecipeProps<'qrCode'> & { value?: string };
 
 export interface QrCodeProps
-  extends ChakraQrCode.RootProps, React.PropsWithChildren<QrCodeVariantProps> {}
+  extends
+    ChakraQrCode.RootProps,
+    React.RefAttributes<HTMLDivElement>,
+    React.PropsWithChildren<QrCodeVariantProps> {}
 
-export const QrCode = React.forwardRef<HTMLDivElement, QrCodeProps>(function QrCode(props, ref) {
-  const { value, ...restProps } = props;
+export const QrCode: React.FC<QrCodeProps> = function QrCode(props) {
+  const { value, ref, ...restProps } = props;
 
   const recipe = useSlotRecipe({ key: 'qrCode' });
   const styles = recipe(restProps);
@@ -26,4 +29,4 @@ export const QrCode = React.forwardRef<HTMLDivElement, QrCodeProps>(function QrC
       </ChakraQrCode.Frame>
     </ChakraQrCode.Root>
   );
-});
+};

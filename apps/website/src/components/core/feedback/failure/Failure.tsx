@@ -8,10 +8,13 @@ type FailureVariantProps = SlotRecipeProps<'failure'> & {
 };
 
 export interface FailureProps
-  extends Alert.RootProps, React.PropsWithChildren<FailureVariantProps> {}
+  extends
+    Alert.RootProps,
+    React.RefAttributes<HTMLDivElement>,
+    React.PropsWithChildren<FailureVariantProps> {}
 
-export const Failure = React.forwardRef<HTMLDivElement, FailureProps>(function Failure(props, ref) {
-  const { title, children, ...restProps } = props;
+export const Failure: React.FC<FailureProps> = function Failure(props) {
+  const { title, children, ref, ...restProps } = props;
 
   const recipe = useSlotRecipe({ key: 'failure' });
   const styles = recipe(restProps);
@@ -25,4 +28,4 @@ export const Failure = React.forwardRef<HTMLDivElement, FailureProps>(function F
       </Stack>
     </Alert.Root>
   );
-});
+};

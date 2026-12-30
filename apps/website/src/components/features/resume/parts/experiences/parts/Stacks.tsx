@@ -9,12 +9,13 @@ import type { Experience, Platform } from 'src/data';
 export interface StacksProps
   extends
     Omit<StackProps, 'children'>,
+    React.RefAttributes<HTMLDivElement>,
     React.PropsWithChildren<{
       job: Experience;
     }> {}
 
-export const Stacks = React.forwardRef<HTMLDivElement, StacksProps>(function Tasks(props, ref) {
-  const { job, ...restProps } = props;
+export const Stacks: React.FC<StacksProps> = function Tasks(props) {
+  const { job, ref, ...restProps } = props;
 
   const { t } = useTranslation('resume', {
     keyPrefix: 'experiences.experience',
@@ -67,7 +68,7 @@ export const Stacks = React.forwardRef<HTMLDivElement, StacksProps>(function Tas
       </Grid>
     </Stack>
   );
-});
+};
 
 function buildTechnos(technos: (string | Platform)[]) {
   return technos

@@ -82,6 +82,8 @@ const websiteSyntaxRules = [
   },
 ];
 
+const refAsPropMessage = `Pass \`ref\` as a prop (React 19). ${see('website/core-component-shape')}`;
+
 export const reactPracticesOverrides: OxlintOverride[] = [
   {
     files: ['src/**/*.{ts,tsx}'],
@@ -102,6 +104,16 @@ export const reactPracticesOverrides: OxlintOverride[] = [
           ],
         },
       ],
+      'no-restricted-properties': [
+        'error',
+        { object: 'React', property: 'forwardRef', message: refAsPropMessage },
+      ],
+    },
+  },
+  {
+    files: ['src/components/ui/**'],
+    rules: {
+      'no-restricted-properties': 'off',
     },
   },
 ];

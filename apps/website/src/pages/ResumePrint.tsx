@@ -7,29 +7,29 @@ import { useParams } from 'react-router';
 import { ResumePrint } from 'src/components/features';
 import { useResume } from 'src/hooks';
 
-type ResumePrintPageProps = Omit<BoxProps, 'children'>;
+type ResumePrintPageProps = Omit<BoxProps, 'children'> & React.RefAttributes<HTMLDivElement>;
 
-export const ResumePrintPage = React.forwardRef<HTMLDivElement, ResumePrintPageProps>(
-  function ResumePrintPage(props, ref) {
-    const { language } = useParams();
-    const resume = useResume();
-    const { i18n } = useTranslation();
+export const ResumePrintPage: React.FC<ResumePrintPageProps> = function ResumePrintPage(props) {
+  const { ref, ...restProps } = props;
 
-    React.useEffect(() => {
-      void i18n.changeLanguage(language);
-    }, [i18n, language]);
+  const { language } = useParams();
+  const resume = useResume();
+  const { i18n } = useTranslation();
 
-    if (!language) {
-      return null;
-    }
-    if (language !== 'fr' && language !== 'en') {
-      return null;
-    }
+  React.useEffect(() => {
+    void i18n.changeLanguage(language);
+  }, [i18n, language]);
 
-    return (
-      <Box ref={ref} {...props}>
-        <ResumePrint resume={resume} />
-      </Box>
-    );
-  },
-);
+  if (!language) {
+    return null;
+  }
+  if (language !== 'fr' && language !== 'en') {
+    return null;
+  }
+
+  return (
+    <Box ref={ref} {...restProps}>
+      <ResumePrint resume={resume} />
+    </Box>
+  );
+};

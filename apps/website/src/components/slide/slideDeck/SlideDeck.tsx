@@ -9,25 +9,25 @@ import { SlideDeckForPrintNotes } from './SlideDeckForPrintNotes';
 import { ViewTypes } from './types';
 import type { All } from './types';
 
-export type SlideDeckProps = Omit<BoxProps, 'children'> & React.PropsWithChildren<All>;
+export type SlideDeckProps = Omit<BoxProps, 'children'> &
+  React.RefAttributes<HTMLDivElement> &
+  React.PropsWithChildren<All>;
 
-export const SlideDeck = React.forwardRef<HTMLDivElement, SlideDeckProps>(
-  function SlideDeck(props, ref) {
-    switch (props.view) {
-      case ViewTypes.content:
-        return <SlideDeckForContent {...props} ref={ref} />;
+export const SlideDeck: React.FC<SlideDeckProps> = function SlideDeck(props) {
+  switch (props.view) {
+    case ViewTypes.content:
+      return <SlideDeckForContent {...props} />;
 
-      case ViewTypes.notes:
-        return <SlideDeckForNotes {...props} ref={ref} />;
+    case ViewTypes.notes:
+      return <SlideDeckForNotes {...props} />;
 
-      case ViewTypes.print:
-        return <SlideDeckForPrint {...props} ref={ref} />;
+    case ViewTypes.print:
+      return <SlideDeckForPrint {...props} />;
 
-      case ViewTypes.printNotes:
-        return <SlideDeckForPrintNotes {...props} ref={ref} />;
+    case ViewTypes.printNotes:
+      return <SlideDeckForPrintNotes {...props} />;
 
-      default:
-        <Text>Unknown type</Text>;
-    }
-  },
-);
+    default:
+      <Text>Unknown type</Text>;
+  }
+};
