@@ -15,6 +15,7 @@ export const tsPracticesOverrides: OxlintOverride[] = [
     rules: {
       'import/no-default-export': 'error',
       'eslint-js/no-restricted-syntax': ['warn', ...typeExportSyntaxRules],
+      'folder-interface/no-index-bypass': ['error', { aliases: { 'src/': 'src/' } }],
     },
   },
   {
@@ -27,9 +28,21 @@ export const tsPracticesOverrides: OxlintOverride[] = [
       '**/src/locales/**',
       '**/src/App.tsx',
       '**/src/lib/i18n/config.ts',
+      '**/*.plugin.ts',
     ],
     rules: {
       'import/no-default-export': 'off',
+    },
+  },
+  {
+    files: [
+      '**/*.stories.tsx',
+      '**/*.test.{ts,tsx}',
+      '**/fixtures*.{ts,tsx}',
+      '**/*.fixtures.{ts,tsx}',
+    ],
+    rules: {
+      'folder-interface/no-index-bypass': 'off',
     },
   },
 ];

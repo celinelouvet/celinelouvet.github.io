@@ -5,7 +5,8 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { H2Heading, Link, SurveyQuestionResults } from 'src/components/core';
-import { useSurveyResults } from 'src/hooks';
+
+import { useSurveyResults } from './useSurveyResults.hook';
 
 export interface SurveyResultsProps
   extends

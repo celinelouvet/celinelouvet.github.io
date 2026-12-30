@@ -8,7 +8,7 @@ import { H2Heading } from 'src/components/core';
 
 import { SurveyResultsBreakdown } from '../surveyResultsBreakdown';
 import { SurveyResultsPie } from '../surveyResultsPie';
-import { useQuestionResults } from '../useQuestionResults';
+import { useQuestionResults } from '../useQuestionResults.hook';
 
 type SurveyQuestionResultsVariantProps = SlotRecipeProps<'surveyQuestionResults'> & {
   question?: SurveyPollChoiceQuestion;

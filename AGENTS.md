@@ -30,7 +30,7 @@ CI runs build, typecheck, lint, the website and API tests and a format check. ox
 ## Always
 
 - Follow the existing patterns; when old and new code differ, copy the newest (e.g. the `permissionsMysteries` deck).
-- Named exports only; default exports only in `App.tsx`, the i18n config, data files, locale indexes, slide files and Storybook `meta`.
+- Named exports only; default exports only in `App.tsx`, the i18n config, data files, locale indexes, slide files, Storybook `meta` and oxlint plugins.
 - Import across modules with the `src/...` alias (website); `./` within a module; avoid `../`.
 - Pin exact dependency versions (no `^`/`~`).
 - Validate untrusted data with the `asX` zod helpers from `@repo/models`.

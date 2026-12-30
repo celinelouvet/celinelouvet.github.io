@@ -46,7 +46,7 @@ vi.mock('src/hooks/useApi.hook', () => ({ useApi: () => ({ get: vi.fn() }) }));
 ### Good
 
 ```typescript
-// adapted from apps/website/src/hooks/useSurveyResults.hook.test.ts
+// adapted from apps/website/src/components/features/talkSurvey/useSurveyResults.hook.test.ts
 // @vitest-environment jsdom
 
 import { cleanup, renderHook, waitFor } from '@testing-library/react';

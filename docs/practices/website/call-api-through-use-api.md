@@ -36,7 +36,7 @@ const results = (await res.json()) as SurveyResult[];
 ### Good
 
 ```typescript
-// apps/website/src/hooks/useSurveyResults.hook.ts
+// apps/website/src/components/features/talkSurvey/useSurveyResults.hook.ts
 const { get } = useApi();
 // …
 get(path)

@@ -16,20 +16,21 @@ paths:
 
 ## Rule
 
-Name hook files `useX.hook.ts`. Shared hooks live in `apps/website/src/hooks` and are re-exported by
-name from `hooks/index.ts`.
+Name hook files `useX.hook.ts`. App-wide hooks live in `apps/website/src/hooks` and are re-exported
+by name from `hooks/index.ts`; a hook owned by a feature lives in that feature's folder and is
+exported from its `index.ts`.
 
 ## Rationale
 
 The `.hook.ts` suffix marks hooks the same way `.recipe.ts` and `.stories.tsx` mark other file kinds;
-only `useQuestionResults.ts` lacks it.
+`useQuestionResults.ts` was the last hook without it.
 
 ## Examples
 
 ### Bad
 
 ```text
-# apps/website/src/components/core/survey/surveyResults
+# apps/website/src/components/core/survey/surveyResults, before 2026-12-29
 surveyResults/
 ├── useColorModeToken.hook.ts
 └── useQuestionResults.ts
