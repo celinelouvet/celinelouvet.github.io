@@ -31,11 +31,11 @@ The type and the runtime validation cannot drift apart when one is derived from 
 ```typescript
 const surveySchema = z.object({ surveyId: z.string(), title: z.string() /* … */ });
 
-export type SurveyResult = {
+export interface SurveyResult {
   surveyId: string;
   title: string;
   // … duplicated by hand
-};
+}
 ```
 
 ### Good

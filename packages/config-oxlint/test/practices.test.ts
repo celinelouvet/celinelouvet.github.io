@@ -5,7 +5,7 @@ import { promisify } from 'node:util';
 
 import { describe, test } from 'vitest';
 
-import { fixFixture, lintFixture, websiteDir } from './lintFixture.ts';
+import { apiDir, fixFixture, lintFixture, lintFixtureFiles, websiteDir } from './lintFixture.ts';
 import type { Message } from './lintFixture.ts';
 
 const warningsFor = (messages: Message[], docPath: string) =>
@@ -339,5 +339,109 @@ describe('type-only exports', () => {
     const fixed = await fixFixture(FEATURE, "export { ReactNode, useState } from 'react';\n");
     assert.match(fixed, /^export type \{ ReactNode ?\} from 'react';$/m);
     assert.match(fixed, /^export \{ useState \} from 'react';$/m);
+  });
+});
+
+describe('interface for object types', () => {
+  const DOC = 'website/interface-for-object-types.md';
+  const RULE = 'typescript(consistent-type-definitions)';
+  const hasError = (messages: Message[]) =>
+    messages.some((m) => m.ruleId === RULE && m.severity === 'error');
+  const INTERSECTION =
+    "import type { BoxProps } from '@chakra-ui/react';\nexport type XProps = BoxProps & { a: string };\n";
+
+  test('reports a type alias for an object', async () => {
+    const messages = await lintFixture(FEATURE, 'export type XProps = { a: string };\n');
+    assert.ok(hasError(messages), JSON.stringify(messages));
+  });
+
+  test('lint:fix turns a type alias for an object into an interface', async () => {
+    const fixed = await fixFixture(FEATURE, 'export type XProps = { a: string };\n');
+    assert.match(fixed, /^export interface XProps \{/m);
+  });
+
+  test('reports a type alias for an object in the API', async () => {
+    const messages = await lintFixtureFiles(
+      { 'fx.ts': 'export type X = { a: string };\n' },
+      apiDir,
+    );
+    assert.ok(hasError(messages), JSON.stringify(messages));
+  });
+
+  test('warns on an intersection with an object literal', () =>
+    expectWarning(FEATURE, INTERSECTION, DOC));
+
+  test('warns on an intersection with an object literal outside the React sources', () =>
+    expectWarning('server/__fx__/fx.ts', INTERSECTION, DOC));
+
+  test('warns on a PropsWithChildren alias of an object literal', () =>
+    expectWarning(
+      FEATURE,
+      "import type * as React from 'react';\nexport type XProps = React.PropsWithChildren<{ a: string }>;\n",
+      DOC,
+    ));
+
+  test('warns on an intersection with a PropsWithChildren of an object literal', () =>
+    expectWarning(
+      FEATURE,
+      "import type { BoxProps } from '@chakra-ui/react';\nimport type * as React from 'react';\nexport type XProps = BoxProps & React.PropsWithChildren<{ a: string }>;\n",
+      DOC,
+    ));
+
+  test('warns on an imported PropsWithChildren alias of an object literal', () =>
+    expectWarning(
+      FEATURE,
+      "import type { PropsWithChildren } from 'react';\nexport type XProps = PropsWithChildren<{ a: string }>;\n",
+      DOC,
+    ));
+
+  test('accepts a generic intersection with its type parameter', () =>
+    expectNoWarning(FEATURE, 'export type X<P> = P & { d: string };\n', DOC));
+
+  test('accepts an interface extending PropsWithChildren', () =>
+    expectNoWarning(
+      FEATURE,
+      "import type * as React from 'react';\nexport interface XProps extends React.PropsWithChildren {\n  a: string;\n}\n",
+      DOC,
+    ));
+
+  test('warns on an object literal inside extends', () =>
+    expectWarning(
+      FEATURE,
+      "import type * as React from 'react';\nexport interface XProps extends React.PropsWithChildren<{ a: string }> {}\n",
+      DOC,
+    ));
+
+  test('warns on an object literal inside an imported PropsWithChildren in extends', () =>
+    expectWarning(
+      FEATURE,
+      "import type { PropsWithChildren } from 'react';\nexport interface XProps extends PropsWithChildren<{ a: string }> {}\n",
+      DOC,
+    ));
+
+  test('accepts an object literal as a type argument of another type in extends', () =>
+    expectNoWarning(FEATURE, 'export interface I extends Map<string, { a: string }> {}\n', DOC));
+
+  test('accepts a named type inside extends', () =>
+    expectNoWarning(
+      FEATURE,
+      "import type * as React from 'react';\ninterface V {\n  size?: string;\n}\nexport interface XProps extends React.PropsWithChildren<V> {\n  a: string;\n}\n",
+      DOC,
+    ));
+
+  test('accepts typeof intersections, unions, mapped and function types', async () => {
+    const messages = await lintFixture(
+      FEATURE,
+      "declare const X: object;\nexport type P = typeof X & { a: string };\nexport type U = 'a' | 'b';\nexport type M = { [K in U]: string };\nexport type F = () => void;\n",
+    );
+    assert.ok(
+      !messages.some((m) => m.ruleId === RULE) && warningsFor(messages, DOC).length === 0,
+      JSON.stringify(messages),
+    );
+  });
+
+  test('applies the rule to vendored Chakra snippets', async () => {
+    const messages = await lintFixture(UI, 'export type X = { a: string };\n');
+    assert.ok(hasError(messages), JSON.stringify(messages));
   });
 });

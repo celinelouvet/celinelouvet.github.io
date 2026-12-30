@@ -29,23 +29,26 @@ All existing types follow these suffixes, so a type's role is clear at the impor
 ### Bad
 
 ```typescript
-type Props = { title?: string };
-type LanguageHookParams = { /* … */ };
-type SurveyResultRow = { id: string; /* … */ };
+interface Props { title?: string }
+interface LanguageHookParams { /* … */ }
+interface SurveyResultRow { id: string; /* … */ }
 ```
 
 ### Good
 
 ```typescript
 // apps/website/src/components/core/feedback/failure/Failure.tsx
-type FailureVariantProps = SlotRecipeProps<'failure'> & {
+interface FailureVariantProps extends SlotRecipeProps<'failure'> {
   title?: string;
-};
+}
 interface FailureProps /* … */
 
 // apps/api/src/surveyResults/updateSurveyId.ts
-type UpdateInput = { oldSurveyId: string; newSurveyId: string };
-type RawSurveyResult = {
+interface UpdateInput {
+  oldSurveyId: string;
+  newSurveyId: string;
+}
+interface RawSurveyResult {
   id: string;
 // …
 ```

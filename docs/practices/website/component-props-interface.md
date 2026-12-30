@@ -6,7 +6,7 @@ applies_to: [typescript]
 file_patterns: ["apps/website/src/components/**/*.tsx"]
 created: 2026-12-22
 enforcement: review
-lint: none
+lint: typescript/consistent-type-definitions, eslint-js/no-restricted-syntax
 paths:
   - "apps/website/src/components/**/*.tsx"
 ---
@@ -17,7 +17,7 @@ paths:
 
 Components that spread their rest props and pass `ref` to a Chakra root declare
 `interface XProps extends ChakraProps, React.RefAttributes<HTMLXElement>, React.PropsWithChildren<XVariantProps> {}`.
-Other components follow `fc-props-local-type`.
+Other components follow `fc-props-local-interface`.
 
 - `ChakraProps` are the props of the rendered root (`BoxProps`, `ContainerProps`…).
 - `XVariantProps` is `type XVariantProps = RecipeVariantProps<typeof xRecipe>` (or
@@ -81,8 +81,11 @@ interface ResumeProps
 
 ### Automated
 
-- Linter rule: `none`: `typescript/consistent-type-definitions` is not enabled; a missing
-  `React.RefAttributes` fails `tsc` when the component destructures `ref`
+- Linter rule: `typescript/consistent-type-definitions` reports `type XProps = {…}`, and
+  `eslint-js/no-restricted-syntax` reports `type XProps = A & {…}` (`interface-for-object-types`)
+- An intersection without a literal (`Omit<BoxProps, 'children'> & React.RefAttributes<…>`) isn't
+  reported: review catches it
+- A missing `React.RefAttributes` fails `tsc` when the component destructures `ref`
 
 ### AI Review Instructions
 

@@ -6,7 +6,7 @@ Read the practices relevant to your change.
 
 | Practice                                                              | Rule                                                                                                 |
 | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| [data-types-in-models](data-types-in-models.md)                       | All website data types live in `data/models.ts`, composed with intersections                         |
+| [data-types-in-models](data-types-in-models.md)                       | All website data types live in `data/models.ts`, composed with `extends`                             |
 | [data-collections-snake-case-map](data-collections-snake-case-map.md) | Collections are `Map<string, X>` keyed by snake_case ids                                             |
 | [localised-data-export-suffix](localised-data-export-suffix.md)       | Localised resume parts are suffixed `_fr` / `_en`; talk data is `<deck>TalkFr` / `<deck>SurveyFr`    |
 | [data-dates-iso-strings](data-dates-iso-strings.md)                   | Dates are ISO strings                                                                                |

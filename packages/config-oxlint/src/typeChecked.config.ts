@@ -19,6 +19,7 @@ export const typeCheckedOverrides: OxlintOverride[] = [
       'typescript/consistent-generic-constructors': 'error',
       'typescript/consistent-indexed-object-style': 'error',
       'typescript/consistent-type-assertions': 'error',
+      'typescript/consistent-type-definitions': ['error', 'interface'],
       'typescript/dot-notation': 'error',
       'typescript/no-array-delete': 'error',
       'typescript/no-base-to-string': 'error',

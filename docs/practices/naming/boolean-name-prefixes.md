@@ -29,10 +29,10 @@ Data fields read as adjectives on the entity (`talk.coming`), while `is` marks s
 ### Bad
 
 ```typescript
-export type TalkSubject = {
+export interface TalkSubject {
   isAvailableForCfp: boolean;
   // …
-};
+}
 export function colorMode(value: string): value is ColorMode { /* … */ }
 ```
 
@@ -40,7 +40,7 @@ export function colorMode(value: string): value is ColorMode { /* … */ }
 
 ```typescript
 // apps/website/src/data/models.ts
-export type TalkSubject = {
+export interface TalkSubject {
   availableForCfp: boolean;
   // …
 
