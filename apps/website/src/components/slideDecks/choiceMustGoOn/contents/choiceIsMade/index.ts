@@ -20,7 +20,10 @@ import ChoiceIsMade6 from './ChoiceIsMade6';
 import ChoiceIsMade6b from './ChoiceIsMade6b';
 import ChoiceIsMade6c from './ChoiceIsMade6c';
 import ChoiceIsMade7 from './ChoiceIsMade7';
+import ChoiceIsMade7b from './ChoiceIsMade7b';
+import ChoiceIsMade7c from './ChoiceIsMade7c';
 import ChoiceIsMade8 from './ChoiceIsMade8';
+import ChoiceIsMade9 from './ChoiceIsMade9';
 
 export default [
   ChoiceIsMade1,
@@ -47,5 +50,8 @@ export default [
   ChoiceIsMade6c,
 
   ChoiceIsMade7,
+  ChoiceIsMade7b,
+  ChoiceIsMade7c,
   ChoiceIsMade8,
+  ChoiceIsMade9,
 ] satisfies Slide[];
