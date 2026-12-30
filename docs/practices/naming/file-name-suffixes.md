@@ -18,7 +18,7 @@ paths:
 
 ## Rule
 
-Mark a file's role with its suffix: `.recipe.ts`, `.slot-recipe.ts`, `.override.tsx`, `.stories.tsx`, `.hook.ts`, `.config.ts`, `.fixtures.ts`, `.component.tsx` (lazy-loaded slide visuals), `data.<lang>.ts`, `talk.fr.ts`.
+Mark a file's role with its suffix: `.recipe.ts`, `.slot-recipe.ts`, `.override.tsx`, `.stories.tsx`, `.hook.ts`, `.config.ts`, `.fixtures.ts`, `.component.tsx` (lazy-loaded slide visuals), `.plugin.ts` (oxlint plugins), `data.<lang>.ts`, `talk.fr.ts`.
 
 ## Rationale
 
