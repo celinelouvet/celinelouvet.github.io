@@ -1,9 +1,8 @@
 import { Text } from '@chakra-ui/react';
 import * as React from 'react';
 
+import { Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
-
-import { Loading } from '../../components/loading';
 
 const VerticalTimelineAfter = React.lazy(() =>
   import('./components/VerticalTimelineAfter').then((module) => ({
@@ -16,7 +15,7 @@ export const content = (
     type={SlideContentTypes.sectionTitleWithThinColumn}
     title="Après"
     column1={
-      <React.Suspense fallback={<Loading />}>
+      <React.Suspense fallback={<Loading withText={false} />}>
         <VerticalTimelineAfter />
       </React.Suspense>
     }

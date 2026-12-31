@@ -1,9 +1,8 @@
 import { Center, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
+import { Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
-
-import { Loading } from '../../../components/loading';
 
 const WhyHaskell = React.lazy(() =>
   import('./components/WhyHaskell').then((module) => ({
@@ -19,7 +18,7 @@ export const content = (
     topRightCorner="2015"
   >
     <Center height="100%" width="100%">
-      <React.Suspense fallback={<Loading />}>
+      <React.Suspense fallback={<Loading withText={false} />}>
         <WhyHaskell />
       </React.Suspense>
     </Center>

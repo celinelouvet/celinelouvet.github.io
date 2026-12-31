@@ -2,10 +2,8 @@ import { Center, Grid, Icon, Stack, Text, chakra } from '@chakra-ui/react';
 import * as React from 'react';
 import { BsLink45Deg } from 'react-icons/bs';
 
-import { H2Heading, H3Heading } from 'src/components/core';
+import { H2Heading, H3Heading, Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote, colorMode } from 'src/components/slide';
-
-import { Loading } from '../../../components/loading';
 
 const YeesoLight = React.lazy(() =>
   import('./components/YeesoLight').then((module) => ({
@@ -18,7 +16,7 @@ export const content = (
     <Stack height="100%" width="100%" textAlign="center" gap="brand.100">
       <Stack height="40%" gap="brand.200" marginBottom="brand.300">
         <Center height="45%">
-          <React.Suspense fallback={<Loading />}>
+          <React.Suspense fallback={<Loading withText={false} />}>
             <YeesoLight />
           </React.Suspense>
         </Center>

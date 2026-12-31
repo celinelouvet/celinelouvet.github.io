@@ -1,7 +1,7 @@
 import { Center, Text } from '@chakra-ui/react';
 import React, { Suspense } from 'react';
 
-import { Loading } from 'src/components/features';
+import { Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const Auth2 = React.lazy(() =>
@@ -18,7 +18,7 @@ export const content = (
   >
     <Center width="100%" height="100%">
       <Center height="50%">
-        <Suspense fallback={<Loading />}>
+        <Suspense fallback={<Loading withText />}>
           <Auth2 />
         </Suspense>
       </Center>

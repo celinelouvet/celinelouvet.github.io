@@ -1,8 +1,7 @@
 import { Center, Text } from '@chakra-ui/react';
 import React, { Suspense } from 'react';
 
-import { List } from 'src/components/core';
-import { Loading } from 'src/components/features';
+import { List, Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const FinalUseCase1 = React.lazy(() =>
@@ -20,7 +19,7 @@ export const content = (
     allowOverflow
   >
     <Center height="130%" marginTop="-10%">
-      <Suspense fallback={<Loading />}>
+      <Suspense fallback={<Loading withText />}>
         <FinalUseCase1 />
       </Suspense>
     </Center>

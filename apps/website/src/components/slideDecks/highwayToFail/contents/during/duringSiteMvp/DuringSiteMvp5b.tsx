@@ -1,9 +1,8 @@
 import { Box, Center, Stack, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
+import { Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
-
-import { Loading } from '../../../components/loading';
 
 const VerticalTimelineDuring = React.lazy(() =>
   import('../components/VerticalTimelineDuring').then((module) => ({
@@ -22,7 +21,7 @@ export const content = (
     title="Le principe de Pareto (80 — 20)"
     alignContent="flex-start"
     column1={
-      <React.Suspense fallback={<Loading />}>
+      <React.Suspense fallback={<Loading withText={false} />}>
         <VerticalTimelineDuring />
       </React.Suspense>
     }
@@ -31,7 +30,7 @@ export const content = (
       <Text>Les 20% restants vont être les plus difficiles, et demanderont 80% d’effort.</Text>
       <Center width="100%" flex="1">
         <Box height="100%">
-          <React.Suspense fallback={<Loading />}>
+          <React.Suspense fallback={<Loading withText={false} />}>
             <Pareto2 />
           </React.Suspense>
         </Box>

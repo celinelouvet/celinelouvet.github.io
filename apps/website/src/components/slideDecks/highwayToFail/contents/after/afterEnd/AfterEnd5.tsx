@@ -1,9 +1,8 @@
 import { Box, Center, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
+import { Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
-
-import { Loading } from '../../../components/loading';
 
 const VerticalTimelineAfter = React.lazy(() =>
   import('../components/VerticalTimelineAfter').then((module) => ({
@@ -23,7 +22,7 @@ export const content = (
     title="Le début de la fin"
     alignContent="flex-start"
     column1={
-      <React.Suspense fallback={<Loading />}>
+      <React.Suspense fallback={<Loading withText={false} />}>
         <VerticalTimelineAfter />
       </React.Suspense>
     }
@@ -31,7 +30,7 @@ export const content = (
   >
     <Center width="100%" height="100%">
       <Box height="100%">
-        <React.Suspense fallback={<Loading />}>
+        <React.Suspense fallback={<Loading withText={false} />}>
           <Commits />
         </React.Suspense>
       </Box>

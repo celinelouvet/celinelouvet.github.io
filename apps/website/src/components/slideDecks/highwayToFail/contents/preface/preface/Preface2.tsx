@@ -1,9 +1,8 @@
 import { Grid, GridItem, Text } from '@chakra-ui/react';
 import * as React from 'react';
 
+import { Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
-
-import { Loading } from '../../../components/loading';
 
 const BlaBlaCar = React.lazy(() =>
   import('./components/BlaBlaCar').then((module) => ({
@@ -45,32 +44,32 @@ export const content = (
       gap="brand.500"
     >
       <GridItem>
-        <React.Suspense fallback={<Loading />}>
+        <React.Suspense fallback={<Loading withText={false} />}>
           <BlaBlaCar />
         </React.Suspense>
       </GridItem>
       <GridItem>
-        <React.Suspense fallback={<Loading />}>
+        <React.Suspense fallback={<Loading withText={false} />}>
           <Doctolib />
         </React.Suspense>
       </GridItem>
       <GridItem>
-        <React.Suspense fallback={<Loading />}>
+        <React.Suspense fallback={<Loading withText={false} />}>
           <Alan />
         </React.Suspense>
       </GridItem>
       <GridItem>
-        <React.Suspense fallback={<Loading />}>
+        <React.Suspense fallback={<Loading withText={false} />}>
           <Qonto />
         </React.Suspense>
       </GridItem>
       <GridItem>
-        <React.Suspense fallback={<Loading />}>
+        <React.Suspense fallback={<Loading withText={false} />}>
           <Aircall />
         </React.Suspense>
       </GridItem>
       <GridItem>
-        <React.Suspense fallback={<Loading />}>
+        <React.Suspense fallback={<Loading withText={false} />}>
           <Payfit />
         </React.Suspense>
       </GridItem>

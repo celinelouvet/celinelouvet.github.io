@@ -1,8 +1,7 @@
 import { Center, Text } from '@chakra-ui/react';
 import React, { Suspense } from 'react';
 
-import { H3Heading, Link } from 'src/components/core';
-import { Loading } from 'src/components/features';
+import { H3Heading, Link, Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 import { PostIt } from 'src/components/slideDecks/components';
 
@@ -21,7 +20,7 @@ export const content = (
     position="relative"
   >
     <Center height="100%">
-      <Suspense fallback={<Loading />}>
+      <Suspense fallback={<Loading withText />}>
         <Monolith3 />
       </Suspense>
     </Center>

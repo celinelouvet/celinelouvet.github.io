@@ -16,7 +16,8 @@ paths:
 ## Rule
 
 Load every page lazily in `App.tsx`: `React.lazy(() => import('src/pages').then((module) => ({
-default: module.X })))`, rendered inside `<React.Suspense fallback={<Loading />}>` (see
+default: module.X })))`, rendered inside `<React.Suspense fallback={pageFallback}>`, where
+`pageFallback` is the full-page `<Loading width="100%" height="80vh" withText />` (see
 [react-namespace-import](react-namespace-import.md); `App.tsx` still imports `lazy`/`Suspense` by name).
 
 ## Rationale
@@ -44,7 +45,9 @@ const HomePage = lazy(() =>
   })),
 );
 // …
-<Suspense fallback={<Loading />}>
+const pageFallback = <Loading width="100%" height="80vh" withText />;
+// …
+<Suspense fallback={pageFallback}>
   <ResumePage />
 </Suspense>
 ```
@@ -60,7 +63,7 @@ const HomePage = lazy(() =>
 When reviewing a PR that touches `apps/website/src/App.tsx`, check for:
 
 - [ ] A page imported statically instead of through `lazy`
-- [ ] A lazy page rendered without a `<Suspense fallback={<Loading />}>`
+- [ ] A lazy page rendered without a `<Suspense fallback={pageFallback}>`
 - [ ] A page made a default export to avoid the `.then((module) => ({ default: … }))` mapping
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.

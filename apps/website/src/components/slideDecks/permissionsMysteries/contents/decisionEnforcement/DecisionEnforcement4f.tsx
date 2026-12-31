@@ -2,8 +2,7 @@ import { Center, Flex, HStack, Icon, Stack, Text, chakra } from '@chakra-ui/reac
 import React, { Suspense } from 'react';
 import { BsArrowReturnRight } from 'react-icons/bs';
 
-import { H3Heading, List } from 'src/components/core';
-import { Loading } from 'src/components/features';
+import { H3Heading, List, Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const Brace = React.lazy(() =>
@@ -43,7 +42,7 @@ export const content = (
         </List.Root>
       </Stack>
       <Center height="100%">
-        <Suspense fallback={<Loading />}>
+        <Suspense fallback={<Loading withText />}>
           <Brace />
         </Suspense>
       </Center>

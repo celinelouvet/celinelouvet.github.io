@@ -2,10 +2,8 @@ import { Box, Flex, Icon, Stack, Text, chakra } from '@chakra-ui/react';
 import * as React from 'react';
 import { BsArrowReturnRight } from 'react-icons/bs';
 
-import { ThumbsUp } from 'src/components/core';
+import { Loading, ThumbsUp } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
-
-import { Loading } from '../../../components/loading';
 
 const VerticalTimelineDuring = React.lazy(() =>
   import('../components/VerticalTimelineDuring').then((module) => ({
@@ -19,7 +17,7 @@ export const content = (
     title="Incubateur ESSEC Ventures"
     alignContent="flex-start"
     column1={
-      <React.Suspense fallback={<Loading />}>
+      <React.Suspense fallback={<Loading withText={false} />}>
         <VerticalTimelineDuring />
       </React.Suspense>
     }

@@ -1,8 +1,7 @@
 import { Center, Text } from '@chakra-ui/react';
 import React, { Suspense } from 'react';
 
-import { List } from 'src/components/core';
-import { Loading } from 'src/components/features';
+import { List, Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const IdVsAuthnVsAuthz1 = React.lazy(() =>
@@ -16,7 +15,7 @@ export const content = (
     type={SlideContentTypes.titleWith2Columns}
     title="À ne pas confondre"
     column1={
-      <Suspense fallback={<Loading />}>
+      <Suspense fallback={<Loading withText />}>
         <IdVsAuthnVsAuthz1 />
       </Suspense>
     }

@@ -1,7 +1,7 @@
 import { Stack, Text } from '@chakra-ui/react';
 import React, { Suspense } from 'react';
 
-import { Loading } from 'src/components/features';
+import { Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 import { ProgressiveList } from 'src/components/slideDecks/components';
 
@@ -21,7 +21,7 @@ export const content = (
     type={SlideContentTypes.titleWith2Columns}
     title="Exemple"
     column1={
-      <Suspense fallback={<Loading />}>
+      <Suspense fallback={<Loading withText />}>
         <IdVsAuthnVsAuthz1 />
       </Suspense>
     }
