@@ -21,7 +21,7 @@ interface ItemProps {
 export const QrCode: Story = {
   args: { value: 'https://chakra-ui.com/docs/components/qr-code' },
 
-  render: ({ value }) => {
+  render: (args) => {
     const Item = ({ variant }: ItemProps) => (
       <>
         <GridItem>
@@ -29,7 +29,7 @@ export const QrCode: Story = {
         </GridItem>
 
         <GridItem width="300px" bgColor={variant === 'light' ? 'brand.200' : 'white'}>
-          <QrCodeComponent value={value} variant={variant} padding="4" />
+          <QrCodeComponent {...args} variant={variant} padding="4" />
         </GridItem>
       </>
     );
