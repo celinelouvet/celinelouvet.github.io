@@ -6,13 +6,10 @@ import { useTranslation } from 'react-i18next';
 import { H4Heading } from 'src/components/core';
 import type { Experience, Platform } from 'src/data';
 
-export interface StacksProps
-  extends
-    Omit<StackProps, 'children'>,
-    React.RefAttributes<HTMLDivElement>,
-    React.PropsWithChildren<{
-      job: Experience;
-    }> {}
+interface StacksProps
+  extends StackProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
+  job: Experience;
+}
 
 export const Stacks: React.FC<StacksProps> = function Tasks(props) {
   const { job, ref, ...restProps } = props;

@@ -10,7 +10,7 @@ import { PodcastLink } from './PodcastLink';
 import { PodcastPicture } from './PodcastPicture';
 import { TitleText } from './TitleText';
 
-export type PodcastDetailsProps = {
+type PodcastDetailsProps = {
   podcast: Podcast;
 };
 

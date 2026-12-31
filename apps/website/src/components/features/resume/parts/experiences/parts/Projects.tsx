@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { H4Heading } from 'src/components/core';
 import type { Project } from 'src/data';
 
-export type ProjectsProps = {
+type ProjectsProps = {
   projects?: Project[];
   summarize?: boolean;
 };

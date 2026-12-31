@@ -2,7 +2,7 @@ import type * as React from 'react';
 
 import { H4Heading } from 'src/components/core';
 
-export type RoleTextProps = {
+type RoleTextProps = {
   role?: string;
 };
 

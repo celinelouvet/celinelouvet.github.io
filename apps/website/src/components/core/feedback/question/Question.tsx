@@ -7,7 +7,7 @@ type QuestionVariantProps = SlotRecipeProps<'question'> & {
   title?: string;
 };
 
-export interface QuestionProps
+interface QuestionProps
   extends
     Alert.RootProps,
     React.RefAttributes<HTMLDivElement>,

@@ -6,7 +6,7 @@ import { useGroupByConventions } from 'src/hooks';
 
 import { ConventionList } from './ConventionList';
 
-export type ConventionsProps = {
+type ConventionsProps = {
   resume: Resume;
 };
 

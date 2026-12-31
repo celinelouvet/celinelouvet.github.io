@@ -10,9 +10,9 @@ type TimeTextVariantProps = RecipeVariantProps<typeof timeTextRecipe> & {
   seconds?: number;
 };
 
-export interface TimeTextProps
+interface TimeTextProps
   extends
-    Omit<TextProps, 'children'>,
+    TextProps,
     React.RefAttributes<HTMLSpanElement>,
     React.PropsWithChildren<TimeTextVariantProps> {}
 

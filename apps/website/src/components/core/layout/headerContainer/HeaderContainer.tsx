@@ -6,7 +6,7 @@ import { headerContainerRecipe } from './HeaderContainer.recipe';
 
 type HeaderContainerVariantProps = RecipeVariantProps<typeof headerContainerRecipe>;
 
-export interface HeaderContainerProps
+interface HeaderContainerProps
   extends
     ContainerProps,
     React.RefAttributes<HTMLDivElement>,

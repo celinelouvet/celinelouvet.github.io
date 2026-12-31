@@ -6,7 +6,7 @@ import { pageContainerRecipe } from './PageContainer.recipe';
 
 type PageContainerVariantProps = RecipeVariantProps<typeof pageContainerRecipe>;
 
-export interface PageContainerProps
+interface PageContainerProps
   extends
     ContainerProps,
     React.RefAttributes<HTMLDivElement>,

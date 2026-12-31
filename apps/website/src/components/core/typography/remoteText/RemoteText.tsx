@@ -11,9 +11,9 @@ type RemoteTextVariantProps = RecipeVariantProps<typeof remoteTextRecipe> & {
   remote?: RemoteType;
 };
 
-export interface RemoteTextProps
+interface RemoteTextProps
   extends
-    Omit<TextProps, 'children'>,
+    TextProps,
     React.RefAttributes<HTMLSpanElement>,
     React.PropsWithChildren<RemoteTextVariantProps> {}
 

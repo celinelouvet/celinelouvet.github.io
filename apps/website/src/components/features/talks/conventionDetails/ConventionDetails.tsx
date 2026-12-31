@@ -7,7 +7,7 @@ import type { ConventionWithTalks } from 'src/data';
 
 import { Header, TalkDetails } from './parts';
 
-export type ConventionDetailsProps = {
+type ConventionDetailsProps = {
   convention: ConventionWithTalks;
 };
 

@@ -6,7 +6,7 @@ import type { Podcast } from 'src/data';
 
 import { AuthorText, DescriptionText, TitleText } from './parts';
 
-export type PodcastDetailsProps = {
+type PodcastDetailsProps = {
   podcast: Podcast;
 };
 

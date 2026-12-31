@@ -14,13 +14,10 @@ const resumeLayouts = {
   aboveLg: ResumeAboveLg,
 };
 
-export interface ResumeProps
-  extends
-    Omit<BoxProps, 'children'>,
-    React.RefAttributes<HTMLDivElement>,
-    React.PropsWithChildren<{
-      resume: Resume;
-    }> {}
+interface ResumeProps
+  extends BoxProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
+  resume: Resume;
+}
 
 export const ResumeLayout: React.FC<ResumeProps> = function ResumeLayout(props) {
   const { resume, ref, ...restProps } = props;

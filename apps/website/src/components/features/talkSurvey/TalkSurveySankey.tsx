@@ -9,14 +9,11 @@ import { H2Heading } from 'src/components/core';
 
 import { useSurveySankeyData } from './useSurveySankey.hook';
 
-export interface TalkSurveySankeyProps
-  extends
-    StackProps,
-    React.RefAttributes<HTMLDivElement>,
-    React.PropsWithChildren<{
-      talkSubjectId?: string | string[];
-      conventionId?: string | string[];
-    }> {}
+interface TalkSurveySankeyProps
+  extends StackProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
+  talkSubjectId?: string | string[];
+  conventionId?: string | string[];
+}
 
 export const TalkSurveySankey: React.FC<TalkSurveySankeyProps> = function TalkSurveySankey(props) {
   const { talkSubjectId, conventionId, ref } = props;

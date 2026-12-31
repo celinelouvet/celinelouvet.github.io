@@ -6,13 +6,10 @@ import type { Experience } from 'src/data';
 
 import { ExperienceDetails } from './ExperienceDetails';
 
-export interface SubjobsProps
-  extends
-    Omit<StackProps, 'children'>,
-    React.RefAttributes<HTMLDivElement>,
-    React.PropsWithChildren<{
-      job: Experience;
-    }> {}
+interface SubjobsProps
+  extends StackProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
+  job: Experience;
+}
 
 export const Subjobs: React.FC<SubjobsProps> = function Subjobs(props) {
   const { job, ref, ...restProps } = props;

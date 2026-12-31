@@ -11,14 +11,11 @@ import { QuestionContent } from './QuestionContent';
 import { useSurveyPoll } from './useSurveyPoll.hook';
 import type { AnswerValue } from './useSurveyPoll.hook';
 
-export interface SurveyPollProps
-  extends
-    StackProps,
-    React.RefAttributes<HTMLDivElement>,
-    React.PropsWithChildren<{
-      talkSubjectId?: string;
-      conventionId?: string;
-    }> {}
+interface SurveyPollProps
+  extends StackProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
+  talkSubjectId?: string;
+  conventionId?: string;
+}
 
 export const TalkSurveyPoll: React.FC<SurveyPollProps> = function TalkSurveyPoll(props) {
   const { talkSubjectId, conventionId, ref } = props;

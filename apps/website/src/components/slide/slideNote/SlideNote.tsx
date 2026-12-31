@@ -10,9 +10,9 @@ type SlideNotePropsVariantProps = {
   seconds?: number;
 };
 
-export interface SlideNoteProps
+interface SlideNoteProps
   extends
-    Omit<StackProps, 'children'>,
+    StackProps,
     React.RefAttributes<HTMLDivElement>,
     React.PropsWithChildren<SlideNotePropsVariantProps> {}
 

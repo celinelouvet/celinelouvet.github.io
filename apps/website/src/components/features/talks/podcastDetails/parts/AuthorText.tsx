@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { Podcast } from 'src/data';
 
-export type AuthorTextProps = Pick<Podcast, 'author'>;
+type AuthorTextProps = Pick<Podcast, 'author'>;
 
 export const AuthorText: React.FC<AuthorTextProps> = function AuthorText({ author }) {
   const { t } = useTranslation('resume', { keyPrefix: 'podcasts' });

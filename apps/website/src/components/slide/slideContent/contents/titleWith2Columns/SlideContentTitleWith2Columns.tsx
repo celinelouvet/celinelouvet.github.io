@@ -8,7 +8,7 @@ import { SlideContentTypes, colorMode } from '../../types';
 import type { ContentTitleWith2Columns } from '../../types';
 import { SlideContentFullContent } from '../fullContent';
 
-type SlideContentTitleWith2ColumnsProps = Omit<BoxProps, 'children'> &
+type SlideContentTitleWith2ColumnsProps = Omit<BoxProps, 'title'> &
   React.PropsWithChildren<ContentTitleWith2Columns>;
 
 export const SlideContentTitleWith2Columns: React.FC<SlideContentTitleWith2ColumnsProps> =

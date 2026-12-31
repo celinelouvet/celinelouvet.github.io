@@ -5,7 +5,7 @@ import * as React from 'react';
 import { HeaderAboveLg } from './headerAboveLg';
 import { HeaderBelowLg } from './headerBelowLg';
 
-export type HeaderProps = Omit<BoxProps, 'children'> & React.RefAttributes<HTMLDivElement>;
+type HeaderProps = Omit<BoxProps, 'children'> & React.RefAttributes<HTMLDivElement>;
 
 export const Header: React.FC<HeaderProps> = function Header(props) {
   const { ref, ...restProps } = props;

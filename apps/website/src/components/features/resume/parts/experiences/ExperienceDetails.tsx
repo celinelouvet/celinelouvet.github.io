@@ -7,7 +7,7 @@ import type { Experience } from 'src/data';
 import { Descriptions, Infos, Projects, RoleText, Stacks, Tasks } from './parts';
 import { Subjobs } from './Subjobs';
 
-export type ExperienceDetailsProps = {
+type ExperienceDetailsProps = {
   job: Experience;
   level: 'main' | 'sub';
 };

@@ -41,7 +41,7 @@ type SurveyResultRow = { id: string; /* … */ };
 type FailureVariantProps = SlotRecipeProps<'failure'> & {
   title?: string;
 };
-export interface FailureProps /* … */
+interface FailureProps /* … */
 
 // apps/api/src/surveyResults/updateSurveyId.ts
 type UpdateInput = { oldSurveyId: string; newSurveyId: string };

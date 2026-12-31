@@ -7,7 +7,7 @@ type ExternalLinkVariantProps = RecipeProps<'link'> & {
   href: string;
 };
 
-export interface ExternalLinkProps
+interface ExternalLinkProps
   extends
     Omit<LinkProps, 'href'>,
     React.RefAttributes<HTMLAnchorElement>,

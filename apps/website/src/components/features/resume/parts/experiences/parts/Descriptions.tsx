@@ -1,7 +1,7 @@
 import { Stack, Text } from '@chakra-ui/react';
 import type * as React from 'react';
 
-export type DescriptionsProps = {
+type DescriptionsProps = {
   descriptions?: string[];
 };
 

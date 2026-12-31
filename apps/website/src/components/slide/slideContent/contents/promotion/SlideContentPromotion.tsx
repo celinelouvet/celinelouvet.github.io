@@ -9,7 +9,7 @@ import type { ContentPromotion } from '../../types';
 import { SlideContentWith2Columns } from '../content2Columns';
 import { promotionIcon } from './icons';
 
-type SlideContentPromotionProps = Omit<BoxProps, 'children'> &
+type SlideContentPromotionProps = Omit<BoxProps, 'title'> &
   React.PropsWithChildren<ContentPromotion>;
 
 export const SlideContentPromotion: React.FC<SlideContentPromotionProps> =

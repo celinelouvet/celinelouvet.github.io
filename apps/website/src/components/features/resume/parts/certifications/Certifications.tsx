@@ -7,7 +7,7 @@ import type { Certification } from 'src/data';
 
 import { CertificationContent } from './CertificationContent';
 
-export type CertificationsProps = {
+type CertificationsProps = {
   certifications: Certification[];
 };
 

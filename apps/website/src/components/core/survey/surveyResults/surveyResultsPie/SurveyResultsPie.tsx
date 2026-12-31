@@ -13,7 +13,7 @@ type SurveyResultsPieVariantProps = RecipeVariantProps<typeof surveyResultsPieRe
   results: Record<string, number>;
 };
 
-export interface SurveyResultsPieProps
+interface SurveyResultsPieProps
   extends
     Omit<BoxProps, 'question' | 'results'>,
     React.RefAttributes<HTMLDivElement>,

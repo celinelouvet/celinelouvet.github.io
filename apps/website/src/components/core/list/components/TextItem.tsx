@@ -5,7 +5,7 @@ import type { IconType } from 'react-icons';
 import { Tooltip } from 'src/components/core';
 import { capitalize } from 'src/lib';
 
-export type TextItemProps = {
+type TextItemProps = {
   icon?: IconType;
   ariaLabel: string;
   text: string;

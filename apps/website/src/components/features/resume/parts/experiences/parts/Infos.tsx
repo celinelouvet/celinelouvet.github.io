@@ -4,7 +4,7 @@ import type * as React from 'react';
 import { DateFormatter, RemoteText } from 'src/components/core';
 import type { Experience } from 'src/data';
 
-export type InfosProps = {
+type InfosProps = {
   job: Pick<Experience, 'from' | 'to' | 'remote'>;
 };
 

@@ -5,7 +5,7 @@ import * as React from 'react';
 import { useCurrentPosition, useSlideSize, useWindowSize } from './hooks';
 import type { Content } from './types';
 
-type SlideDeckForContentProps = Omit<BoxProps, 'children'> &
+type SlideDeckForContentProps = BoxProps &
   React.RefAttributes<HTMLDivElement> &
   React.PropsWithChildren<Content>;
 

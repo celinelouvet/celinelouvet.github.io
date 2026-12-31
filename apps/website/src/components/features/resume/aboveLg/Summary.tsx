@@ -7,7 +7,7 @@ import type { Resume } from 'src/data';
 
 import { Infos, Remotes, Skills, Socials } from '../parts';
 
-export type SummaryProps = Omit<ChakraStackProps, 'children'> & {
+type SummaryProps = Omit<ChakraStackProps, 'children'> & {
   resume: Resume;
 };
 

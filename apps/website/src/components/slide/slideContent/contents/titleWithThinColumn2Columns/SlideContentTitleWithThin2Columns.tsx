@@ -6,7 +6,7 @@ import { H2Heading, H3Heading } from 'src/components/core';
 
 import type { ContentTitleWithThin2Columns } from '../../types';
 
-type SlideContentTitleWithThin2ColumnsProps = Omit<BoxProps, 'children'> &
+type SlideContentTitleWithThin2ColumnsProps = Omit<BoxProps, 'title'> &
   React.PropsWithChildren<ContentTitleWithThin2Columns>;
 
 export const SlideContentTitleWithThin2Columns: React.FC<SlideContentTitleWithThin2ColumnsProps> =
