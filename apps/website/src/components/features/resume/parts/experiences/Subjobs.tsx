@@ -10,9 +10,9 @@ export interface SubjobsProps
   extends
     Omit<StackProps, 'children'>,
     React.RefAttributes<HTMLDivElement>,
-    React.PropsWithChildren<{
-      job: Experience;
-    }> {}
+    React.PropsWithChildren {
+  job: Experience;
+}
 
 export const Subjobs: React.FC<SubjobsProps> = function Subjobs(props) {
   const { job, ref, ...restProps } = props;

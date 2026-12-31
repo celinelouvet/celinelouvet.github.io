@@ -9,13 +9,10 @@ import { H2Heading, Link, SurveyQuestionResults } from 'src/components/core';
 import { useSurveyResults } from './useSurveyResults.hook';
 
 export interface SurveyResultsProps
-  extends
-    StackProps,
-    React.RefAttributes<HTMLDivElement>,
-    React.PropsWithChildren<{
-      talkSubjectId?: string;
-      conventionId?: string;
-    }> {}
+  extends StackProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
+  talkSubjectId?: string;
+  conventionId?: string;
+}
 
 export const TalkSurveyResults: React.FC<SurveyResultsProps> = function TalkSurveyResults(props) {
   const { talkSubjectId, conventionId, ref } = props;

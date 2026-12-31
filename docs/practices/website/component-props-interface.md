@@ -17,7 +17,9 @@ paths:
 
 Components that wrap a Chakra element declare `export interface XProps extends ChakraProps,
 React.RefAttributes<HTMLXElement>, React.PropsWithChildren<XVariantProps> {}` with
-`type XVariantProps = RecipeVariantProps<typeof xRecipe>` (or `SlotRecipeProps<'x'>`).
+`type XVariantProps = RecipeVariantProps<typeof xRecipe>` (or `SlotRecipeProps<'x'>`). The
+component's own props go in the interface body, never in an object literal inside `extends`
+(`React.PropsWithChildren<{…}>`).
 
 ## Rationale
 
@@ -49,6 +51,14 @@ export interface PageContainerProps
     React.PropsWithChildren<PageContainerVariantProps> {}
 ```
 
+```tsx
+// apps/website/src/components/features/resume/Resume.tsx
+export interface ResumeProps
+  extends Omit<BoxProps, 'children'>, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
+  resume: Resume;
+}
+```
+
 ## Enforcement
 
 ### Automated
@@ -65,6 +75,7 @@ When reviewing a PR that touches files matching `apps/website/src/components/**/
 - [ ] Recipe variants re-declared by hand instead of `RecipeVariantProps<typeof xRecipe>` /
       `SlotRecipeProps<'x'>`
 - [ ] Props not extending the Chakra props of the rendered root
+- [ ] Own props in an object literal inside `extends` (`React.PropsWithChildren<{ resume: Resume }>`)
 - [ ] Do not flag `components/ui` or slide decks
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.
@@ -75,3 +86,4 @@ Flag any violations with a reference to this practice and a suggestion for how t
 | -------- | ---------- | ------------------------------------------------------ |
 | Standard | 2026-12-22 | Extracted from code                                    |
 | Standard | 2026-12-30 | Renamed from `forward-ref-props-interface`; adds `ref` |
+| Standard | 2026-12-31 | Own props in the interface body                        |

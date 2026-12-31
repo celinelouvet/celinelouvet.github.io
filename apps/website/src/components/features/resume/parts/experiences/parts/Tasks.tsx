@@ -10,9 +10,9 @@ export interface TasksProps
   extends
     Omit<StackProps, 'children'>,
     React.RefAttributes<HTMLDivElement>,
-    React.PropsWithChildren<{
-      job: Experience;
-    }> {}
+    React.PropsWithChildren {
+  job: Experience;
+}
 
 export const Tasks: React.FC<TasksProps> = function Tasks(props) {
   const { job, ref, ...restProps } = props;
