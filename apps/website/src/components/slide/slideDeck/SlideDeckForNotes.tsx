@@ -34,32 +34,34 @@ const getSize = (preview: boolean) => {
   };
 };
 
-type NoteProps = React.PropsWithChildren<{ slides: Slide[]; position: number }>;
+type NoteProps = { slides: Slide[]; position: number };
 
-const Note: React.FC<NoteProps> = ({ slides, position }) => (
-  <>
-    {slides.map(({ note }, index) => (
-      <Stack
-        width="100%"
-        height="100%"
-        key={`note-${index}`}
-        display={index !== position ? 'none' : ''}
-        userSelect="none"
-        fontSize="brand.75"
-      >
-        {note}
-      </Stack>
-    ))}
-  </>
-);
+const Note: React.FC<NoteProps> = function Note({ slides, position }) {
+  return (
+    <>
+      {slides.map(({ note }, index) => (
+        <Stack
+          width="100%"
+          height="100%"
+          key={`note-${index}`}
+          display={index !== position ? 'none' : ''}
+          userSelect="none"
+          fontSize="brand.75"
+        >
+          {note}
+        </Stack>
+      ))}
+    </>
+  );
+};
 
-type SlideProps = React.PropsWithChildren<{
+type SlideProps = {
   slides: Slide[];
   position: number;
   preview?: boolean;
-}>;
+};
 
-const Slide: React.FC<SlideProps> = ({ slides, position, preview = false }) => {
+const Slide: React.FC<SlideProps> = function Slide({ slides, position, preview = false }) {
   const size = getSize(preview);
   const contentProps = useSlideSize(size);
 
