@@ -7,10 +7,7 @@ import { H4Heading } from 'src/components/core';
 import type { Experience } from 'src/data';
 
 export interface TasksProps
-  extends
-    Omit<StackProps, 'children'>,
-    React.RefAttributes<HTMLDivElement>,
-    React.PropsWithChildren {
+  extends StackProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
   job: Experience;
 }
 

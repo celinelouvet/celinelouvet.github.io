@@ -5,8 +5,7 @@ import type * as React from 'react';
 import { colorMode } from '../../types';
 import type { ContentFullContent } from '../../types';
 
-type SlideContentFullContentProps = Omit<BoxProps, 'children'> &
-  React.PropsWithChildren<ContentFullContent>;
+type SlideContentFullContentProps = BoxProps & React.PropsWithChildren<ContentFullContent>;
 
 export const SlideContentFullContent: React.FC<SlideContentFullContentProps> =
   function SlideContentFullContent(props) {

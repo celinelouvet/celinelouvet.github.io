@@ -6,7 +6,7 @@ import { H1Heading } from 'src/components/core';
 
 import type { ContentSectionTitle } from '../../types';
 
-type SlideContentSectionTitleProps = Omit<BoxProps, 'children'> &
+type SlideContentSectionTitleProps = Omit<BoxProps, 'title'> &
   React.PropsWithChildren<ContentSectionTitle>;
 
 export const SlideContentSectionTitle: React.FC<SlideContentSectionTitleProps> =

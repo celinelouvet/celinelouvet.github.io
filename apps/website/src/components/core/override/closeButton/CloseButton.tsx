@@ -9,7 +9,7 @@ type CloseButtonVariantProps = RecipeVariantProps<typeof closeButtonRecipe>;
 
 export interface CloseButtonProps
   extends
-    Omit<IconButtonProps, 'children'>,
+    IconButtonProps,
     React.RefAttributes<HTMLButtonElement>,
     React.PropsWithChildren<CloseButtonVariantProps> {}
 

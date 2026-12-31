@@ -8,8 +8,7 @@ import { SlideContentTypes, colorMode } from '../../types';
 import type { ContentEndTitle } from '../../types';
 import { SlideContentFullContent } from '../fullContent';
 
-type SlideContentEndTitleProps = Omit<BoxProps, 'children'> &
-  React.PropsWithChildren<ContentEndTitle>;
+type SlideContentEndTitleProps = BoxProps & React.PropsWithChildren<ContentEndTitle>;
 
 export const SlideContentEndTitle: React.FC<SlideContentEndTitleProps> =
   function SlideContentEndTitle(props) {

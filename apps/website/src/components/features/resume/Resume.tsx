@@ -15,7 +15,7 @@ const resumeLayouts = {
 };
 
 export interface ResumeProps
-  extends Omit<BoxProps, 'children'>, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
+  extends BoxProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
   resume: Resume;
 }
 

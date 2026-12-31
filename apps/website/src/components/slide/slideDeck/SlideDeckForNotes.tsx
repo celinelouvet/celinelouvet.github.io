@@ -78,7 +78,7 @@ const Slide: React.FC<SlideProps> = function Slide({ slides, position, preview =
   );
 };
 
-export type SlideDeckForNotesProps = Omit<BoxProps, 'children'> &
+export type SlideDeckForNotesProps = BoxProps &
   React.RefAttributes<HTMLDivElement> &
   React.PropsWithChildren<Notes>;
 

@@ -9,7 +9,7 @@ import { SlideDeckForPrintNotes } from './SlideDeckForPrintNotes';
 import { ViewTypes } from './types';
 import type { All } from './types';
 
-export type SlideDeckProps = Omit<BoxProps, 'children'> &
+export type SlideDeckProps = BoxProps &
   React.RefAttributes<HTMLDivElement> &
   React.PropsWithChildren<All>;
 

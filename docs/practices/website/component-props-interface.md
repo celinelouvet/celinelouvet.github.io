@@ -19,7 +19,9 @@ Components that wrap a Chakra element declare `export interface XProps extends C
 React.RefAttributes<HTMLXElement>, React.PropsWithChildren<XVariantProps> {}` with
 `type XVariantProps = RecipeVariantProps<typeof xRecipe>` (or `SlotRecipeProps<'x'>`). The
 component's own props go in the interface body, never in an object literal inside `extends`
-(`React.PropsWithChildren<{…}>`).
+(`React.PropsWithChildren<{…}>`). Don't `Omit` `children` from the Chakra props next to
+`React.PropsWithChildren`, which adds back the same `React.ReactNode`: `Omit<ChakraProps, 'children'>`
+is only for props that don't include `React.PropsWithChildren`.
 
 ## Rationale
 
@@ -54,7 +56,7 @@ export interface PageContainerProps
 ```tsx
 // apps/website/src/components/features/resume/Resume.tsx
 export interface ResumeProps
-  extends Omit<BoxProps, 'children'>, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
+  extends BoxProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
   resume: Resume;
 }
 ```
@@ -75,6 +77,7 @@ When reviewing a PR that touches files matching `apps/website/src/components/**/
 - [ ] Recipe variants re-declared by hand instead of `RecipeVariantProps<typeof xRecipe>` /
       `SlotRecipeProps<'x'>`
 - [ ] Props not extending the Chakra props of the rendered root
+- [ ] `Omit<ChakraProps, 'children'>` next to `React.PropsWithChildren`
 - [ ] Own props in an object literal inside `extends` (`React.PropsWithChildren<{ resume: Resume }>`)
 - [ ] Do not flag `components/ui` or slide decks
 
@@ -82,8 +85,8 @@ Flag any violations with a reference to this practice and a suggestion for how t
 
 ## Stage History
 
-| Stage    | Date       | Notes                                                  |
-| -------- | ---------- | ------------------------------------------------------ |
-| Standard | 2026-12-22 | Extracted from code                                    |
-| Standard | 2026-12-30 | Renamed from `forward-ref-props-interface`; adds `ref` |
-| Standard | 2026-12-31 | Own props in the interface body                        |
+| Stage    | Date       | Notes                                                               |
+| -------- | ---------- | ------------------------------------------------------------------- |
+| Standard | 2026-12-22 | Extracted from code                                                 |
+| Standard | 2026-12-30 | Renamed from `forward-ref-props-interface`; adds `ref`              |
+| Standard | 2026-12-31 | Own props in the interface body; no `Omit` of `children` added back |

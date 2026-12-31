@@ -6,7 +6,7 @@ import type { Slide } from '../types';
 import { useSlideSize, useWindowSize } from './hooks';
 import type { PrintNotes } from './types';
 
-export type SlideDeckForPrintNotesProps = Omit<BoxProps, 'children'> &
+export type SlideDeckForPrintNotesProps = BoxProps &
   React.RefAttributes<HTMLDivElement> &
   React.PropsWithChildren<PrintNotes>;
 

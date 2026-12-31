@@ -5,7 +5,7 @@ import * as React from 'react';
 import { useSlideSize, useWindowSize } from './hooks';
 import type { Print } from './types';
 
-type SlideDeckForPrintProps = Omit<BoxProps, 'children'> &
+type SlideDeckForPrintProps = BoxProps &
   React.RefAttributes<HTMLDivElement> &
   React.PropsWithChildren<Print>;
 

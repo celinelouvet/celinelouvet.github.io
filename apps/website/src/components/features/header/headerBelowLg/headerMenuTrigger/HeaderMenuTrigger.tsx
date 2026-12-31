@@ -13,7 +13,7 @@ type HeaderMenuTriggerVariantProps = RecipeVariantProps<typeof headerMenuTrigger
 
 export interface HeaderMenuTriggerProps
   extends
-    Omit<IconButtonProps, 'children'>,
+    IconButtonProps,
     React.RefAttributes<HTMLButtonElement>,
     React.PropsWithChildren<HeaderMenuTriggerVariantProps> {}
 
