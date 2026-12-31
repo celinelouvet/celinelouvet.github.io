@@ -59,7 +59,7 @@ interface SlideDeckForContentProps
 // apps/website/src/data/models.ts
 export interface Period {
   from: string;
-  to?: string;
+  to?: string | undefined;
 }
 
 export interface Education extends Period {
@@ -123,6 +123,7 @@ Flag any violations with a reference to this practice and a suggestion for how t
 
 ## Stage History
 
-| Stage    | Date       | Notes               |
-| -------- | ---------- | ------------------- |
-| Standard | 2026-12-30 | Adopted (design #9) |
+| Stage    | Date       | Notes                                                        |
+| -------- | ---------- | ------------------------------------------------------------ |
+| Standard | 2026-12-30 | Adopted (design #9)                                          |
+| Standard | 2026-12-31 | `Period.to` accepts `undefined` (`members-accept-undefined`) |

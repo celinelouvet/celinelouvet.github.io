@@ -10,8 +10,8 @@ import { useSurveyResults } from './useSurveyResults.hook';
 
 interface SurveyResultsProps
   extends StackProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
-  talkSubjectId?: string;
-  conventionId?: string;
+  talkSubjectId: string | undefined;
+  conventionId: string | undefined;
 }
 
 export const TalkSurveyResults: React.FC<SurveyResultsProps> = function TalkSurveyResults(props) {

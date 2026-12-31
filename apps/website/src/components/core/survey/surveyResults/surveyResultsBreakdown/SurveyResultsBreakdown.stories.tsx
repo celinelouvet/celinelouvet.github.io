@@ -31,7 +31,7 @@ export const SurveyResultsBreakdown: Story = {
     results: { yes: 10, no: 20 },
   },
 
-  render: ({ question, results }) => {
+  render: (args) => {
     return (
       <Stack gap="4">
         <Box alignItems="flex-end">
@@ -43,7 +43,7 @@ export const SurveyResultsBreakdown: Story = {
           </Card.Header>
           <Card.Body>
             <Center>
-              <SurveyResultsBreakdownComponent question={question} results={{}} />
+              <SurveyResultsBreakdownComponent {...args} results={{}} />
             </Center>
           </Card.Body>
         </Card.Root>
@@ -54,7 +54,7 @@ export const SurveyResultsBreakdown: Story = {
           </Card.Header>
           <Card.Body>
             <Center>
-              <SurveyResultsBreakdownComponent question={question} results={results} />
+              <SurveyResultsBreakdownComponent {...args} />
             </Center>
           </Card.Body>
         </Card.Root>

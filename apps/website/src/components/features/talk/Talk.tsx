@@ -10,7 +10,7 @@ import { Descriptions, Surveys } from './parts';
 
 interface TalkProps {
   resume: Resume;
-  talkSubjectId?: string | string[];
+  talkSubjectId: string | string[] | undefined;
 }
 
 export const Talk: React.FC<TalkProps> = function Talk({ resume, talkSubjectId }) {

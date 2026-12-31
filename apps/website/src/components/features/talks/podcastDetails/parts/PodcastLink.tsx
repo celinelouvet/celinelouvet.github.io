@@ -5,7 +5,7 @@ import type { Links } from 'src/data';
 
 interface PodcastLinkProps {
   type: keyof Links;
-  links?: Links;
+  links: Links | undefined;
 }
 
 export const PodcastLink: React.FC<PodcastLinkProps> = function PodcastLink(props) {

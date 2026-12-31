@@ -3,10 +3,10 @@ import type { BoxProps } from '@chakra-ui/react';
 import type * as React from 'react';
 
 import { DateFormatter, H2Heading, H3Heading, Picture } from 'src/components/core';
+import { SlideContentWith2Columns } from 'src/components/slide/slideContent/contents/content2Columns';
+import { SlideContentTypes, colorMode } from 'src/components/slide/slideContent/types';
+import type { ContentPromotion } from 'src/components/slide/slideContent/types';
 
-import { SlideContentTypes, colorMode } from '../../types';
-import type { ContentPromotion } from '../../types';
-import { SlideContentWith2Columns } from '../content2Columns';
 import { promotionIcon } from './icons';
 
 interface SlideContentPromotionProps
@@ -70,54 +70,84 @@ export const SlideContentPromotion: React.FC<SlideContentPromotionProps> =
     );
   };
 
-const Title: React.FC<{ title: string }> = ({ title }) => (
-  <Center w="100%" flexDirection="column">
-    {title.split('\n').map((line, i) => (
-      <H2Heading key={i} textAlign="center" variant="slide" size="md">
-        {line}
-      </H2Heading>
-    ))}
-  </Center>
-);
+interface TitleProps {
+  title: string;
+}
 
-const Day: React.FC<{ time?: string }> = ({ time }) => (
-  <Flex w="100%" gap="brand.50" alignItems="center">
-    <Icon as={promotionIcon('day')} boxSize="brand.125" />
-    {time ? (
-      <DateFormatter
-        type="date"
-        dateFormat="d MMMM yyyy"
-        when={time}
-        variant="slide"
-        color="white"
-      />
-    ) : (
-      <chakra.span>Date inconnue</chakra.span>
-    )}
-  </Flex>
-);
+const Title: React.FC<TitleProps> = function Title({ title }) {
+  return (
+    <Center w="100%" flexDirection="column">
+      {title.split('\n').map((line, i) => (
+        <H2Heading key={i} textAlign="center" variant="slide" size="md">
+          {line}
+        </H2Heading>
+      ))}
+    </Center>
+  );
+};
 
-const Time: React.FC<{ time?: string }> = ({ time }) => (
-  <Flex w="100%" gap="brand.50" alignItems="center">
-    <Icon as={promotionIcon('time')} boxSize="brand.125" />
-    {time ? (
-      <DateFormatter type="date" dateFormat="h:mm" when={time} variant="slide" color="white" />
-    ) : (
-      <chakra.span>Heure inconnue</chakra.span>
-    )}
-  </Flex>
-);
+interface DayProps {
+  time: string | undefined;
+}
 
-const Convention: React.FC<{ convention: string }> = ({ convention }) => (
-  <Flex w="100%" gap="brand.50" alignItems="center">
-    <Icon as={promotionIcon('convention')} boxSize="brand.125" />
-    <chakra.span>{convention}</chakra.span>
-  </Flex>
-);
+const Day: React.FC<DayProps> = function Day({ time }) {
+  return (
+    <Flex w="100%" gap="brand.50" alignItems="center">
+      <Icon as={promotionIcon('day')} boxSize="brand.125" />
+      {time ? (
+        <DateFormatter
+          type="date"
+          dateFormat="d MMMM yyyy"
+          when={time}
+          variant="slide"
+          color="white"
+        />
+      ) : (
+        <chakra.span>Date inconnue</chakra.span>
+      )}
+    </Flex>
+  );
+};
 
-const Room: React.FC<{ room?: string }> = ({ room }) => (
-  <Flex w="100%" gap="brand.50" alignItems="center">
-    <Icon as={promotionIcon('room')} boxSize="brand.125" />
-    {room ? <chakra.span>{room}</chakra.span> : <chakra.span>Salle inconnue</chakra.span>}
-  </Flex>
-);
+interface TimeProps {
+  time: string | undefined;
+}
+
+const Time: React.FC<TimeProps> = function Time({ time }) {
+  return (
+    <Flex w="100%" gap="brand.50" alignItems="center">
+      <Icon as={promotionIcon('time')} boxSize="brand.125" />
+      {time ? (
+        <DateFormatter type="date" dateFormat="h:mm" when={time} variant="slide" color="white" />
+      ) : (
+        <chakra.span>Heure inconnue</chakra.span>
+      )}
+    </Flex>
+  );
+};
+
+interface ConventionProps {
+  convention: string;
+}
+
+const Convention: React.FC<ConventionProps> = function Convention({ convention }) {
+  return (
+    <Flex w="100%" gap="brand.50" alignItems="center">
+      <Icon as={promotionIcon('convention')} boxSize="brand.125" />
+      <chakra.span>{convention}</chakra.span>
+    </Flex>
+  );
+};
+
+interface RoomProps {
+  room: string | undefined;
+}
+
+const Room: React.FC<RoomProps> = function Room({ room }) {
+  return (
+    <Flex w="100%" gap="brand.50" alignItems="center">
+      <Icon as={promotionIcon('room')} boxSize="brand.125" />
+      {room ? <chakra.span>{room}</chakra.span> : <chakra.span>Salle inconnue</chakra.span>}
+    </Flex>
+  );
+};

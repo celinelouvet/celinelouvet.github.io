@@ -15,3 +15,4 @@ Read the practices relevant to your change.
 | [story-fn-callbacks](story-fn-callbacks.md)                             | Pass `fn()` for callback args                                                                                          |
 | [story-real-resume-data](story-real-resume-data.md)                     | Use real data: `import resume from 'src/data/data.fr'`                                                                 |
 | [story-variant-grid-for-each](story-variant-grid-for-each.md)           | Variant grids loop `<For each={variants}>` over an `as const` array                                                    |
+| [members-accept-undefined](../website/members-accept-undefined.md)      | A story that passes an optional arg back to the component spreads the args (`<X {...args} />`)                         |

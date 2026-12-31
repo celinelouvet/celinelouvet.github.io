@@ -49,7 +49,7 @@ export interface Convention {
 
 export interface Period {
   from: string;
-  to?: string;
+  to?: string | undefined;
 }
 ```
 
@@ -70,6 +70,7 @@ Flag any violations with a reference to this practice and a suggestion for how t
 
 ## Stage History
 
-| Stage    | Date       | Notes               |
-| -------- | ---------- | ------------------- |
-| Standard | 2026-12-22 | Extracted from code |
+| Stage    | Date       | Notes                                                        |
+| -------- | ---------- | ------------------------------------------------------------ |
+| Standard | 2026-12-22 | Extracted from code                                          |
+| Standard | 2026-12-31 | `Period.to` accepts `undefined` (`members-accept-undefined`) |

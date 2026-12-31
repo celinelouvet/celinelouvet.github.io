@@ -6,8 +6,8 @@ import { H4Heading } from 'src/components/core';
 import type { Project } from 'src/data';
 
 interface ProjectsProps {
-  projects?: Project[];
-  summarize?: boolean;
+  projects: Project[] | undefined;
+  summarize: boolean | undefined;
 }
 
 export const Projects: React.FC<ProjectsProps> = function Projects({

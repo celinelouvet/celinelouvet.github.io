@@ -9,7 +9,7 @@ interface ThumbsUpVariantProps extends SlotRecipeProps<'thumbsUp'> {
 
 interface ThumbsUpProps
   extends
-    Alert.RootProps,
+    Omit<Alert.RootProps, 'title'>,
     React.RefAttributes<HTMLDivElement>,
     React.PropsWithChildren<ThumbsUpVariantProps> {}
 

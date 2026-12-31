@@ -9,7 +9,7 @@ interface FailureVariantProps extends SlotRecipeProps<'failure'> {
 
 interface FailureProps
   extends
-    Alert.RootProps,
+    Omit<Alert.RootProps, 'title'>,
     React.RefAttributes<HTMLDivElement>,
     React.PropsWithChildren<FailureVariantProps> {}
 
