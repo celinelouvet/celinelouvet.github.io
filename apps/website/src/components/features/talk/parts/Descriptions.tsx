@@ -3,9 +3,9 @@ import type * as React from 'react';
 
 import type { TalkSubject } from 'src/data';
 
-type DescriptionsProps = {
+interface DescriptionsProps {
   descriptions: TalkSubject['descriptions'];
-};
+}
 
 export const Descriptions: React.FC<DescriptionsProps> = function Descriptions({
   descriptions = [],

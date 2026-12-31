@@ -10,9 +10,9 @@ import { PodcastLink } from './PodcastLink';
 import { PodcastPicture } from './PodcastPicture';
 import { TitleText } from './TitleText';
 
-type PodcastDetailsProps = {
+interface PodcastDetailsProps {
   podcast: Podcast;
-};
+}
 
 export const PodcastDetails: React.FC<PodcastDetailsProps> = function PodcastDetails({ podcast }) {
   const { author, title, description, links } = podcast;

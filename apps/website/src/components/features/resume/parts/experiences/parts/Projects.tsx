@@ -5,10 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { H4Heading } from 'src/components/core';
 import type { Project } from 'src/data';
 
-type ProjectsProps = {
+interface ProjectsProps {
   projects?: Project[];
   summarize?: boolean;
-};
+}
 
 export const Projects: React.FC<ProjectsProps> = function Projects({
   projects,

@@ -4,9 +4,9 @@ import type * as React from 'react';
 import { H1Heading, H2Heading } from 'src/components/core';
 import type { Resume } from 'src/data';
 
-type MainTitleProps = {
+interface MainTitleProps {
   resume: Resume;
-};
+}
 
 export const MainTitle: React.FC<MainTitleProps> = function MainTitle({ resume }) {
   const fullname = `${resume.firstname} ${resume.lastname}`;

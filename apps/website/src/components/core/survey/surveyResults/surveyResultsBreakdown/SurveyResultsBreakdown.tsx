@@ -7,11 +7,11 @@ import { BsArrowRight } from 'react-icons/bs';
 import { useQuestionResults } from '../useQuestionResults.hook';
 import { surveyResultsBreakdownRecipe } from './SurveyResultsBreakdown.recipe';
 
-type VoteResult = {
+interface VoteResult {
   title: string;
   value: number;
   percentage: number;
-};
+}
 
 const SurveyVotes: React.FC<{ result: VoteResult }> = ({ result }) => {
   const { title, value, percentage } = result;

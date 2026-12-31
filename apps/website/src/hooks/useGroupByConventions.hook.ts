@@ -2,11 +2,11 @@ import { compareDesc, isAfter, isBefore } from 'date-fns';
 
 import type { Convention, ConventionWithTalks, Talk, TalkSubject } from 'src/data';
 
-type HookType = {
+interface HookType {
   conventions: Map<string, Convention>;
   talks: Talk[];
   talkSubjects: Map<string, TalkSubject>;
-};
+}
 
 export const useGroupByConventions = ({ conventions, talks, talkSubjects }: HookType) => {
   const today = new Date();

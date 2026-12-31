@@ -10,9 +10,9 @@ import { Menu } from './Menu';
 import { PodcastList } from './PodcastList';
 import { SubjectList } from './SubjectList';
 
-type TalksProps = {
+interface TalksProps {
   resume: Resume;
-};
+}
 
 export const Talks: React.FC<TalksProps> = function Talks({ resume }) {
   const { t } = useTranslation('talks');

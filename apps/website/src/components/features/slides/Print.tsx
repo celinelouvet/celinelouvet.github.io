@@ -4,9 +4,9 @@ import { SlideDeck, ViewTypes } from 'src/components/slide';
 
 import { useSlideDeck } from './useSlideDeck.hook';
 
-type PrintProps = {
+interface PrintProps {
   talkSubjectId?: string;
-};
+}
 
 export const Print: React.FC<PrintProps> = function Print({ talkSubjectId }) {
   const { error, slideDeck } = useSlideDeck(talkSubjectId);

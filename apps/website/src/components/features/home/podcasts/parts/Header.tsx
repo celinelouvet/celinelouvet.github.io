@@ -7,9 +7,9 @@ import type { Podcast } from 'src/data';
 import { DateLanguage } from './DateLanguage';
 import { EpisodeText } from './EpisodeText';
 
-type HeaderProps = {
+interface HeaderProps {
   podcast: Podcast;
-};
+}
 
 export const Header: React.FC<HeaderProps> = function Header({ podcast }) {
   const { name, episode, language, when } = podcast;

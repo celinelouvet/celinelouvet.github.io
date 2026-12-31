@@ -18,7 +18,11 @@ type Size = (typeof sizes)[number];
 const variants = ['subtle', 'solid', 'outline', 'surface'] as const;
 type Variant = (typeof variants)[number];
 
-type ItemProps = { label: string; size?: Size; variant?: Variant };
+interface ItemProps {
+  label: string;
+  size?: Size;
+  variant?: Variant;
+}
 
 export const Tag: Story = {
   render: () => {

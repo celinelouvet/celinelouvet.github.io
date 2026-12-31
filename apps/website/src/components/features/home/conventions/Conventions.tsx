@@ -6,9 +6,9 @@ import { useGroupByConventions } from 'src/hooks';
 
 import { ConventionList } from './ConventionList';
 
-type ConventionsProps = {
+interface ConventionsProps {
   resume: Resume;
-};
+}
 
 export const Conventions: React.FC<ConventionsProps> = function Conventions({ resume }) {
   const { alreadyDoneConventions, comingConventions } = useGroupByConventions(resume);

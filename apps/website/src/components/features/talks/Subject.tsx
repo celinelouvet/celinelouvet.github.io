@@ -18,10 +18,10 @@ import { H3Heading, Link } from 'src/components/core';
 import type { TalkSubject } from 'src/data';
 import { useLogger } from 'src/hooks';
 
-type PossibleSubjectProps = {
+interface PossibleSubjectProps {
   subjectId: string;
   subject: TalkSubject;
-};
+}
 
 export const Subject: React.FC<PossibleSubjectProps> = function Subject({ subjectId, subject }) {
   const { topic, summary, availableForCfp, descriptions } = subject;

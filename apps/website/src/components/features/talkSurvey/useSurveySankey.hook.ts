@@ -5,10 +5,10 @@ import { highwayToFailSurveyFr as survey } from 'src/data/talks/highwayToFail';
 
 import { useSurveyResults } from './useSurveyResults.hook';
 
-type QuestionToShow = {
+interface QuestionToShow {
   id: string;
   question: SurveyPollChoiceQuestion;
-};
+}
 
 type DataNode = [string, string, number | string];
 

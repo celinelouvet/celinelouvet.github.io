@@ -10,9 +10,9 @@ import { ColorModeItem } from './ColorModeItem';
 import { modes } from './colorModes';
 import { useChangeColorMode } from './useChangeColorMode.hook';
 
-type ColorModeMenuInnerProps = {
+interface ColorModeMenuInnerProps {
   log: ReturnType<typeof useLogger>['log'];
-};
+}
 
 export const ColorModeMenuInner: React.FC<ColorModeMenuInnerProps> = function ColorModeMenuInner({
   log,

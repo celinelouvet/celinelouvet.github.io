@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next';
 
 import { H2Heading } from 'src/components/core';
 
-type DescriptionProps = {
+interface DescriptionProps {
   descriptions: string[];
-};
+}
 
 export const Description: React.FC<DescriptionProps> = function Description({ descriptions }) {
   const { t } = useTranslation('resume', { keyPrefix: 'description' });

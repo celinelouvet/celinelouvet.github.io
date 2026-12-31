@@ -1,37 +1,37 @@
 import type { SurveyPoll } from '@repo/models';
 
-export type Certification = {
+export interface Certification {
   topic: string;
   company: string;
   when: string;
-};
+}
 
-export type Convention = {
+export interface Convention {
   name: string;
   language: string;
   start: string;
   end?: string;
   program?: string;
-};
+}
 
-export type Links = {
+export interface Links {
   slides?: string;
   video?: string;
   audio?: string;
   feedbacks?: string;
-};
+}
 
-export type Period = {
+export interface Period {
   from: string;
   to?: string;
-};
+}
 
-export type Platform = {
+export interface Platform {
   type: string;
   technos: string[];
-};
+}
 
-export type Podcast = {
+export interface Podcast {
   name: string;
   author?: string;
   title?: string;
@@ -41,51 +41,51 @@ export type Podcast = {
   when: string;
   links?: Links;
   pictureId?: string;
-};
+}
 
-export type Project = {
+export interface Project {
   name: string;
   description: string;
-};
+}
 
 export type RemoteType = 'FULLTIME' | 'HYBRID' | 'NONE';
-export type Remote = {
+export interface Remote {
   type: RemoteType;
   where: string;
-};
+}
 
-export type Social = {
+export interface Social {
   name: string;
   handle: string;
   link: string;
-};
+}
 
-export type Stack = {
+export interface Stack {
   type: string;
   technos: (string | Platform)[];
-};
+}
 
-export type TalkSubject = {
+export interface TalkSubject {
   availableForCfp: boolean;
   topic: string;
   summary?: string;
   descriptions?: string[];
   survey?: SurveyPoll;
-};
+}
 
-export type Talk = {
+export interface Talk {
   subjectId: string;
   conventionId: string;
   when: string;
   links?: Links;
   pictureId?: string;
-};
+}
 
-export type Training = {
+export interface Training {
   topic: string;
   company: string;
   when: string;
-};
+}
 
 export type Education = Period & {
   school: string;
@@ -94,16 +94,16 @@ export type Education = Period & {
   speciality?: string;
 };
 
-export type Task = {
+export interface Task {
   name: string;
   subtasks?: Task[];
-};
+}
 
-type Role = {
+interface Role {
   role?: string;
   descriptions?: string[];
   tasks?: Task[];
-};
+}
 
 export type Experience = Period &
   Role & {
@@ -115,7 +115,7 @@ export type Experience = Period &
     stacks?: Stack[];
   };
 
-export type Resume = {
+export interface Resume {
   firstname: string;
   lastname: string;
   birthdate: string;
@@ -140,7 +140,7 @@ export type Resume = {
   trainings: Training[];
   certifications: Certification[];
   volunteering: Volunteering[];
-};
+}
 
 export type ConventionWithDate = Convention & { when: string };
 export type TalkWithConventions = TalkSubject & Talk & { conventions: ConventionWithDate[] };

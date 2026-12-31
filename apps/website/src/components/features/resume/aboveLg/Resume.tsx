@@ -8,9 +8,9 @@ import { MainTitle } from './MainTitle';
 import { Menu } from './Menu';
 import { Summary } from './Summary';
 
-type ResumeContentProps = {
+interface ResumeContentProps {
   resume: Resume;
-};
+}
 
 export const ResumeContent: React.FC<ResumeContentProps> = function ResumeContent({ resume }) {
   function scrollTo(id: string) {

@@ -5,10 +5,10 @@ import { PieChart } from 'react-minimal-pie-chart';
 
 import { useQuestionResults } from 'src/components/core';
 
-type SurveyResultsPieProps = {
+interface SurveyResultsPieProps {
   question: SurveyPollChoiceQuestion;
   results: Record<string, number>;
-};
+}
 
 export const SurveyResultsPie: React.FC<SurveyResultsPieProps> = function SurveyResultsPie({
   question,

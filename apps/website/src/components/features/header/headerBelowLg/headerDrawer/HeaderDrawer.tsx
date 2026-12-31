@@ -6,11 +6,11 @@ import { CloseButton } from 'src/components/core';
 import { sections } from '../../sections';
 import { HeaderDrawerButton } from '../headerDrawerButton';
 
-type HeaderDrawerProps = {
+interface HeaderDrawerProps {
   title: string;
   open: boolean;
   toggle: () => void;
-};
+}
 
 export const HeaderDrawer: React.FC<HeaderDrawerProps> = function HeaderDrawer({
   title,

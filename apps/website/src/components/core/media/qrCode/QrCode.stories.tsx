@@ -14,7 +14,9 @@ type Story = StoryObj<typeof meta>;
 const variants = ['light', 'dark'] as const;
 type Variant = (typeof variants)[number];
 
-type ItemProps = { variant: Variant };
+interface ItemProps {
+  variant: Variant;
+}
 
 export const QrCode: Story = {
   args: { value: 'https://chakra-ui.com/docs/components/qr-code' },

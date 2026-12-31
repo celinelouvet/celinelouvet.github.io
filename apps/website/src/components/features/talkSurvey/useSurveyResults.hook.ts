@@ -7,10 +7,10 @@ import { useApi } from 'src/hooks';
 import { useSurveyInfos } from './useSurveyInfos.hook';
 
 type ReducedResults = Record<string, Record<ChoiceValue, number>>;
-type QuestionToShow = {
+interface QuestionToShow {
   id: string;
   question: SurveyPollChoiceQuestion;
-};
+}
 
 export const filterQuestionsToShow = (questions: SurveyPoll['questions']): QuestionToShow[] =>
   [...questions.entries()]

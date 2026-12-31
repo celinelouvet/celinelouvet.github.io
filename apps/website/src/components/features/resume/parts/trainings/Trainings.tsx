@@ -7,9 +7,9 @@ import type { Training } from 'src/data';
 
 import { TrainingContent } from './TrainingContent';
 
-type TrainingsProps = {
+interface TrainingsProps {
   trainings: Training[];
-};
+}
 
 export const Trainings: React.FC<TrainingsProps> = function Trainings({ trainings }) {
   const { t } = useTranslation('resume', { keyPrefix: 'trainings' });

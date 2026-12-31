@@ -5,11 +5,11 @@ import * as React from 'react';
 import { useSurveyInfos } from './useSurveyInfos.hook';
 
 export type AnswerValue = ChoiceValue | (string & {});
-export type SurveyAnswer = {
+export interface SurveyAnswer {
   question: SurveyPollQuestion;
   answer: AnswerValue | null;
   shown: boolean;
-};
+}
 type SurveyAnswers = Map<string, SurveyAnswer>;
 
 function buildInitialAnswers(surveyPoll: SurveyPoll | null): SurveyAnswers {

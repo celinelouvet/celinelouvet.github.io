@@ -3,14 +3,22 @@ import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 
 import { see } from './practices.config.ts';
 
-type SourceLiteral = { type: string; value?: unknown; range: [number, number] };
-type NodeWithSource = { source?: SourceLiteral | null };
-type NoIndexBypassOptions = { aliases?: Record<string, string> };
-type RuleContext = {
+interface SourceLiteral {
+  type: string;
+  value?: unknown;
+  range: [number, number];
+}
+interface NodeWithSource {
+  source?: SourceLiteral | null;
+}
+interface NoIndexBypassOptions {
+  aliases?: Record<string, string>;
+}
+interface RuleContext {
   filename: string;
   options: readonly NoIndexBypassOptions[];
   report: (diagnostic: { node: SourceLiteral; message: string }) => void;
-};
+}
 
 const INDEX_FILE = /^index(\.tsx?)?$/;
 

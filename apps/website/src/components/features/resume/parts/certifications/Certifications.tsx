@@ -7,9 +7,9 @@ import type { Certification } from 'src/data';
 
 import { CertificationContent } from './CertificationContent';
 
-type CertificationsProps = {
+interface CertificationsProps {
   certifications: Certification[];
-};
+}
 
 export const Certifications: React.FC<CertificationsProps> = function Certifications({
   certifications,

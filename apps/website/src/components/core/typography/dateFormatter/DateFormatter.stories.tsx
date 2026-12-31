@@ -19,11 +19,11 @@ type Story = StoryObj<typeof meta>;
 const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 type Size = (typeof sizes)[number];
 
-type ItemProps = {
+interface ItemProps {
   title: string;
   size?: Size;
   variant?: 'slide';
-};
+}
 
 const date = {
   when: '2023-07-31',

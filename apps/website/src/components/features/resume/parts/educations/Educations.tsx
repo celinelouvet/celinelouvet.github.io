@@ -7,9 +7,9 @@ import type { Education } from 'src/data';
 
 import { EducationContent } from './EducationContent';
 
-type EducationsProps = {
+interface EducationsProps {
   educations: Education[];
-};
+}
 
 export const Educations: React.FC<EducationsProps> = function Educations({ educations }) {
   const { t } = useTranslation('resume', { keyPrefix: 'educations' });

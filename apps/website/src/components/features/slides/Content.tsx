@@ -4,9 +4,9 @@ import { SlideDeck, ViewTypes } from 'src/components/slide';
 
 import { useSlideDeck } from './useSlideDeck.hook';
 
-type ContentProps = {
+interface ContentProps {
   talkSubjectId?: string;
-};
+}
 
 export const Content: React.FC<ContentProps> = function Content({ talkSubjectId }) {
   const { error, slideDeck } = useSlideDeck(talkSubjectId);

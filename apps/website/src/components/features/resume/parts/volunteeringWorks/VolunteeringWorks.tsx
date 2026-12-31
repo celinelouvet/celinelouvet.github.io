@@ -7,9 +7,9 @@ import type { Volunteering } from 'src/data';
 
 import { VolunteeringContent } from './VolunteeringContent';
 
-type VolunteeringWorksProps = {
+interface VolunteeringWorksProps {
   volunteeringWorks: Volunteering[];
-};
+}
 
 export const VolunteeringWorks: React.FC<VolunteeringWorksProps> = function VolunteeringWorks({
   volunteeringWorks,

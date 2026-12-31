@@ -7,10 +7,10 @@ import type { Podcast } from 'src/data';
 
 import { PodcastDetails } from './podcastDetails';
 
-type PodcastListProps = {
+interface PodcastListProps {
   podcasts: Podcast[];
   title: string;
-};
+}
 
 export const PodcastList: React.FC<PodcastListProps> = function PodcastList({ podcasts, title }) {
   if (podcasts.length === 0) {

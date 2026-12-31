@@ -1,10 +1,10 @@
 import { parseArgs } from 'node:util';
 
-export type SlidesArgs = {
+export interface SlidesArgs {
   pageUrl: string;
   outFolder: string;
   talkSubjectId: string;
-};
+}
 
 const USAGE = 'Usage: slides [--pageUrl <url>] [--out <folder>] <talkSubjectId>';
 

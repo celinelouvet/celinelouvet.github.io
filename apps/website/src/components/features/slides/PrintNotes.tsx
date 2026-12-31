@@ -4,9 +4,9 @@ import { SlideDeck, ViewTypes } from 'src/components/slide';
 
 import { useSlideDeck } from './useSlideDeck.hook';
 
-type PrintNotesProps = {
+interface PrintNotesProps {
   talkSubjectId?: string;
-};
+}
 
 export const PrintNotes: React.FC<PrintNotesProps> = function PrintNotes({ talkSubjectId }) {
   const { error, slideDeck } = useSlideDeck(talkSubjectId, 'Notes');

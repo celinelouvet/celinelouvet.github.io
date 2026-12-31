@@ -15,9 +15,9 @@ type Story = StoryObj<typeof meta>;
 const variants = ['subtle', 'surface', 'solid', 'outline', 'slide', 'rightSlide'] as const;
 type Variant = (typeof variants)[number];
 
-type ItemProps = {
+interface ItemProps {
   variant: Variant;
-};
+}
 
 export const Quote: Story = {
   args: {

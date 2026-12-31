@@ -8,10 +8,10 @@ import { useTalk } from 'src/hooks';
 
 import { Descriptions, Surveys } from './parts';
 
-type TalkProps = {
+interface TalkProps {
   resume: Resume;
   talkSubjectId?: string | string[];
-};
+}
 
 export const Talk: React.FC<TalkProps> = function Talk({ resume, talkSubjectId }) {
   const { t } = useTranslation('talks', { keyPrefix: 'talk' });

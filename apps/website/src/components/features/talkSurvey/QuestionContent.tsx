@@ -7,12 +7,12 @@ import {
   SurveyPollTextQuestion,
 } from 'src/components/core';
 
-type QuestionContentProps = {
+interface QuestionContentProps {
   id: string;
   question: SurveyPollQuestionModel;
   onAnswer: (id: string, value: string, next: string, oldNext?: string) => void;
   onSubmit: () => void;
-};
+}
 
 export const QuestionContent: React.FC<QuestionContentProps> = function QuestionContent({
   id,
