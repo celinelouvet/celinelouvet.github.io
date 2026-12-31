@@ -5,9 +5,9 @@ import type { LinkProps, RecipeProps } from '@chakra-ui/react';
 import * as React from 'react';
 import { NavLink } from 'react-router';
 
-type InternalLinkVariantProps = RecipeProps<'link'> & {
+interface InternalLinkVariantProps extends RecipeProps<'link'> {
   to: string;
-};
+}
 
 interface InternalLinkProps
   extends

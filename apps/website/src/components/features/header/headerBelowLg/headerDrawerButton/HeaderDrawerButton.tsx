@@ -7,9 +7,11 @@ import { NavLink } from 'react-router';
 import type { Section } from '../../sections';
 import { headerDrawerButtonRecipe } from './HeaderDrawerButton.recipe';
 
-type HeaderDrawerButtonVariantProps = RecipeVariantProps<typeof headerDrawerButtonRecipe> & {
+interface HeaderDrawerButtonVariantProps extends RecipeVariantProps<
+  typeof headerDrawerButtonRecipe
+> {
   section: Section;
-};
+}
 
 interface HeaderDrawerButtonProps
   extends

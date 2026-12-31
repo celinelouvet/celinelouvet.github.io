@@ -22,11 +22,10 @@ const hasContent = (children?: React.ReactNode) => {
   return true;
 };
 
-type MoreLessCollapsibleProps = CollapsibleRootProps &
-  React.PropsWithChildren<{
-    shown?: boolean;
-    logMetadata?: Record<string, string | boolean | null | undefined>;
-  }>;
+interface MoreLessCollapsibleProps extends CollapsibleRootProps, React.PropsWithChildren {
+  shown?: boolean;
+  logMetadata?: Record<string, string | boolean | null | undefined>;
+}
 
 export const MoreLessCollapsible: React.FC<MoreLessCollapsibleProps> = ({
   children,

@@ -87,12 +87,12 @@ export interface Training {
   when: string;
 }
 
-export type Education = Period & {
+export interface Education extends Period {
   school: string;
   fullname?: string;
   diploma?: string;
   speciality?: string;
-};
+}
 
 export interface Task {
   name: string;
@@ -105,15 +105,14 @@ interface Role {
   tasks?: Task[];
 }
 
-export type Experience = Period &
-  Role & {
-    company?: string;
-    remote?: RemoteType;
-    summarize?: boolean;
-    subjobs?: Experience[];
-    projects?: Project[];
-    stacks?: Stack[];
-  };
+export interface Experience extends Period, Role {
+  company?: string;
+  remote?: RemoteType;
+  summarize?: boolean;
+  subjobs?: Experience[];
+  projects?: Project[];
+  stacks?: Stack[];
+}
 
 export interface Resume {
   firstname: string;
@@ -142,24 +141,27 @@ export interface Resume {
   volunteering: Volunteering[];
 }
 
-export type ConventionWithDate = Convention & { when: string };
-export type TalkWithConventions = TalkSubject & Talk & { conventions: ConventionWithDate[] };
+export interface ConventionWithDate extends Convention {
+  when: string;
+}
+export interface TalkWithConventions extends TalkSubject, Talk {
+  conventions: ConventionWithDate[];
+}
 
-export type TalkWithSubject = Talk & TalkSubject;
+export interface TalkWithSubject extends Talk, TalkSubject {}
 
-export type ConventionWithTalks = Convention & {
+export interface ConventionWithTalks extends Convention {
   talks: TalkWithSubject[];
   coming: boolean;
-};
+}
 
-export type SubVolunteering = Period & Role;
+export interface SubVolunteering extends Period, Role {}
 
-export type Volunteering = Period &
-  Role & {
-    name: string;
-    description: string;
-    site: string;
-    lightLogoId: string;
-    darkLogoId: string;
-    subVolunteering?: SubVolunteering[];
-  };
+export interface Volunteering extends Period, Role {
+  name: string;
+  description: string;
+  site: string;
+  lightLogoId: string;
+  darkLogoId: string;
+  subVolunteering?: SubVolunteering[];
+}

@@ -6,10 +6,10 @@ import { BsList } from 'react-icons/bs';
 
 import { headerMenuTriggerRecipe } from './HeaderMenuTrigger.recipe';
 
-type HeaderMenuTriggerVariantProps = RecipeVariantProps<typeof headerMenuTriggerRecipe> & {
+interface HeaderMenuTriggerVariantProps extends RecipeVariantProps<typeof headerMenuTriggerRecipe> {
   open: boolean;
   toggle: () => void;
-};
+}
 
 interface HeaderMenuTriggerProps
   extends

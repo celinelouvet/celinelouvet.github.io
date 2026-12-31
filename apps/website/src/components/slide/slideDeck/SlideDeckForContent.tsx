@@ -5,9 +5,8 @@ import * as React from 'react';
 import { useCurrentPosition, useSlideSize, useWindowSize } from './hooks';
 import type { Content } from './types';
 
-type SlideDeckForContentProps = BoxProps &
-  React.RefAttributes<HTMLDivElement> &
-  React.PropsWithChildren<Content>;
+interface SlideDeckForContentProps
+  extends BoxProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren<Content> {}
 
 export const SlideDeckForContent: React.FC<SlideDeckForContentProps> = function SlideDeckForContent(
   props,

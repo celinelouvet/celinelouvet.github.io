@@ -3,9 +3,9 @@ import type { LinkProps, RecipeProps } from '@chakra-ui/react';
 import * as React from 'react';
 import { LuExternalLink } from 'react-icons/lu';
 
-type ExternalLinkVariantProps = RecipeProps<'link'> & {
+interface ExternalLinkVariantProps extends RecipeProps<'link'> {
   href: string;
-};
+}
 
 interface ExternalLinkProps
   extends

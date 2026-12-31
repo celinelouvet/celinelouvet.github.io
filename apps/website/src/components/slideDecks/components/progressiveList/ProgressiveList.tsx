@@ -6,10 +6,10 @@ export interface ProgressiveItem {
   shown?: boolean;
 }
 
-type ProgressiveList = {
+interface ProgressiveList extends ListRootProps {
   items: ProgressiveItem[];
   type?: 'numbered' | 'bullet';
-} & ListRootProps;
+}
 
 export function ProgressiveList(props: ProgressiveList) {
   const { items, type = 'bullet', ...style } = props;

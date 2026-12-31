@@ -81,9 +81,8 @@ const Slide: React.FC<SlideProps> = function Slide({ slides, position, preview =
   );
 };
 
-type SlideDeckForNotesProps = BoxProps &
-  React.RefAttributes<HTMLDivElement> &
-  React.PropsWithChildren<Notes>;
+interface SlideDeckForNotesProps
+  extends BoxProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren<Notes> {}
 
 export const SlideDeckForNotes: React.FC<SlideDeckForNotesProps> = function SlideDeckForNotes(
   props,

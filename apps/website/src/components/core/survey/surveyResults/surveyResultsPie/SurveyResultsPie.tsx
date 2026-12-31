@@ -8,10 +8,10 @@ import { useColorModeToken } from '../useColorModeToken.hook';
 import { useQuestionResults } from '../useQuestionResults.hook';
 import { surveyResultsPieRecipe } from './SurveyResultsPie.recipe';
 
-type SurveyResultsPieVariantProps = RecipeVariantProps<typeof surveyResultsPieRecipe> & {
+interface SurveyResultsPieVariantProps extends RecipeVariantProps<typeof surveyResultsPieRecipe> {
   question: SurveyPollChoiceQuestion;
   results: Record<string, number>;
-};
+}
 
 interface SurveyResultsPieProps
   extends

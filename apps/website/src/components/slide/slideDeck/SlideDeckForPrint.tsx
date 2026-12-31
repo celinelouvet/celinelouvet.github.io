@@ -5,9 +5,8 @@ import * as React from 'react';
 import { useSlideSize, useWindowSize } from './hooks';
 import type { Print } from './types';
 
-type SlideDeckForPrintProps = BoxProps &
-  React.RefAttributes<HTMLDivElement> &
-  React.PropsWithChildren<Print>;
+interface SlideDeckForPrintProps
+  extends BoxProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren<Print> {}
 
 export const SlideDeckForPrint: React.FC<SlideDeckForPrintProps> = function SlideDeckForPrint(
   props,

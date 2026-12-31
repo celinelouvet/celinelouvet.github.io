@@ -3,9 +3,9 @@ import type { SlotRecipeProps } from '@chakra-ui/react';
 import * as React from 'react';
 import { FaQuoteRight } from 'react-icons/fa';
 
-type QuoteVariantProps = SlotRecipeProps<'quote'> & {
+interface QuoteVariantProps extends SlotRecipeProps<'quote'> {
   title?: string;
-};
+}
 
 interface QuoteProps
   extends

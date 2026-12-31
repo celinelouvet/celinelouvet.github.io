@@ -27,9 +27,12 @@ const SurveyVotes: React.FC<{ result: VoteResult }> = ({ result }) => {
   );
 };
 
-type SurveyResultsBreakdownVariantProps = RecipeVariantProps<
+interface SurveyResultsBreakdownVariantProps extends RecipeVariantProps<
   typeof surveyResultsBreakdownRecipe
-> & { question?: SurveyPollChoiceQuestion; results?: Record<string, number> };
+> {
+  question?: SurveyPollChoiceQuestion;
+  results?: Record<string, number>;
+}
 
 interface SurveyResultsBreakdownProps
   extends
