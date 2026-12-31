@@ -4,9 +4,9 @@ import type * as React from 'react';
 import { DateFormatter, H3Heading } from 'src/components/core';
 import type { Training } from 'src/data';
 
-type TrainingHeaderProps = {
+interface TrainingHeaderProps {
   training: Training;
-};
+}
 
 export const TrainingHeader: React.FC<TrainingHeaderProps> = function TrainingHeader({ training }) {
   return (

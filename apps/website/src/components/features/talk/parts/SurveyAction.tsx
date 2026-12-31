@@ -5,12 +5,12 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'src/components/core';
 import { useNow } from 'src/hooks';
 
-type SurveyActionProps = {
+interface SurveyActionProps {
   name?: string;
   opensAt: string;
   closesAt: string;
   talkLink: string;
-};
+}
 
 export const SurveyAction: React.FC<SurveyActionProps> = function SurveyAction({
   name,

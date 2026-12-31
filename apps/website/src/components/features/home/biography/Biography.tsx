@@ -5,9 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { H2Heading, Link } from 'src/components/core';
 import { useLogger } from 'src/hooks';
 
-type BiographyProps = {
+interface BiographyProps {
   biographies: string[];
-};
+}
 
 export const Biography: React.FC<BiographyProps> = function Biography({ biographies }) {
   const { t } = useTranslation('home', { keyPrefix: 'biography' });

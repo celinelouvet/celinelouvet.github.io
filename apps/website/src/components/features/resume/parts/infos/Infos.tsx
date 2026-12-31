@@ -8,9 +8,9 @@ import { H2Heading, List } from 'src/components/core';
 import type { Resume } from 'src/data';
 import { useNow } from 'src/hooks';
 
-type InfosProps = {
+interface InfosProps {
   resume: Resume;
-};
+}
 
 export const Infos: React.FC<InfosProps> = function Infos({ resume }) {
   const { t } = useTranslation('resume', { keyPrefix: 'infos' });

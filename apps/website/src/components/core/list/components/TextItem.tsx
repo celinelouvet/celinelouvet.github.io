@@ -5,11 +5,11 @@ import type { IconType } from 'react-icons';
 import { Tooltip } from 'src/components/core';
 import { capitalize } from 'src/lib';
 
-type TextItemProps = {
+interface TextItemProps {
   icon?: IconType;
   ariaLabel: string;
   text: string;
-};
+}
 
 export const TextItem: React.FC<TextItemProps> = ({ icon, ariaLabel, text }) => {
   const capitalizedAriaLabel = capitalize(ariaLabel);

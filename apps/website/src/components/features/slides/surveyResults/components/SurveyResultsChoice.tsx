@@ -7,12 +7,12 @@ import { SlideContent, SlideContentTypes } from 'src/components/slide';
 
 import { SurveyResultsPie } from './SurveyResultsPie';
 
-type SurveyResultsChoiceProps = {
+interface SurveyResultsChoiceProps {
   question?: SurveyPollChoiceQuestion;
   results?: Record<string, number>;
   currentIndex: number;
   questionCount: number;
-};
+}
 
 export const SurveyResultsChoice: React.FC<SurveyResultsChoiceProps> =
   function SurveyResultsChoice({ question, results, currentIndex, questionCount }) {

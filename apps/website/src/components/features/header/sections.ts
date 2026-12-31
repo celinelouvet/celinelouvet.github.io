@@ -1,9 +1,9 @@
 export type Slug = 'home' | 'resume' | 'talks';
 
-export type Section = {
+export interface Section {
   to: string;
   slug: Slug;
-};
+}
 
 export const sections = [
   {

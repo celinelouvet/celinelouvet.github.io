@@ -5,9 +5,9 @@ import type { Podcast } from 'src/data';
 const height = '120px';
 const lgWidth = '200px';
 
-type PodcastPictureProps = {
+interface PodcastPictureProps {
   podcast: Pick<Podcast, 'name' | 'title' | 'pictureId'>;
-};
+}
 
 export const PodcastPicture: React.FC<PodcastPictureProps> = function PodcastPicture(props) {
   const { name, title, pictureId } = props.podcast;

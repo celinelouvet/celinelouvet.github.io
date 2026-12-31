@@ -8,9 +8,9 @@ import type { ConventionWithTalks } from 'src/data';
 import { Header } from './Header';
 import { TalkDetails } from './TalkDetails';
 
-type ConventionDetailsProps = {
+interface ConventionDetailsProps {
   convention: ConventionWithTalks;
-};
+}
 
 export const ConventionDetails: React.FC<ConventionDetailsProps> = function ConventionDetails({
   convention,

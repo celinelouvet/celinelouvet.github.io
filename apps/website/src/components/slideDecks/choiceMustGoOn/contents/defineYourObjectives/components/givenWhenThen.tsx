@@ -1,26 +1,26 @@
 import { Grid, Stack, chakra } from '@chakra-ui/react';
 import type * as React from 'react';
 
-type GivenProps = {
+interface GivenProps {
   text: string;
   and?: string;
   shown: string[];
-};
-type WhenProps = {
+}
+interface WhenProps {
   text: string;
   shown: string[];
-};
-type ThenProps = {
+}
+interface ThenProps {
   text: string;
   and?: string;
   shown: string[];
-};
+}
 
-type GivenWhenThenProps = {
+interface GivenWhenThenProps {
   given: GivenProps;
   when: WhenProps;
   then: ThenProps;
-};
+}
 
 const titleStyle = {
   fontWeight: '700',

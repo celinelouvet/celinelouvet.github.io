@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next';
 
 import { H2Heading } from 'src/components/core';
 
-type SkillsProps = {
+interface SkillsProps {
   skills: string[];
-};
+}
 
 export const Skills: React.FC<SkillsProps> = function Skills({ skills }) {
   const { t } = useTranslation('resume', { keyPrefix: 'skills' });

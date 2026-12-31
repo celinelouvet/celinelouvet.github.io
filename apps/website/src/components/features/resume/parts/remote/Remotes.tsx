@@ -5,9 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { H2Heading } from 'src/components/core';
 import type { Remote } from 'src/data';
 
-type RemotesProps = {
+interface RemotesProps {
   remotes: Remote[];
-};
+}
 
 export const Remotes: React.FC<RemotesProps> = function Remotes({ remotes }) {
   const { t } = useTranslation('resume', { keyPrefix: 'remote' });

@@ -6,10 +6,10 @@ import { SlideDeck, SlideNote, ViewTypes } from 'src/components/slide';
 
 import { Error, Loader, NoSurveyFound, SurveyResultsChoice } from './components';
 
-type SurveyResultsProps = {
+interface SurveyResultsProps {
   talkSubjectId?: string;
   conventionId?: string;
-};
+}
 
 export const SurveyResults: React.FC<SurveyResultsProps> = function SurveyResults({
   talkSubjectId,

@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'src/components/core';
 import type { Links } from 'src/data';
 
-type PodcastLinkProps = {
+interface PodcastLinkProps {
   type: keyof Links;
   links?: Links;
-};
+}
 
 export const PodcastLink: React.FC<PodcastLinkProps> = function PodcastLink(props) {
   const { type, links } = props;

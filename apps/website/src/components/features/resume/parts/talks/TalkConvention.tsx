@@ -4,10 +4,10 @@ import type * as React from 'react';
 
 import type { ConventionWithDate } from 'src/data';
 
-type TalkConventionProps = {
+interface TalkConventionProps {
   convention: ConventionWithDate;
   isLast: boolean;
-};
+}
 
 export const TalkConvention: React.FC<TalkConventionProps> = function TalkConvention({
   convention,

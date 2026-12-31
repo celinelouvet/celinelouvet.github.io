@@ -4,10 +4,10 @@ import { useTranslation } from 'react-i18next';
 
 import type { Resume } from 'src/data';
 
-type MenuProps = {
+interface MenuProps {
   resume: Resume;
   onClick: (id: string) => void;
-};
+}
 
 export const Menu: React.FC<MenuProps> = function Menu({ resume, onClick }) {
   const { t } = useTranslation('resume', { keyPrefix: 'menu' });
@@ -41,9 +41,9 @@ export const Menu: React.FC<MenuProps> = function Menu({ resume, onClick }) {
   );
 };
 
-type LinksContent = {
+interface LinksContent {
   resume: Resume;
-};
+}
 
 function linksContent({ resume }: LinksContent): string[] {
   const {

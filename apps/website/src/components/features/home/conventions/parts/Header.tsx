@@ -6,9 +6,9 @@ import type { ConventionWithTalks } from 'src/data';
 
 import { DateLanguage } from './DateLanguage';
 
-type HeaderProps = {
+interface HeaderProps {
   convention: ConventionWithTalks;
-};
+}
 
 export const Header: React.FC<HeaderProps> = function Header({ convention }) {
   return (

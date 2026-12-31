@@ -4,10 +4,10 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { BsChevronContract, BsChevronExpand } from 'react-icons/bs';
 
-type CollapsibleTriggerVariantProps = {
+interface CollapsibleTriggerVariantProps {
   open: boolean;
   onOpenChange: (newState: boolean) => void;
-};
+}
 
 interface CollapsibleTriggerProps
   extends

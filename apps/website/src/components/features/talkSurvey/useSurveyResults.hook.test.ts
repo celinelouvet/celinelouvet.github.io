@@ -31,10 +31,10 @@ const mixitResults = [
 const respondWith = (body: unknown) =>
   vi.fn(() => Promise.resolve(new Response(JSON.stringify(body))));
 
-type PendingResponse = {
+interface PendingResponse {
   resolve: (response: Response) => void;
   reject: (error: Error) => void;
-};
+}
 
 function fetchAnsweredOnDemand() {
   const pendingResponses = new Map<string, PendingResponse>();

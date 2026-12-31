@@ -4,12 +4,12 @@ import type * as React from 'react';
 import { H2Heading, Link, PageContainer } from 'src/components/core';
 import { useColorMode } from 'src/components/ui';
 
-type TalkPresenterProps = {
+interface TalkPresenterProps {
   title: string;
   talkId: string;
   surveyId?: string;
   onClick: (talkId: string, withNotes: boolean) => void;
-};
+}
 
 export const TalkPresenter: React.FC<TalkPresenterProps> = function TalkPresenter({
   title,

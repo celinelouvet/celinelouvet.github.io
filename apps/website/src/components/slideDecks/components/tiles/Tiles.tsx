@@ -12,17 +12,17 @@ const boxStyle = {
 
 const allColors = ['brand.200', 'brand.300', 'brand.400', 'brand.500'];
 
-export type Tile = {
+export interface Tile {
   text: string;
   title?: string;
   shown?: boolean;
   highlighted?: boolean;
   style?: StackProps;
-};
+}
 
-type TilesProps = {
+interface TilesProps {
   data: Tile[];
-};
+}
 
 export function Tiles({ data }: TilesProps) {
   if (data.length === 0 || data.length > allColors.length) {

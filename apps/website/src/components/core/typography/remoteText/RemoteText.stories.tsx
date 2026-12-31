@@ -18,10 +18,10 @@ type Story = StoryObj<typeof meta>;
 const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 type Size = (typeof sizes)[number];
 
-type ItemProps = {
+interface ItemProps {
   label: string;
   size?: Size;
-};
+}
 
 export const RemoteTexts: Story = {
   args: {

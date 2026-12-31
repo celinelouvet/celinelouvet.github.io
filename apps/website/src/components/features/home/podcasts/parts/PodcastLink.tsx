@@ -5,10 +5,10 @@ import type { Links } from 'src/data';
 
 type LinksType = keyof Links;
 
-type PodcastLinkProps = {
+interface PodcastLinkProps {
   type: LinksType;
   links?: Links;
-};
+}
 
 export const PodcastLink: React.FC<PodcastLinkProps> = function PodcastLink(props) {
   const { type, links } = props;

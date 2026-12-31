@@ -31,9 +31,9 @@ export const SlideTimer: React.FC<SlideTimerProps> = function SlideTimer(props) 
   );
 };
 
-type SlideTimerPlayProps = {
+interface SlideTimerPlayProps {
   onStart: () => void;
-};
+}
 
 export const SlideTimerPlay = ({ onStart }: SlideTimerPlayProps) => {
   return (
@@ -45,10 +45,10 @@ export const SlideTimerPlay = ({ onStart }: SlideTimerPlayProps) => {
   );
 };
 
-type SlideTimerRunningProps = {
+interface SlideTimerRunningProps {
   onPause: () => void;
   onRestart: () => void;
-};
+}
 
 export const SlideTimerRunning = ({ onPause, onRestart }: SlideTimerRunningProps) => {
   return (

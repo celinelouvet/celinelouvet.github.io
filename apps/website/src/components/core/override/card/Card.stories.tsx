@@ -14,10 +14,10 @@ type Story = StoryObj<typeof meta>;
 const variants = ['outline', 'elevated', 'subtle', 'primary-subtle'] as const;
 type Variant = (typeof variants)[number];
 
-type ItemProps = {
+interface ItemProps {
   label: string;
   variant?: Variant;
-};
+}
 
 export const Card: Story = {
   render: () => {

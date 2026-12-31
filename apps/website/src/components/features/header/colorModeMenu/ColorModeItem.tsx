@@ -5,9 +5,9 @@ import { BsCheckLg } from 'react-icons/bs';
 
 import type { ColorMode } from './colorModes';
 
-type ColorModeItemProps = {
+interface ColorModeItemProps {
   mode: ColorMode;
-};
+}
 
 export const ColorModeItem: React.FC<ColorModeItemProps> = function ColorModeItem({ mode }) {
   const { t } = useTranslation('header', { keyPrefix: 'colorModes' });

@@ -5,9 +5,9 @@ import type { Training } from 'src/data';
 
 import { TrainingHeader } from './TrainingHeader';
 
-type TrainingContentProps = {
+interface TrainingContentProps {
   training: Training;
-};
+}
 
 export const TrainingContent: React.FC<TrainingContentProps> = function TrainingContent({
   training,

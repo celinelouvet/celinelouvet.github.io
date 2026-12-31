@@ -4,11 +4,11 @@ import * as React from 'react';
 
 import { TimeText } from 'src/components/core';
 
-type SlideNotePropsVariantProps = {
+interface SlideNotePropsVariantProps {
   hours?: number;
   minutes?: number;
   seconds?: number;
-};
+}
 
 interface SlideNoteProps
   extends

@@ -1,4 +1,4 @@
-export type Slide = {
+export interface Slide {
   content: React.ReactNode;
   note: React.ReactNode;
-};
+}

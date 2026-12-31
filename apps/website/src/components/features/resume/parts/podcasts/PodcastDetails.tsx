@@ -6,9 +6,9 @@ import type { Podcast } from 'src/data';
 
 import { AuthorText, DescriptionText, TitleText } from './parts';
 
-type PodcastDetailsProps = {
+interface PodcastDetailsProps {
   podcast: Podcast;
-};
+}
 
 export const PodcastDetails: React.FC<PodcastDetailsProps> = function PodcastDetails({ podcast }) {
   const { name, author, title, language, when, episode, description } = podcast;

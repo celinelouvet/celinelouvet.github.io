@@ -6,9 +6,9 @@ import { H2Heading, List } from 'src/components/core';
 import type { Social } from 'src/data';
 import { socialIcon } from 'src/lib';
 
-type SocialsProps = {
+interface SocialsProps {
   socials: Social[];
-};
+}
 
 export const Socials: React.FC<SocialsProps> = function Socials({ socials }) {
   const { t } = useTranslation('home', { keyPrefix: 'socials' });
