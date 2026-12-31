@@ -8,9 +8,9 @@ import { CloseButton } from 'src/components/core';
 
 import { surveyPollSubmitRecipe } from './SurveyPollSubmit.recipe';
 
-type SurveyPollSubmitVariantProps = RecipeVariantProps<typeof surveyPollSubmitRecipe> & {
+interface SurveyPollSubmitVariantProps extends RecipeVariantProps<typeof surveyPollSubmitRecipe> {
   onSubmit: () => void;
-};
+}
 
 interface SurveyPollSubmitProps
   extends

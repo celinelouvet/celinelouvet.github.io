@@ -8,7 +8,9 @@ import type {
   TalkWithConventions,
 } from 'src/data';
 
-type FullTalk = TalkSubject & Talk & { convention: ConventionWithDate };
+interface FullTalk extends TalkSubject, Talk {
+  convention: ConventionWithDate;
+}
 
 interface HookType {
   conventions: Map<string, Convention>;

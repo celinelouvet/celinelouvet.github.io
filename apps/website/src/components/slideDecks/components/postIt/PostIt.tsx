@@ -2,9 +2,9 @@ import { Box } from '@chakra-ui/react';
 import type { BoxProps } from '@chakra-ui/react';
 import type * as React from 'react';
 
-type PostItProps = Omit<BoxProps, 'color'> & {
+interface PostItProps extends Omit<BoxProps, 'color'> {
   color: 'light' | 'mid' | 'dark';
-};
+}
 
 const styles: Record<PostItProps['color'], BoxProps> = {
   light: {

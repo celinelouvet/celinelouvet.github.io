@@ -6,10 +6,10 @@ import { useTranslation } from 'react-i18next';
 
 import { H2Heading } from 'src/components/core';
 
-type SurveyPollChoiceQuestionVariantProps = SlotRecipeProps<'surveyPollChoiceQuestion'> & {
+interface SurveyPollChoiceQuestionVariantProps extends SlotRecipeProps<'surveyPollChoiceQuestion'> {
   question: SurveyPollChoiceQuestionModel;
   onAnswer: (value: string, next: string, oldNext?: string) => void;
-};
+}
 
 interface SurveyPollChoiceQuestionProps
   extends

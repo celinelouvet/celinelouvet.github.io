@@ -16,9 +16,9 @@ import {
   VolunteeringWorks,
 } from '../parts';
 
-type ContentProps = Omit<ChakraStackProps, 'children'> & {
+interface ContentProps extends Omit<ChakraStackProps, 'children'> {
   resume: Resume;
-};
+}
 
 export const Content: React.FC<ContentProps> = function Content({ resume }) {
   return (

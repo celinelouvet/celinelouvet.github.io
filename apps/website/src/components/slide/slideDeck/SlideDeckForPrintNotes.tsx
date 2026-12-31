@@ -6,9 +6,8 @@ import type { Slide } from '../types';
 import { useSlideSize, useWindowSize } from './hooks';
 import type { PrintNotes } from './types';
 
-type SlideDeckForPrintNotesProps = BoxProps &
-  React.RefAttributes<HTMLDivElement> &
-  React.PropsWithChildren<PrintNotes>;
+interface SlideDeckForPrintNotesProps
+  extends BoxProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren<PrintNotes> {}
 
 export const SlideDeckForPrintNotes: React.FC<SlideDeckForPrintNotesProps> =
   function SlideDeckForPrintNotes(props) {
@@ -36,7 +35,9 @@ export const SlideDeckForPrintNotes: React.FC<SlideDeckForPrintNotesProps> =
     );
   };
 
-type SlideProps = React.RefAttributes<HTMLDivElement> & React.PropsWithChildren<{ slide: Slide }>;
+interface SlideProps extends React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
+  slide: Slide;
+}
 
 export const Content: React.FC<SlideProps> = function Content(props) {
   const { slide, ref, ...restProps } = props;

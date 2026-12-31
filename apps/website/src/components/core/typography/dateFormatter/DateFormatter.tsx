@@ -11,12 +11,12 @@ import { dateFormatterRecipe } from './DateFormatter.recipe';
 
 type RecipeVariantProps = ChakraRecipeVariantProps<typeof dateFormatterRecipe>;
 
-type DateFormatterVariantProps = RecipeVariantProps & {
+interface DateFormatterVariantProps extends RecipeVariantProps {
   type: 'date' | 'period' | 'duration';
   when?: string;
   dateFormat?: string;
   period?: Period;
-};
+}
 
 interface DateFormatterProps
   extends

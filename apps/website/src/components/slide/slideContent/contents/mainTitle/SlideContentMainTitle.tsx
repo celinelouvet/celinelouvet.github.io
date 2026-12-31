@@ -8,7 +8,8 @@ import { SlideContentTypes, colorMode } from '../../types';
 import type { ContentTitle } from '../../types';
 import { SlideContentFullContent } from '../fullContent';
 
-type SlideContentMainTitleProps = Omit<BoxProps, 'title'> & React.PropsWithChildren<ContentTitle>;
+interface SlideContentMainTitleProps
+  extends Omit<BoxProps, 'title'>, React.PropsWithChildren<ContentTitle> {}
 
 export const SlideContentMainTitle: React.FC<SlideContentMainTitleProps> =
   function SlideContentMainTitle({ title, author, ...props }) {

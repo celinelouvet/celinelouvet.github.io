@@ -6,7 +6,7 @@ import { PageContainer } from 'src/components/core';
 import { Header, Resume as ResumeContent } from 'src/components/features';
 import { useResume } from 'src/hooks';
 
-type ResumePageProps = Omit<BoxProps, 'children'> & React.RefAttributes<HTMLDivElement>;
+interface ResumePageProps extends Omit<BoxProps, 'children'>, React.RefAttributes<HTMLDivElement> {}
 
 export const ResumePage: React.FC<ResumePageProps> = function ResumePage(props) {
   const { ref, ...restProps } = props;

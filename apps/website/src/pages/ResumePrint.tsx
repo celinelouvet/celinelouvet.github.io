@@ -7,7 +7,8 @@ import { useParams } from 'react-router';
 import { ResumePrint } from 'src/components/features';
 import { useResume } from 'src/hooks';
 
-type ResumePrintPageProps = Omit<BoxProps, 'children'> & React.RefAttributes<HTMLDivElement>;
+interface ResumePrintPageProps
+  extends Omit<BoxProps, 'children'>, React.RefAttributes<HTMLDivElement> {}
 
 export const ResumePrintPage: React.FC<ResumePrintPageProps> = function ResumePrintPage(props) {
   const { ref, ...restProps } = props;

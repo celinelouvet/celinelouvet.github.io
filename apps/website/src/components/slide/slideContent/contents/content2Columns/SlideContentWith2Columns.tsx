@@ -6,7 +6,8 @@ import { SlideContentTypes, colorMode } from '../../types';
 import type { Content2Columns } from '../../types';
 import { SlideContentFullContent } from '../fullContent';
 
-type SlideContentWith2ColumnsProps = BoxProps & React.PropsWithChildren<Content2Columns>;
+interface SlideContentWith2ColumnsProps
+  extends BoxProps, React.PropsWithChildren<Content2Columns> {}
 
 export const SlideContentWith2Columns: React.FC<SlideContentWith2ColumnsProps> =
   function SlideContentWith2Columns(props) {
