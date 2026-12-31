@@ -15,22 +15,36 @@ paths:
 
 ## Rule
 
-Components that wrap a Chakra element declare `interface XProps extends ChakraProps,
-React.RefAttributes<HTMLXElement>, React.PropsWithChildren<XVariantProps> {}` with
-`type XVariantProps = RecipeVariantProps<typeof xRecipe>` (or `SlotRecipeProps<'x'>`). The
-component's own props go in the interface body, never in an object literal inside `extends`
-(`React.PropsWithChildren<{…}>`). Don't `Omit` `children` from the Chakra props next to
-`React.PropsWithChildren`, which adds back the same `React.ReactNode`: `Omit<ChakraProps, 'children'>`
-is only for props that don't include `React.PropsWithChildren`. The interface stays local; export it
-only when another module imports it.
+Components that spread their rest props and pass `ref` to a Chakra root declare
+`interface XProps extends ChakraProps, React.RefAttributes<HTMLXElement>, React.PropsWithChildren<XVariantProps> {}`.
+Other components follow `fc-props-local-type`.
+
+- `ChakraProps` are the props of the rendered root (`BoxProps`, `ContainerProps`…).
+- `XVariantProps` is `type XVariantProps = RecipeVariantProps<typeof xRecipe>` (or
+  `SlotRecipeProps<'x'>`); without a recipe, extend `React.PropsWithChildren` alone, or with the
+  data type the component renders (`React.PropsWithChildren<Content>`).
+- The component's own props go in the interface body, never in an object literal inside `extends`
+  (`React.PropsWithChildren<{…}>`).
+- Don't `Omit` `children` next to `React.PropsWithChildren`, which adds back the same
+  `React.ReactNode`: `Omit<ChakraProps, 'children'>` is only for props that don't include
+  `React.PropsWithChildren`.
+- The interface stays local; export it only when another module imports it.
 
 ## Rationale
 
-Extending the Chakra props and the recipe's variant props lets callers pass any style prop and every
-recipe variant, type-checked. Chakra builds its props from `ComponentPropsWithoutRef`, so they
-exclude `ref`: `React.RefAttributes<HTMLXElement>` adds it back, typed to the rendered root.
-Like any export, it is part of the folder interface (`index-barrel-in-every-folder`), so it is
-exported only when another module uses it.
+- `interface … extends` is TypeScript's default for object types (handbook, "Everyday Types").
+- `RecipeVariantProps` inside `React.PropsWithChildren` is the shape Chakra's recipe docs give
+  (`export interface ButtonProps extends React.PropsWithChildren<ButtonVariantProps> {}`). React's
+  docs type `children` as `React.ReactNode` directly; for Chakra components we follow Chakra.
+- Extending the root's Chakra props, like Chakra's own snippets (`ui/tag.tsx`), lets callers pass
+  any style prop, type-checked; that is only true when the component spreads them on its root,
+  hence the scope.
+- House rules:
+  - `React.RefAttributes<HTMLXElement>`: React 19 passes `ref` as a prop, but Chakra builds its
+    props from `ComponentPropsWithoutRef`, so `ref` has to be added back, typed to the root;
+  - the order Chakra props → `ref` → children, the fields in the body and no `Omit` of `children`
+    keep every props interface the same shape;
+  - like any export, the interface is part of the folder interface (`index-barrel-in-every-folder`).
 
 ## Examples
 
@@ -80,6 +94,7 @@ When reviewing a PR that touches files matching `apps/website/src/components/**/
 - [ ] Recipe variants re-declared by hand instead of `RecipeVariantProps<typeof xRecipe>` /
       `SlotRecipeProps<'x'>`
 - [ ] Props not extending the Chakra props of the rendered root
+- [ ] Props extending Chakra props in a component that doesn't spread them on its root
 - [ ] `Omit<ChakraProps, 'children'>` next to `React.PropsWithChildren`
 - [ ] Own props in an object literal inside `extends` (`React.PropsWithChildren<{ resume: Resume }>`)
 - [ ] Do not flag `components/ui` or slide decks
@@ -88,8 +103,8 @@ Flag any violations with a reference to this practice and a suggestion for how t
 
 ## Stage History
 
-| Stage    | Date       | Notes                                                                                      |
-| -------- | ---------- | ------------------------------------------------------------------------------------------ |
-| Standard | 2026-12-22 | Extracted from code                                                                        |
-| Standard | 2026-12-30 | Renamed from `forward-ref-props-interface`; adds `ref`                                     |
-| Standard | 2026-12-31 | Own props in the interface body; no `Omit` of `children` added back; local unless imported |
+| Stage    | Date       | Notes                                                                                                                                                                 |
+| -------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Standard | 2026-12-22 | Extracted from code                                                                                                                                                   |
+| Standard | 2026-12-30 | Renamed from `forward-ref-props-interface`; adds `ref`                                                                                                                |
+| Standard | 2026-12-31 | Own props in the interface body; no `Omit` of `children` added back; local unless imported; scoped to components that forward to their root; sources in the Rationale |
