@@ -6,7 +6,7 @@ import { h1HeadingRecipe } from './H1Heading.recipe';
 
 type H1HeadingVariantProps = RecipeVariantProps<typeof h1HeadingRecipe>;
 
-export interface H1HeadingProps
+interface H1HeadingProps
   extends
     Omit<ChakraHeadingProps, 'size'>,
     React.RefAttributes<HTMLHeadingElement>,

@@ -4,7 +4,7 @@ import * as React from 'react';
 
 type QrCodeVariantProps = SlotRecipeProps<'qrCode'> & { value?: string };
 
-export interface QrCodeProps
+interface QrCodeProps
   extends
     ChakraQrCode.RootProps,
     React.RefAttributes<HTMLDivElement>,

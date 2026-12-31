@@ -8,7 +8,7 @@ import type { Resume } from 'src/data';
 import { TalkContent } from './TalkContent';
 import { useTalkSubjects } from './useTalkSubjects.hook';
 
-export type TalksProps = {
+type TalksProps = {
   resume: Resume;
 };
 

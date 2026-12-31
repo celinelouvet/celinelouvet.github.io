@@ -9,9 +9,7 @@ import { SlideDeckForPrintNotes } from './SlideDeckForPrintNotes';
 import { ViewTypes } from './types';
 import type { All } from './types';
 
-export type SlideDeckProps = BoxProps &
-  React.RefAttributes<HTMLDivElement> &
-  React.PropsWithChildren<All>;
+type SlideDeckProps = BoxProps & React.RefAttributes<HTMLDivElement> & React.PropsWithChildren<All>;
 
 export const SlideDeck: React.FC<SlideDeckProps> = function SlideDeck(props) {
   switch (props.view) {

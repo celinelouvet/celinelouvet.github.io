@@ -15,7 +15,7 @@ type SurveyQuestionResultsVariantProps = SlotRecipeProps<'surveyQuestionResults'
   results?: Record<string, number>;
 };
 
-export interface SurveyQuestionResultsProps
+interface SurveyQuestionResultsProps
   extends
     Omit<Card.RootProps, 'question' | 'results'>,
     React.RefAttributes<HTMLDivElement>,

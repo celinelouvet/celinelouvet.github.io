@@ -7,7 +7,7 @@ import type { Education } from 'src/data';
 
 import { EducationContent } from './EducationContent';
 
-export type EducationsProps = {
+type EducationsProps = {
   educations: Education[];
 };
 

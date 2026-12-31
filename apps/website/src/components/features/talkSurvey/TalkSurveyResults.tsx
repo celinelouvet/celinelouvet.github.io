@@ -8,7 +8,7 @@ import { H2Heading, Link, SurveyQuestionResults } from 'src/components/core';
 
 import { useSurveyResults } from './useSurveyResults.hook';
 
-export interface SurveyResultsProps
+interface SurveyResultsProps
   extends StackProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
   talkSubjectId?: string;
   conventionId?: string;

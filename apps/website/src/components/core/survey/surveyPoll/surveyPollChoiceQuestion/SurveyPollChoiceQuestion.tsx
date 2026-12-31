@@ -11,7 +11,7 @@ type SurveyPollChoiceQuestionVariantProps = SlotRecipeProps<'surveyPollChoiceQue
   onAnswer: (value: string, next: string, oldNext?: string) => void;
 };
 
-export interface SurveyPollChoiceQuestionProps
+interface SurveyPollChoiceQuestionProps
   extends
     Card.RootProps,
     React.RefAttributes<HTMLDivElement>,

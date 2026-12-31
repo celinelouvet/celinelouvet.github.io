@@ -7,7 +7,7 @@ type ThumbsDownVariantProps = SlotRecipeProps<'thumbsDown'> & {
   title?: string;
 };
 
-export interface ThumbsDownProps
+interface ThumbsDownProps
   extends
     Alert.RootProps,
     React.RefAttributes<HTMLDivElement>,

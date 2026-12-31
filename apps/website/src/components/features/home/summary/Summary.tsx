@@ -4,7 +4,7 @@ import type * as React from 'react';
 import { H1Heading, H2Heading, Picture } from 'src/components/core';
 import type { Resume } from 'src/data';
 
-export type SummaryProps = {
+type SummaryProps = {
   resume: Pick<Resume, 'firstname' | 'lastname' | 'title'>;
 };
 

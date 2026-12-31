@@ -11,7 +11,7 @@ type SurveyPollTextQuestionVariantProps = SlotRecipeProps<'surveyPollTextQuestio
   onAnswer: (value: string, next: string) => void;
 };
 
-export interface SurveyPollTextQuestionProps
+interface SurveyPollTextQuestionProps
   extends
     BoxProps,
     React.RefAttributes<HTMLDivElement>,

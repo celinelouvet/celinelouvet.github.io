@@ -18,7 +18,7 @@ type DateFormatterVariantProps = RecipeVariantProps & {
   period?: Period;
 };
 
-export interface DateFormatterProps
+interface DateFormatterProps
   extends
     TextProps,
     React.RefAttributes<HTMLSpanElement>,

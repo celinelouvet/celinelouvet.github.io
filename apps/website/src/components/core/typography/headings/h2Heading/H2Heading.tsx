@@ -6,7 +6,7 @@ import { h2HeadingRecipe } from './H2Heading.recipe';
 
 type H2HeadingVariantProps = RecipeVariantProps<typeof h2HeadingRecipe>;
 
-export interface H2HeadingProps
+interface H2HeadingProps
   extends
     Omit<ChakraHeadingProps, 'size'>,
     React.RefAttributes<HTMLHeadingElement>,

@@ -11,7 +11,7 @@ type HeaderDrawerButtonVariantProps = RecipeVariantProps<typeof headerDrawerButt
   section: Section;
 };
 
-export interface HeaderDrawerButtonProps
+interface HeaderDrawerButtonProps
   extends
     ButtonProps,
     React.RefAttributes<HTMLButtonElement>,

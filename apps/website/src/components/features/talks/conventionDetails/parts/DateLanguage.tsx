@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { DateFormatter } from 'src/components/core';
 import type { ConventionWithTalks } from 'src/data';
 
-export type DateLanguageProps = Pick<ConventionWithTalks, 'language' | 'start' | 'end'>;
+type DateLanguageProps = Pick<ConventionWithTalks, 'language' | 'start' | 'end'>;
 
 export const DateLanguage: React.FC<DateLanguageProps> = function DateLanguage({
   language,

@@ -1,7 +1,7 @@
 import { Tooltip as ChakraTooltip, Portal } from '@chakra-ui/react';
 import * as React from 'react';
 
-export interface TooltipProps extends ChakraTooltip.RootProps, React.RefAttributes<HTMLDivElement> {
+interface TooltipProps extends ChakraTooltip.RootProps, React.RefAttributes<HTMLDivElement> {
   portalled?: boolean;
   portalRef?: React.RefObject<HTMLElement | null>;
   label: React.ReactNode;

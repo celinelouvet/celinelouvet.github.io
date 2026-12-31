@@ -12,7 +12,7 @@ type SurveyPollSubmitVariantProps = RecipeVariantProps<typeof surveyPollSubmitRe
   onSubmit: () => void;
 };
 
-export interface SurveyPollSubmitProps
+interface SurveyPollSubmitProps
   extends
     Omit<BoxProps, 'onSubmit'>,
     React.RefAttributes<HTMLDivElement>,

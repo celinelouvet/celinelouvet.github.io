@@ -6,7 +6,7 @@ import type { ConventionWithTalks } from 'src/data';
 
 import { DateLanguage } from './DateLanguage';
 
-export type HeaderProps = {
+type HeaderProps = {
   convention: ConventionWithTalks;
 };
 

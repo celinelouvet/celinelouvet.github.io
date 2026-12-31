@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { H2Heading } from 'src/components/core';
 
-export type DescriptionProps = {
+type DescriptionProps = {
   descriptions: string[];
 };
 

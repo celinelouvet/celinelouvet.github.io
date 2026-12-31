@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { H2Heading, Link } from 'src/components/core';
 import { useLogger } from 'src/hooks';
 
-export type BiographyProps = {
+type BiographyProps = {
   biographies: string[];
 };
 

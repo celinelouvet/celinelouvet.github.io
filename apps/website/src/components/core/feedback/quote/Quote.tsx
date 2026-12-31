@@ -7,7 +7,7 @@ type QuoteVariantProps = SlotRecipeProps<'quote'> & {
   title?: string;
 };
 
-export interface QuoteProps
+interface QuoteProps
   extends
     Alert.RootProps,
     React.RefAttributes<HTMLDivElement>,

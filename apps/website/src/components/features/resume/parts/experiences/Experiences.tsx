@@ -7,7 +7,7 @@ import type { Experience } from 'src/data';
 
 import { ExperienceDetails } from './ExperienceDetails';
 
-export type ExperiencesProps = {
+type ExperiencesProps = {
   experiences: Experience[];
 };
 

@@ -12,7 +12,7 @@ import {
   TitleText,
 } from './parts';
 
-export type PodcastDetailsProps = {
+type PodcastDetailsProps = {
   podcast: Podcast;
 };
 

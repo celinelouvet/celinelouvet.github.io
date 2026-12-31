@@ -6,7 +6,7 @@ import { H2Heading, List } from 'src/components/core';
 import type { Social } from 'src/data';
 import { socialIcon } from 'src/lib';
 
-export type SocialsProps = {
+type SocialsProps = {
   socials: Social[];
 };
 

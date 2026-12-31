@@ -11,7 +11,7 @@ import { QuestionContent } from './QuestionContent';
 import { useSurveyPoll } from './useSurveyPoll.hook';
 import type { AnswerValue } from './useSurveyPoll.hook';
 
-export interface SurveyPollProps
+interface SurveyPollProps
   extends StackProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
   talkSubjectId?: string;
   conventionId?: string;

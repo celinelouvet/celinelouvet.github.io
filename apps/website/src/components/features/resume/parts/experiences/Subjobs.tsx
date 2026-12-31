@@ -6,7 +6,7 @@ import type { Experience } from 'src/data';
 
 import { ExperienceDetails } from './ExperienceDetails';
 
-export interface SubjobsProps
+interface SubjobsProps
   extends StackProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
   job: Experience;
 }

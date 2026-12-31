@@ -9,7 +9,7 @@ type InternalLinkVariantProps = RecipeProps<'link'> & {
   to: string;
 };
 
-export interface InternalLinkProps
+interface InternalLinkProps
   extends
     LinkProps,
     React.RefAttributes<HTMLAnchorElement>,

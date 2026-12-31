@@ -5,7 +5,7 @@ import type { Resume } from 'src/data';
 
 import { PodcastList } from './PodcastList';
 
-export type PodcastsProps = {
+type PodcastsProps = {
   resume: Resume;
 };
 

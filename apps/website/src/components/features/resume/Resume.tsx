@@ -14,7 +14,7 @@ const resumeLayouts = {
   aboveLg: ResumeAboveLg,
 };
 
-export interface ResumeProps
+interface ResumeProps
   extends BoxProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
   resume: Resume;
 }

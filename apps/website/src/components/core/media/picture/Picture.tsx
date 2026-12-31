@@ -4,7 +4,7 @@ import * as React from 'react';
 
 type PictureVariantProps = SlotRecipeProps<'picture'>;
 
-export interface PictureProps
+interface PictureProps
   extends
     Omit<Avatar.RootProps, 'size'>,
     React.RefAttributes<HTMLDivElement>,

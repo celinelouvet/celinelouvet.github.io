@@ -7,7 +7,7 @@ import { closeButtonRecipe } from './CloseButton.recipe';
 
 type CloseButtonVariantProps = RecipeVariantProps<typeof closeButtonRecipe>;
 
-export interface CloseButtonProps
+interface CloseButtonProps
   extends
     IconButtonProps,
     React.RefAttributes<HTMLButtonElement>,

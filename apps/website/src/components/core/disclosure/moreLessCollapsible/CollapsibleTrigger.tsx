@@ -9,7 +9,7 @@ type CollapsibleTriggerVariantProps = {
   onOpenChange: (newState: boolean) => void;
 };
 
-export interface CollapsibleTriggerProps
+interface CollapsibleTriggerProps
   extends
     ButtonProps,
     React.RefAttributes<HTMLButtonElement>,

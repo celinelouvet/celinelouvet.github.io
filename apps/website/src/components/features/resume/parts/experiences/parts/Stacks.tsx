@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { H4Heading } from 'src/components/core';
 import type { Experience, Platform } from 'src/data';
 
-export interface StacksProps
+interface StacksProps
   extends StackProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
   job: Experience;
 }

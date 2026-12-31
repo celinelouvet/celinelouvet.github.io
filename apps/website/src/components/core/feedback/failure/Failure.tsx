@@ -7,7 +7,7 @@ type FailureVariantProps = SlotRecipeProps<'failure'> & {
   title?: string;
 };
 
-export interface FailureProps
+interface FailureProps
   extends
     Alert.RootProps,
     React.RefAttributes<HTMLDivElement>,

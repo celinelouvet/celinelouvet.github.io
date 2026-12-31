@@ -9,7 +9,7 @@ import { H2Heading } from 'src/components/core';
 
 import { useSurveySankeyData } from './useSurveySankey.hook';
 
-export interface TalkSurveySankeyProps
+interface TalkSurveySankeyProps
   extends StackProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
   talkSubjectId?: string | string[];
   conventionId?: string | string[];

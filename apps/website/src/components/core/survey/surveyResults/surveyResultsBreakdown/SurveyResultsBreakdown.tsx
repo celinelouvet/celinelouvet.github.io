@@ -31,7 +31,7 @@ type SurveyResultsBreakdownVariantProps = RecipeVariantProps<
   typeof surveyResultsBreakdownRecipe
 > & { question?: SurveyPollChoiceQuestion; results?: Record<string, number> };
 
-export interface SurveyResultsBreakdownProps
+interface SurveyResultsBreakdownProps
   extends
     Omit<StackProps, 'question' | 'results'>,
     React.RefAttributes<HTMLDivElement>,

@@ -7,7 +7,7 @@ import type { Volunteering } from 'src/data';
 
 import { VolunteeringContent } from './VolunteeringContent';
 
-export type VolunteeringWorksProps = {
+type VolunteeringWorksProps = {
   volunteeringWorks: Volunteering[];
 };
 

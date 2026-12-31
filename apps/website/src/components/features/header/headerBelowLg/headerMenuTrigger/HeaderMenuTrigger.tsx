@@ -11,7 +11,7 @@ type HeaderMenuTriggerVariantProps = RecipeVariantProps<typeof headerMenuTrigger
   toggle: () => void;
 };
 
-export interface HeaderMenuTriggerProps
+interface HeaderMenuTriggerProps
   extends
     IconButtonProps,
     React.RefAttributes<HTMLButtonElement>,
