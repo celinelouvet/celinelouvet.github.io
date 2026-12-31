@@ -23,7 +23,7 @@ export interface Links {
 
 export interface Period {
   from: string;
-  to?: string;
+  to?: string | undefined;
 }
 
 export interface Platform {
@@ -33,11 +33,11 @@ export interface Platform {
 
 export interface Podcast {
   name: string;
-  author?: string;
-  title?: string;
+  author?: string | undefined;
+  title?: string | undefined;
   language: string;
-  episode?: string;
-  description?: string;
+  episode?: string | undefined;
+  description?: string | undefined;
   when: string;
   links?: Links;
   pictureId?: string;

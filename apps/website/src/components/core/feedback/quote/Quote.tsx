@@ -9,7 +9,7 @@ interface QuoteVariantProps extends SlotRecipeProps<'quote'> {
 
 interface QuoteProps
   extends
-    Alert.RootProps,
+    Omit<Alert.RootProps, 'title'>,
     React.RefAttributes<HTMLDivElement>,
     React.PropsWithChildren<QuoteVariantProps> {}
 

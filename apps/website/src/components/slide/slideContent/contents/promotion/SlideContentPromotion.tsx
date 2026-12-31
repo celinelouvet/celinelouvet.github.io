@@ -87,7 +87,7 @@ const Title: React.FC<TitleProps> = function Title({ title }) {
 };
 
 interface DayProps {
-  time?: string;
+  time: string | undefined;
 }
 
 const Day: React.FC<DayProps> = function Day({ time }) {
@@ -110,7 +110,7 @@ const Day: React.FC<DayProps> = function Day({ time }) {
 };
 
 interface TimeProps {
-  time?: string;
+  time: string | undefined;
 }
 
 const Time: React.FC<TimeProps> = function Time({ time }) {
@@ -140,7 +140,7 @@ const Convention: React.FC<ConventionProps> = function Convention({ convention }
 };
 
 interface RoomProps {
-  room?: string;
+  room: string | undefined;
 }
 
 const Room: React.FC<RoomProps> = function Room({ room }) {

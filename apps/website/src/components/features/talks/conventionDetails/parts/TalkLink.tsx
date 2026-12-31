@@ -5,7 +5,7 @@ import type { Links } from 'src/data';
 
 interface TalkLinkProps {
   type: keyof Links;
-  links?: Links;
+  links: Links | undefined;
 }
 
 export const TalkLink: React.FC<TalkLinkProps> = function TalkLink(props) {

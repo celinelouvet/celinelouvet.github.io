@@ -11,8 +11,8 @@ import { useSurveySankeyData } from './useSurveySankey.hook';
 
 interface TalkSurveySankeyProps
   extends StackProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
-  talkSubjectId?: string | string[];
-  conventionId?: string | string[];
+  talkSubjectId: string | string[] | undefined;
+  conventionId: string | string[] | undefined;
 }
 
 export const TalkSurveySankey: React.FC<TalkSurveySankeyProps> = function TalkSurveySankey(props) {

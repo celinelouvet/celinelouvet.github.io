@@ -6,7 +6,7 @@ import { Link } from 'src/components/core';
 import { useNow } from 'src/hooks';
 
 interface SurveyActionProps {
-  name?: string;
+  name: string | undefined;
   opensAt: string;
   closesAt: string;
   talkLink: string;

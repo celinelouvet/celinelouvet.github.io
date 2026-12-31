@@ -13,8 +13,8 @@ import type { AnswerValue } from './useSurveyPoll.hook';
 
 interface SurveyPollProps
   extends StackProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren {
-  talkSubjectId?: string;
-  conventionId?: string;
+  talkSubjectId: string | undefined;
+  conventionId: string | undefined;
 }
 
 export const TalkSurveyPoll: React.FC<SurveyPollProps> = function TalkSurveyPoll(props) {

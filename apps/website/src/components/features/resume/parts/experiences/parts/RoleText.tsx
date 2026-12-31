@@ -3,7 +3,7 @@ import type * as React from 'react';
 import { H4Heading } from 'src/components/core';
 
 interface RoleTextProps {
-  role?: string;
+  role: string | undefined;
 }
 
 export const RoleText: React.FC<RoleTextProps> = function RoleText({ role }) {

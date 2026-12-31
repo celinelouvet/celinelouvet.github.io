@@ -5,9 +5,9 @@ import * as React from 'react';
 import { timeTextRecipe } from './TimeText.recipe';
 
 interface TimeTextVariantProps extends RecipeVariantProps<typeof timeTextRecipe> {
-  hours?: number;
-  minutes?: number;
-  seconds?: number;
+  hours?: number | undefined;
+  minutes?: number | undefined;
+  seconds?: number | undefined;
 }
 
 interface TimeTextProps

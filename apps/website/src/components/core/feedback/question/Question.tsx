@@ -9,7 +9,7 @@ interface QuestionVariantProps extends SlotRecipeProps<'question'> {
 
 interface QuestionProps
   extends
-    Alert.RootProps,
+    Omit<Alert.RootProps, 'title'>,
     React.RefAttributes<HTMLDivElement>,
     React.PropsWithChildren<QuestionVariantProps> {}
 

@@ -2,7 +2,7 @@ import { Stack, Text } from '@chakra-ui/react';
 import type * as React from 'react';
 
 interface DescriptionsProps {
-  descriptions?: string[];
+  descriptions: string[] | undefined;
 }
 
 export const Descriptions: React.FC<DescriptionsProps> = function Descriptions({ descriptions }) {

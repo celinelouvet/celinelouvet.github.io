@@ -5,7 +5,7 @@ import { SlideDeck, ViewTypes } from 'src/components/slide';
 import { useSlideDeck } from './useSlideDeck.hook';
 
 interface PrintProps {
-  talkSubjectId?: string;
+  talkSubjectId: string | undefined;
 }
 
 export const Print: React.FC<PrintProps> = function Print({ talkSubjectId }) {
