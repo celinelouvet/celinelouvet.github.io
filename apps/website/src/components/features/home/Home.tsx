@@ -10,9 +10,9 @@ import { Socials } from './socials';
 import { Summary } from './summary';
 import { VolunteeringWorks } from './volunteeringWorks';
 
-type HomeProps = {
+interface HomeProps {
   resume: Resume;
-};
+}
 
 export const Home: React.FC<HomeProps> = function Home({ resume }) {
   const [summaryWidth] = useToken('spacing', ['summary.space']);

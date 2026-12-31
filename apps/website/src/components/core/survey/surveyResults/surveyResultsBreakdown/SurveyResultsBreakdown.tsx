@@ -7,11 +7,11 @@ import { BsArrowRight } from 'react-icons/bs';
 import { useQuestionResults } from '../useQuestionResults.hook';
 import { surveyResultsBreakdownRecipe } from './SurveyResultsBreakdown.recipe';
 
-type VoteResult = {
+interface VoteResult {
   title: string;
   value: number;
   percentage: number;
-};
+}
 
 const SurveyVotes: React.FC<{ result: VoteResult }> = ({ result }) => {
   const { title, value, percentage } = result;
@@ -27,9 +27,12 @@ const SurveyVotes: React.FC<{ result: VoteResult }> = ({ result }) => {
   );
 };
 
-type SurveyResultsBreakdownVariantProps = RecipeVariantProps<
+interface SurveyResultsBreakdownVariantProps extends RecipeVariantProps<
   typeof surveyResultsBreakdownRecipe
-> & { question?: SurveyPollChoiceQuestion; results?: Record<string, number> };
+> {
+  question?: SurveyPollChoiceQuestion;
+  results?: Record<string, number>;
+}
 
 interface SurveyResultsBreakdownProps
   extends

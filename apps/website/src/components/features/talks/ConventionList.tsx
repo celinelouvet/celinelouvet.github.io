@@ -6,10 +6,10 @@ import type { ConventionWithTalks } from 'src/data';
 
 import { ConventionDetails } from './conventionDetails';
 
-type ConventionListProps = {
+interface ConventionListProps extends React.RefAttributes<HTMLDivElement> {
   title: string;
   conventions: ConventionWithTalks[];
-} & React.RefAttributes<HTMLDivElement>;
+}
 
 export const ConventionList: React.FC<ConventionListProps> = function ConventionList(props) {
   const { conventions, title, ref } = props;

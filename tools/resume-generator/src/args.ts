@@ -1,9 +1,9 @@
 import { parseArgs } from 'node:util';
 
-export type ResumeArgs = {
+export interface ResumeArgs {
   pageUrl: string;
   outFolder: string;
-};
+}
 
 const USAGE = 'Usage: resume [--pageUrl <url>] [--out <folder>]';
 

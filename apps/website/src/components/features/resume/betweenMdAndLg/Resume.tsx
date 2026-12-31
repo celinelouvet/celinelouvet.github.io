@@ -7,9 +7,9 @@ import { Content } from './Content';
 import { MainTitle } from './MainTitle';
 import { Summary } from './Summary';
 
-type ResumeContentProps = {
+interface ResumeContentProps {
   resume: Resume;
-};
+}
 
 export const ResumeContent: React.FC<ResumeContentProps> = function ResumeContent({ resume }) {
   return (

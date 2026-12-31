@@ -8,13 +8,15 @@ import type {
   TalkWithConventions,
 } from 'src/data';
 
-type FullTalk = TalkSubject & Talk & { convention: ConventionWithDate };
+interface FullTalk extends TalkSubject, Talk {
+  convention: ConventionWithDate;
+}
 
-type HookType = {
+interface HookType {
   conventions: Map<string, Convention>;
   talks: Talk[];
   talkSubjects: Map<string, TalkSubject>;
-};
+}
 
 export function useTalkSubjects({
   conventions,
@@ -28,11 +30,11 @@ export function useTalkSubjects({
   return allConventionTalks.reduce(groupBySubjectId, []);
 }
 
-type AsConventionTalkType = {
+interface AsConventionTalkType {
   talk: Talk;
   talkSubjects: Map<string, TalkSubject>;
   conventions: Map<string, Convention>;
-};
+}
 function asConventionTalk({ talk, conventions, talkSubjects }: AsConventionTalkType): FullTalk {
   const { conventionId, subjectId } = talk;
 

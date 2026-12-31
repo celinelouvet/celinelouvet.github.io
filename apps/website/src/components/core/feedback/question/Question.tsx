@@ -3,9 +3,9 @@ import type { SlotRecipeProps } from '@chakra-ui/react';
 import * as React from 'react';
 import { FaQuestion } from 'react-icons/fa';
 
-type QuestionVariantProps = SlotRecipeProps<'question'> & {
+interface QuestionVariantProps extends SlotRecipeProps<'question'> {
   title?: string;
-};
+}
 
 interface QuestionProps
   extends

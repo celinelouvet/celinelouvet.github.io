@@ -2,10 +2,28 @@ import type { OxlintOverride } from 'oxlint';
 
 export const see = (topicAndId: string): string => `See docs/practices/${topicAndId}.md`;
 
-const typeExportSyntaxRules = [
+const objectIntersection =
+  'TSTypeAliasDeclaration:not([typeParameters]) > TSIntersectionType:not(:has(> TSTypeQuery))';
+const propsWithChildrenOfLiteral =
+  "TSTypeReference:matches([typeName.name='PropsWithChildren'], [typeName.right.name='PropsWithChildren']) > TSTypeParameterInstantiation > TSTypeLiteral";
+
+const tsSyntaxRules = [
   {
     selector: "ExportSpecifier[exportKind='type']",
     message: `Export types with \`export type { X }\`. ${see('website/type-only-imports')}`,
+  },
+  {
+    selector: `${objectIntersection} > TSTypeLiteral`,
+    message: `Compose object types with \`interface X extends A {}\`. ${see('website/interface-for-object-types')}`,
+  },
+  {
+    selector: `TSTypeAliasDeclaration > ${propsWithChildrenOfLiteral}, ${objectIntersection} > ${propsWithChildrenOfLiteral}`,
+    message: `Declare props as \`interface XProps extends React.PropsWithChildren {}\`. ${see('website/interface-for-object-types')}`,
+  },
+  {
+    selector:
+      "TSInterfaceHeritage:matches([expression.name='PropsWithChildren'], [expression.property.name='PropsWithChildren']) > TSTypeParameterInstantiation > TSTypeLiteral",
+    message: `Declare an interface's own fields in its body, not in \`extends\`. ${see('website/interface-for-object-types')}`,
   },
 ];
 
@@ -14,7 +32,7 @@ export const tsPracticesOverrides: OxlintOverride[] = [
     files: ['**/*.{ts,tsx,mts}'],
     rules: {
       'import/no-default-export': 'error',
-      'eslint-js/no-restricted-syntax': ['warn', ...typeExportSyntaxRules],
+      'eslint-js/no-restricted-syntax': ['warn', ...tsSyntaxRules],
       'folder-interface/no-index-bypass': ['error', { aliases: { 'src/': 'src/' } }],
     },
   },
@@ -75,7 +93,7 @@ const websiteSyntaxRules = [
     selector: "ObjectPattern > RestElement[argument.name='rest']",
     message: `Name rest props \`restProps\`. ${see('website/name-rest-props-rest-props')}`,
   },
-  ...typeExportSyntaxRules,
+  ...tsSyntaxRules,
   {
     selector: 'TSEnumDeclaration',
     message: `Use a string-literal union and a type guard instead of an enum. ${see('website/string-literal-unions-over-enums')}`,

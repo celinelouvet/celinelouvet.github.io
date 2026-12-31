@@ -6,7 +6,7 @@ import { H2Heading } from 'src/components/core';
 
 import type { ContentAbstract } from '../../types';
 
-type SlideContentAbstractProps = BoxProps & React.PropsWithChildren<ContentAbstract>;
+interface SlideContentAbstractProps extends BoxProps, React.PropsWithChildren<ContentAbstract> {}
 
 export const SlideContentAbstract: React.FC<SlideContentAbstractProps> =
   function SlideContentAbstract(props) {

@@ -6,10 +6,10 @@ const highlightedText = {
   backgroundColor: 'brand.400',
   opacity: 1,
 };
-type Factor = {
+interface Factor {
   item: string;
   highlighted: boolean;
-};
+}
 const FactorLine: React.FC<{
   factor: { item: string; highlighted: boolean };
   index: number;

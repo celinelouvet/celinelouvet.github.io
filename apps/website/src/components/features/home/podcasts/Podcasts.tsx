@@ -5,9 +5,9 @@ import type { Resume } from 'src/data';
 
 import { PodcastList } from './PodcastList';
 
-type PodcastsProps = {
+interface PodcastsProps {
   resume: Resume;
-};
+}
 
 export const Podcasts: React.FC<PodcastsProps> = function Podcasts({ resume }) {
   const { t } = useTranslation('home', { keyPrefix: 'podcasts' });

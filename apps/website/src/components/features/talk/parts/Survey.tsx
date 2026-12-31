@@ -5,12 +5,12 @@ import { List } from 'src/components/core';
 
 import { SurveyAction } from './SurveyAction';
 
-type SurveyProps = {
+interface SurveyProps {
   name?: string;
   opensAt: string;
   closesAt: string;
   talkLink: string;
-};
+}
 
 export const Survey: React.FC<SurveyProps> = function Survey({
   name,

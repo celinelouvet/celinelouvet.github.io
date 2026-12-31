@@ -10,7 +10,8 @@ import { SlideContentTypes, colorMode } from '../../types';
 import type { ContentIntroduction } from '../../types';
 import { SlideContentWith2Columns } from '../content2Columns';
 
-type SlideContentIntroductionProps = BoxProps & React.PropsWithChildren<ContentIntroduction>;
+interface SlideContentIntroductionProps
+  extends BoxProps, React.PropsWithChildren<ContentIntroduction> {}
 
 export const SlideContentIntroduction: React.FC<SlideContentIntroductionProps> =
   function SlideContentIntroduction(props) {

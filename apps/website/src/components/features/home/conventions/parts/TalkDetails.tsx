@@ -10,9 +10,9 @@ import { TalkLink } from './TalkLink';
 import { TalkPicture } from './TalkPicture';
 import { TopicText } from './TopicText';
 
-type TalkDetailsProps = {
+interface TalkDetailsProps {
   talk: TalkWithSubject;
-};
+}
 
 export const TalkDetails: React.FC<TalkDetailsProps> = function TalkDetails({ talk }) {
   const { log } = useLogger();

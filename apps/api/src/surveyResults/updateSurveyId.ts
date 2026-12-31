@@ -3,15 +3,18 @@ import { Datastore, PropertyFilter, and } from '@google-cloud/datastore';
 import type { APIHandler } from '../type';
 import { KIND } from './kind';
 
-type UpdateInput = { oldSurveyId: string; newSurveyId: string };
-type RawSurveyResult = {
+interface UpdateInput {
+  oldSurveyId: string;
+  newSurveyId: string;
+}
+interface RawSurveyResult {
   id: string;
   surveyId: string;
   title: string;
   values: Record<string, unknown>;
   timestamp: string;
   version: string;
-};
+}
 
 const update = async ({ oldSurveyId, newSurveyId }: UpdateInput) => {
   console.log(`[${KIND}] Updating surveyId from "${oldSurveyId}" to "${newSurveyId}"`);

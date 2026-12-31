@@ -4,13 +4,13 @@ import { useTranslation } from 'react-i18next';
 
 import type { ConventionWithTalks, Podcast, TalkSubject } from 'src/data';
 
-type MenuProps = {
+interface MenuProps {
   subjects: Map<string, TalkSubject>;
   comingConventions: ConventionWithTalks[];
   alreadyDoneConventions: ConventionWithTalks[];
   podcasts: Podcast[];
   onClick: (id: string) => void;
-};
+}
 
 export const Menu: React.FC<MenuProps> = function Menu({
   subjects,
@@ -41,12 +41,12 @@ export const Menu: React.FC<MenuProps> = function Menu({
   );
 };
 
-type LinksContent = {
+interface LinksContent {
   subjects: Map<string, TalkSubject>;
   comingConventions: ConventionWithTalks[];
   alreadyDoneConventions: ConventionWithTalks[];
   podcasts: Podcast[];
-};
+}
 
 function linksContent({
   subjects,

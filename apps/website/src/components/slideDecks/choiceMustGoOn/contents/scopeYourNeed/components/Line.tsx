@@ -72,11 +72,11 @@ export const Line: React.FC<Item> = ({
   </>
 );
 
-export type Item = {
+export interface Item {
   need: string;
   type: string;
   priority: string;
   shown: ('need' | 'type' | 'priority')[];
   highlighted: boolean;
   contrast?: boolean;
-};
+}

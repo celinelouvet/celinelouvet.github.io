@@ -9,11 +9,11 @@ import { useLogger } from 'src/hooks';
 
 import { PodcastDetails } from './parts';
 
-type PodcastListProps = {
+interface PodcastListProps {
   podcasts: Podcast[];
   title: string;
   maxShow: number;
-};
+}
 
 export const PodcastList: React.FC<PodcastListProps> = function PodcastList({
   podcasts,

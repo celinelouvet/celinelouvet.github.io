@@ -1,1 +1,5 @@
-export type WindowSize = { width: number; height: number; ratio: number };
+export interface WindowSize {
+  width: number;
+  height: number;
+  ratio: number;
+}

@@ -34,7 +34,10 @@ const getSize = (preview: boolean) => {
   };
 };
 
-type NoteProps = { slides: Slide[]; position: number };
+interface NoteProps {
+  slides: Slide[];
+  position: number;
+}
 
 const Note: React.FC<NoteProps> = function Note({ slides, position }) {
   return (
@@ -55,11 +58,11 @@ const Note: React.FC<NoteProps> = function Note({ slides, position }) {
   );
 };
 
-type SlideProps = {
+interface SlideProps {
   slides: Slide[];
   position: number;
   preview?: boolean;
-};
+}
 
 const Slide: React.FC<SlideProps> = function Slide({ slides, position, preview = false }) {
   const size = getSize(preview);
@@ -78,9 +81,8 @@ const Slide: React.FC<SlideProps> = function Slide({ slides, position, preview =
   );
 };
 
-type SlideDeckForNotesProps = BoxProps &
-  React.RefAttributes<HTMLDivElement> &
-  React.PropsWithChildren<Notes>;
+interface SlideDeckForNotesProps
+  extends BoxProps, React.RefAttributes<HTMLDivElement>, React.PropsWithChildren<Notes> {}
 
 export const SlideDeckForNotes: React.FC<SlideDeckForNotesProps> = function SlideDeckForNotes(
   props,

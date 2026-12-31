@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next';
 
 import type { Slug } from '../../sections';
 
-type HeaderMenuTitleProps = {
+interface HeaderMenuTitleProps {
   slug: Slug;
-};
+}
 
 export const HeaderMenuTitle: React.FC<HeaderMenuTitleProps> = function HeaderMenuTitle({ slug }) {
   const { t } = useTranslation('header', { keyPrefix: 'nav' });

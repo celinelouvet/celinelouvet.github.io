@@ -7,9 +7,9 @@ import type { TalkSubject } from 'src/data';
 
 import { Subject } from './Subject';
 
-type SubjectListProps = {
+interface SubjectListProps extends React.RefAttributes<HTMLDivElement> {
   subjects: Map<string, TalkSubject>;
-} & React.RefAttributes<HTMLDivElement>;
+}
 
 export const SubjectList: React.FC<SubjectListProps> = function SubjectList(props) {
   const { subjects, ref } = props;

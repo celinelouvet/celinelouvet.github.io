@@ -8,7 +8,11 @@ const width = 827;
 const height = 1170;
 const viewPort = { width, height };
 
-type LanguageVersion = { locale: string; language: string; suffix: string };
+interface LanguageVersion {
+  locale: string;
+  language: string;
+  suffix: string;
+}
 const languageVersions: LanguageVersion[] = [
   { locale: 'fr-FR', language: 'fr', suffix: '/fr' },
   { locale: 'en-US', language: 'en', suffix: '/en' },

@@ -8,9 +8,9 @@ import type { Resume } from 'src/data';
 import { TalkContent } from './TalkContent';
 import { useTalkSubjects } from './useTalkSubjects.hook';
 
-type TalksProps = {
+interface TalksProps {
   resume: Resume;
-};
+}
 
 export const Talks: React.FC<TalksProps> = function Talks({ resume }) {
   const talkSubjects = useTalkSubjects(resume);

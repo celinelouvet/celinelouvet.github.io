@@ -3,9 +3,9 @@ import type { SlotRecipeProps } from '@chakra-ui/react';
 import * as React from 'react';
 import { FaThumbsDown } from 'react-icons/fa';
 
-type ThumbsDownVariantProps = SlotRecipeProps<'thumbsDown'> & {
+interface ThumbsDownVariantProps extends SlotRecipeProps<'thumbsDown'> {
   title?: string;
-};
+}
 
 interface ThumbsDownProps
   extends

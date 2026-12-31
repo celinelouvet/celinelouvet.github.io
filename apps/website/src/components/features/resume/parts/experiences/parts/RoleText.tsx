@@ -2,9 +2,9 @@ import type * as React from 'react';
 
 import { H4Heading } from 'src/components/core';
 
-type RoleTextProps = {
+interface RoleTextProps {
   role?: string;
-};
+}
 
 export const RoleText: React.FC<RoleTextProps> = function RoleText({ role }) {
   if (!role) {

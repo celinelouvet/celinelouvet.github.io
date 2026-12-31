@@ -4,9 +4,9 @@ import type * as React from 'react';
 import { DateFormatter, RemoteText } from 'src/components/core';
 import type { Experience } from 'src/data';
 
-type InfosProps = {
+interface InfosProps {
   job: Pick<Experience, 'from' | 'to' | 'remote'>;
-};
+}
 
 export const Infos: React.FC<InfosProps> = function Infos({ job }) {
   const period = { from: job.from, to: job.to };

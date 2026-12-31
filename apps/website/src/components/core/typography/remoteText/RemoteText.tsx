@@ -7,9 +7,9 @@ import type { RemoteType } from 'src/data';
 
 import { remoteTextRecipe } from './RemoteText.recipe';
 
-type RemoteTextVariantProps = RecipeVariantProps<typeof remoteTextRecipe> & {
+interface RemoteTextVariantProps extends RecipeVariantProps<typeof remoteTextRecipe> {
   remote?: RemoteType;
-};
+}
 
 interface RemoteTextProps
   extends

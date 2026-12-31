@@ -8,9 +8,9 @@ import { AVAILABLE_LANGUAGES } from 'src/lib/i18n';
 
 import { useLanguage } from './useLanguage.hook';
 
-type LanguageMenuInnerProps = {
+interface LanguageMenuInnerProps {
   log: ReturnType<typeof useLogger>['log'];
-};
+}
 
 export const LanguageMenuInner: React.FC<LanguageMenuInnerProps> = function LanguageMenuInner({
   log,

@@ -7,9 +7,9 @@ import type { Experience } from 'src/data';
 
 import { ExperienceDetails } from './ExperienceDetails';
 
-type ExperiencesProps = {
+interface ExperiencesProps {
   experiences: Experience[];
-};
+}
 
 export const Experiences: React.FC<ExperiencesProps> = function Experiences({ experiences }) {
   const { t } = useTranslation('resume', { keyPrefix: 'experiences' });

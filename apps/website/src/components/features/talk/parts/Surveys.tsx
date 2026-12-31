@@ -7,10 +7,10 @@ import type { TalkSubject } from 'src/data';
 
 import { Survey } from './Survey';
 
-type SurveysProps = {
+interface SurveysProps {
   talkSubjectId: string;
   talkSubject: TalkSubject;
-};
+}
 
 export const Surveys: React.FC<SurveysProps> = function Surveys({ talkSubjectId, talkSubject }) {
   const { t } = useTranslation('talks', { keyPrefix: 'talk.surveys' });

@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'src/components/core';
 import type { Links } from 'src/data';
 
-type TalkLinkProps = {
+interface TalkLinkProps {
   type: keyof Links;
   links?: Links;
-};
+}
 
 export const TalkLink: React.FC<TalkLinkProps> = function TalkLink(props) {
   const { type, links } = props;

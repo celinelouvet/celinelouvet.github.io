@@ -5,9 +5,9 @@ import { useColorMode } from 'src/components/ui';
 import { isColorMode } from './colorModes';
 import type { ColorMode } from './colorModes';
 
-type UseChangeColorModeProps = {
+interface UseChangeColorModeProps {
   onChange: (newMode: ColorMode, oldMode: string | undefined) => void;
-};
+}
 
 export function useChangeColorMode({ onChange }: UseChangeColorModeProps) {
   const { colorMode, setColorMode } = useColorMode();

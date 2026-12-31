@@ -8,11 +8,11 @@ import { useLogger } from 'src/hooks';
 
 import { ConventionDetails } from './parts';
 
-type ConventionListProps = {
+interface ConventionListProps {
   conventions: ConventionWithTalks[];
   title: string;
   maxShow: number;
-};
+}
 
 export const ConventionList: React.FC<ConventionListProps> = function ConventionList({
   conventions,

@@ -14,7 +14,10 @@ type Story = StoryObj<typeof meta>;
 const sizes = ['sm', 'md'] as const;
 type Size = (typeof sizes)[number];
 
-type ItemProps = { label: string; size?: Size };
+interface ItemProps {
+  label: string;
+  size?: Size;
+}
 
 export const Link: Story = {
   args: { children: 'Google' },

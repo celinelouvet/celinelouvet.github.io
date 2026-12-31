@@ -5,13 +5,13 @@ import type { IconType } from 'react-icons';
 import { Link, Tooltip } from 'src/components/core';
 import { capitalize } from 'src/lib';
 
-type LinkItemProps = {
+interface LinkItemProps {
   icon?: IconType;
   ariaLabel: string;
   text: string;
   href?: string;
   to?: string;
-};
+}
 
 export const LinkItem: React.FC<LinkItemProps> = ({ icon, ariaLabel, text, href, to }) => {
   const capitalizedAriaLabel = capitalize(ariaLabel);

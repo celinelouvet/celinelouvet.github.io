@@ -6,7 +6,7 @@ import { useStopwatch } from 'react-timer-hook';
 
 import { TimeText } from 'src/components/core';
 
-type SlideTimerProps = StackProps & React.RefAttributes<HTMLDivElement>;
+interface SlideTimerProps extends StackProps, React.RefAttributes<HTMLDivElement> {}
 
 export const SlideTimer: React.FC<SlideTimerProps> = function SlideTimer(props) {
   const { ref, ...restProps } = props;
@@ -31,9 +31,9 @@ export const SlideTimer: React.FC<SlideTimerProps> = function SlideTimer(props) 
   );
 };
 
-type SlideTimerPlayProps = {
+interface SlideTimerPlayProps {
   onStart: () => void;
-};
+}
 
 export const SlideTimerPlay = ({ onStart }: SlideTimerPlayProps) => {
   return (
@@ -45,10 +45,10 @@ export const SlideTimerPlay = ({ onStart }: SlideTimerPlayProps) => {
   );
 };
 
-type SlideTimerRunningProps = {
+interface SlideTimerRunningProps {
   onPause: () => void;
   onRestart: () => void;
-};
+}
 
 export const SlideTimerRunning = ({ onPause, onRestart }: SlideTimerRunningProps) => {
   return (

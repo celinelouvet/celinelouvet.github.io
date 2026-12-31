@@ -6,9 +6,9 @@ import type { Resume } from 'src/data';
 
 import { Infos, Remotes, Skills, Socials } from '../parts';
 
-type SummaryProps = Omit<ChakraStackProps, 'children'> & {
+interface SummaryProps extends Omit<ChakraStackProps, 'children'> {
   resume: Resume;
-};
+}
 
 export const Summary: React.FC<SummaryProps> = function Summary({ resume, ...props }) {
   return (

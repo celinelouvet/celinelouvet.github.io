@@ -1,9 +1,9 @@
 import { chakra } from '@chakra-ui/react';
 
-type DataResult = {
+interface DataResult {
   title: string;
   value: number;
-};
+}
 
 export const Breakdown: React.FC<{ result: DataResult }> = ({ result }) => {
   const { title, value } = result;

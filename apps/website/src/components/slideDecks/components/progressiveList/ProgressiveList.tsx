@@ -1,15 +1,15 @@
 import { List } from '@chakra-ui/react';
 import type { ListRootProps } from '@chakra-ui/react';
 
-export type ProgressiveItem = {
+export interface ProgressiveItem {
   text: string;
   shown?: boolean;
-};
+}
 
-type ProgressiveList = {
+interface ProgressiveList extends ListRootProps {
   items: ProgressiveItem[];
   type?: 'numbered' | 'bullet';
-} & ListRootProps;
+}
 
 export function ProgressiveList(props: ProgressiveList) {
   const { items, type = 'bullet', ...style } = props;

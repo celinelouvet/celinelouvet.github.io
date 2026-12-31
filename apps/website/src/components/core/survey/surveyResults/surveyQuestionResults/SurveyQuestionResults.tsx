@@ -10,10 +10,10 @@ import { SurveyResultsBreakdown } from '../surveyResultsBreakdown';
 import { SurveyResultsPie } from '../surveyResultsPie';
 import { useQuestionResults } from '../useQuestionResults.hook';
 
-type SurveyQuestionResultsVariantProps = SlotRecipeProps<'surveyQuestionResults'> & {
+interface SurveyQuestionResultsVariantProps extends SlotRecipeProps<'surveyQuestionResults'> {
   question?: SurveyPollChoiceQuestion;
   results?: Record<string, number>;
-};
+}
 
 interface SurveyQuestionResultsProps
   extends

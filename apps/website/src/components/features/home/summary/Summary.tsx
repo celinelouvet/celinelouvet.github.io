@@ -4,9 +4,9 @@ import type * as React from 'react';
 import { H1Heading, H2Heading, Picture } from 'src/components/core';
 import type { Resume } from 'src/data';
 
-type SummaryProps = {
+interface SummaryProps {
   resume: Pick<Resume, 'firstname' | 'lastname' | 'title'>;
-};
+}
 
 export const Summary: React.FC<SummaryProps> = function Summary({ resume }) {
   const fullname = `${resume.firstname} ${resume.lastname}`;

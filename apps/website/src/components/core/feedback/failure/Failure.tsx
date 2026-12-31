@@ -3,9 +3,9 @@ import type { SlotRecipeProps } from '@chakra-ui/react';
 import * as React from 'react';
 import { FaBomb } from 'react-icons/fa';
 
-type FailureVariantProps = SlotRecipeProps<'failure'> & {
+interface FailureVariantProps extends SlotRecipeProps<'failure'> {
   title?: string;
-};
+}
 
 interface FailureProps
   extends

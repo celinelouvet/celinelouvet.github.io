@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 
 import { AVAILABLE_LANGUAGES } from 'src/lib/i18n';
 
-type UseLanguageProps = {
+interface UseLanguageProps {
   onChange: (newValue: string, oldValue: string) => void;
-};
+}
 
 export function useLanguage({ onChange }: UseLanguageProps) {
   const { i18n } = useTranslation();
