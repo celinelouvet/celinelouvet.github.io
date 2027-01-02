@@ -1,7 +1,7 @@
 import { Center, Text } from '@chakra-ui/react';
 import React, { Suspense } from 'react';
 
-import { Loading } from 'src/components/features';
+import { Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const AcceptedFlow4 = React.lazy(() =>
@@ -18,7 +18,7 @@ export const content = (
     alignContent="flex-start"
   >
     <Center height="100%">
-      <Suspense fallback={<Loading />}>
+      <Suspense fallback={<Loading withText />}>
         <AcceptedFlow4 />
       </Suspense>
     </Center>

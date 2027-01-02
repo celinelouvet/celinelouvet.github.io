@@ -1,9 +1,8 @@
 import { Center, Text } from '@chakra-ui/react';
 import React from 'react';
 
+import { Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
-
-import { Loading } from '../../../components/loading';
 
 const ZalandoRadar = React.lazy(() =>
   import('./components/ZalandoRadar').then((module) => ({
@@ -14,7 +13,7 @@ const ZalandoRadar = React.lazy(() =>
 export const content = (
   <SlideContent type={SlideContentTypes.titleWithContent} title="Zalando" alignContent="flex-start">
     <Center height="100%" width="100%">
-      <React.Suspense fallback={<Loading />}>
+      <React.Suspense fallback={<Loading withText={false} />}>
         <ZalandoRadar />
       </React.Suspense>
     </Center>

@@ -1,7 +1,9 @@
 import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router';
 
-import { Loading } from './components/features';
+import { Loading } from 'src/components/core';
+
+const pageFallback = <Loading width="100%" height="80vh" withText />;
 
 const HomePage = lazy(() =>
   import('src/pages').then((module) => ({
@@ -83,7 +85,7 @@ function App() {
             <Route
               index
               element={
-                <Suspense fallback={<Loading />}>
+                <Suspense fallback={pageFallback}>
                   <PresenterPage />
                 </Suspense>
               }
@@ -93,7 +95,7 @@ function App() {
               <Route
                 path="content"
                 element={
-                  <Suspense fallback={<Loading />}>
+                  <Suspense fallback={pageFallback}>
                     <SlidesContentPage />
                   </Suspense>
                 }
@@ -102,7 +104,7 @@ function App() {
               <Route
                 path="results/:conventionId"
                 element={
-                  <Suspense fallback={<Loading />}>
+                  <Suspense fallback={pageFallback}>
                     <SlidesSurveyResultsPage />
                   </Suspense>
                 }
@@ -111,7 +113,7 @@ function App() {
               <Route
                 path="notes"
                 element={
-                  <Suspense fallback={<Loading />}>
+                  <Suspense fallback={pageFallback}>
                     <SlidesNotesPage />
                   </Suspense>
                 }
@@ -119,7 +121,7 @@ function App() {
               <Route
                 path="print"
                 element={
-                  <Suspense fallback={<Loading />}>
+                  <Suspense fallback={pageFallback}>
                     <SlidesPrintPage />
                   </Suspense>
                 }
@@ -127,7 +129,7 @@ function App() {
               <Route
                 path="print-notes"
                 element={
-                  <Suspense fallback={<Loading />}>
+                  <Suspense fallback={pageFallback}>
                     <SlidesPrintNotesPage />
                   </Suspense>
                 }
@@ -139,7 +141,7 @@ function App() {
             <Route
               index
               element={
-                <Suspense fallback={<Loading />}>
+                <Suspense fallback={pageFallback}>
                   <ResumePage />
                 </Suspense>
               }
@@ -147,7 +149,7 @@ function App() {
             <Route
               path="print/:language"
               element={
-                <Suspense fallback={<Loading />}>
+                <Suspense fallback={pageFallback}>
                   <ResumePrintPage />
                 </Suspense>
               }
@@ -160,7 +162,7 @@ function App() {
                 <Route
                   path="results"
                   element={
-                    <Suspense fallback={<Loading />}>
+                    <Suspense fallback={pageFallback}>
                       <TalkSurveyResultsPage />
                     </Suspense>
                   }
@@ -168,7 +170,7 @@ function App() {
                 <Route
                   path="sankey"
                   element={
-                    <Suspense fallback={<Loading />}>
+                    <Suspense fallback={pageFallback}>
                       <TalkSurveySankeyPage />
                     </Suspense>
                   }
@@ -176,7 +178,7 @@ function App() {
                 <Route
                   index
                   element={
-                    <Suspense fallback={<Loading />}>
+                    <Suspense fallback={pageFallback}>
                       <TalkSurveyPollPage />
                     </Suspense>
                   }
@@ -185,7 +187,7 @@ function App() {
               <Route
                 index
                 element={
-                  <Suspense fallback={<Loading />}>
+                  <Suspense fallback={pageFallback}>
                     <TalkPage />
                   </Suspense>
                 }
@@ -194,7 +196,7 @@ function App() {
             <Route
               index
               element={
-                <Suspense fallback={<Loading />}>
+                <Suspense fallback={pageFallback}>
                   <TalksPage />
                 </Suspense>
               }
@@ -204,7 +206,7 @@ function App() {
           <Route
             index
             element={
-              <Suspense fallback={<Loading />}>
+              <Suspense fallback={pageFallback}>
                 <HomePage />
               </Suspense>
             }

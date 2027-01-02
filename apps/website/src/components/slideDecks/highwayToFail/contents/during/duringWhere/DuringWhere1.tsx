@@ -1,8 +1,7 @@
 import * as React from 'react';
 
+import { Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
-
-import { Loading } from '../../../components/loading';
 
 const VerticalTimelineDuring = React.lazy(() =>
   import('../components/VerticalTimelineDuring').then((module) => ({
@@ -16,7 +15,7 @@ export const content = (
     title="Où ça se passe ?"
     alignContent="flex-start"
     column1={
-      <React.Suspense fallback={<Loading />}>
+      <React.Suspense fallback={<Loading withText={false} />}>
         <VerticalTimelineDuring />
       </React.Suspense>
     }

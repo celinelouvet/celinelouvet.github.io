@@ -140,13 +140,6 @@ describe('website practices (warnings)', () => {
       'website/react-namespace-import.md',
     ));
 
-  test('warns on relative Loading import in slides', () =>
-    expectWarning(
-      'src/components/slideDecks/__fx__/a/b/Fx1.tsx',
-      "import { Loading } from '../../../components/loading';\nexport const x = Loading;\n",
-      'slide-decks/slide-loading-import.md',
-    ));
-
   test('warns on ../ imports', () =>
     expectWarning(
       FEATURE,

@@ -112,10 +112,6 @@ export const reactPracticesOverrides: OxlintOverride[] = [
         {
           patterns: [
             {
-              regex: '(^|/)components/loading$',
-              message: `Import \`Loading\` from 'src/components/features'. ${see('slide-decks/slide-loading-import')}`,
-            },
-            {
               regex: '^\\.\\./',
               message: `Use the \`src/...\` alias instead of \`../\`. ${see('website/src-alias-imports')}`,
             },

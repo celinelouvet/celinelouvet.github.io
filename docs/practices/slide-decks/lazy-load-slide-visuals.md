@@ -16,7 +16,8 @@ paths:
 ## Rule
 
 Load heavy visuals with `React.lazy(() => import('./components/X').then((m) => ({ default: m.X })))`
-and render them inside `<React.Suspense fallback={<Loading />}>`.
+and render them inside `<React.Suspense fallback={<Loading withText />}>`. In `choiceMustGoOn` and
+`highwayToFail`, the fallback is the bare spinner, `<Loading withText={false} />`.
 
 ## Rationale
 
@@ -45,7 +46,7 @@ const Monolith1 = React.lazy(() =>
   })),
 );
 // …
-<React.Suspense fallback={<Loading />}>
+<React.Suspense fallback={<Loading withText />}>
   <Monolith1 />
 </React.Suspense>
 ```
@@ -61,7 +62,7 @@ const Monolith1 = React.lazy(() =>
 When reviewing a PR that touches files matching `apps/website/src/components/slideDecks/*/contents/**/*.tsx`, check for:
 
 - [ ] A slide statically importing an SVG diagram or other heavy visual from `./components/`
-- [ ] A lazy component rendered without a `Suspense` boundary, or with a fallback other than `<Loading />`
+- [ ] A lazy component rendered without a `Suspense` boundary, or with a fallback other than `<Loading withText />` (`<Loading withText={false} />` in `choiceMustGoOn` and `highwayToFail`)
 - [ ] Do not flag light shared helpers (`Tiles`, `ProgressiveList`, `PostIt`) imported from `src/components/slideDecks/components`
 
 Flag any violations with a reference to this practice and a suggestion for how to fix it.

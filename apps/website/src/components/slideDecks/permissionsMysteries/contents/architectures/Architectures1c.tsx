@@ -1,8 +1,7 @@
 import { Center, Text } from '@chakra-ui/react';
 import React, { Suspense } from 'react';
 
-import { List } from 'src/components/core';
-import { Loading } from 'src/components/features';
+import { List, Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 
 const Monolith2 = React.lazy(() =>
@@ -19,7 +18,7 @@ export const content = (
     alignContent="flex-start"
   >
     <Center height="100%">
-      <Suspense fallback={<Loading />}>
+      <Suspense fallback={<Loading withText />}>
         <Monolith2 />
       </Suspense>
     </Center>

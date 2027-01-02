@@ -1,9 +1,8 @@
 import { Grid, GridItem, HStack, List, Text, chakra } from '@chakra-ui/react';
 import * as React from 'react';
 
+import { Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
-
-import { Loading } from '../../../components/loading';
 
 const VerticalTimelineCreation = React.lazy(() =>
   import('../components/VerticalTimelineCreation').then((module) => ({
@@ -39,7 +38,7 @@ export const content = (
     title="Étude de marché"
     alignContent="flex-start"
     column1={
-      <React.Suspense fallback={<Loading />}>
+      <React.Suspense fallback={<Loading withText={false} />}>
         <VerticalTimelineCreation />
       </React.Suspense>
     }
@@ -63,7 +62,7 @@ export const content = (
           <chakra.span {...dateStyle}></chakra.span>
         </GridItem>
         <GridItem>
-          <React.Suspense fallback={<Loading />}>
+          <React.Suspense fallback={<Loading withText={false} />}>
             <Trustpilot />
           </React.Suspense>
         </GridItem>
@@ -72,7 +71,7 @@ export const content = (
           <chakra.span {...dateStyle}></chakra.span>
         </GridItem>
         <GridItem>
-          <React.Suspense fallback={<Loading />}>
+          <React.Suspense fallback={<Loading withText={false} />}>
             <Yotpo />
           </React.Suspense>
         </GridItem>
@@ -81,7 +80,7 @@ export const content = (
           <chakra.span {...dateStyle}></chakra.span>
         </GridItem>
         <GridItem>
-          <React.Suspense fallback={<Loading />}>
+          <React.Suspense fallback={<Loading withText={false} />}>
             <AvisVerifies />
           </React.Suspense>
         </GridItem>

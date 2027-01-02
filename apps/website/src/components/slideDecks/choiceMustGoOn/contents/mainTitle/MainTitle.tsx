@@ -1,12 +1,11 @@
 import { Box, HStack, Icon, Stack, Text, chakra } from '@chakra-ui/react';
 import * as React from 'react';
 
-import { H2Heading } from 'src/components/core';
+import { H2Heading, Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote, colorMode } from 'src/components/slide';
 import { choiceMustGoOnTalkFr as talk } from 'src/data/talks';
 import { socialIcon } from 'src/lib';
 
-import { Loading } from '../../../components/loading';
 import { Title } from '../Title.component';
 
 const Subtitle = React.lazy(() =>
@@ -21,7 +20,7 @@ export const content = (
       <Stack gap="0" alignItems="center" justifyContent="center">
         <Title title={talk.title} />
         <Box width="70%">
-          <React.Suspense fallback={<Loading />}>
+          <React.Suspense fallback={<Loading withText={false} />}>
             <Subtitle />
           </React.Suspense>
         </Box>

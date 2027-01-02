@@ -2,8 +2,7 @@ import { HStack, Icon, Text } from '@chakra-ui/react';
 import React, { Suspense } from 'react';
 import { TbArrowBigRightFilled } from 'react-icons/tb';
 
-import { H3Heading } from 'src/components/core';
-import { Loading } from 'src/components/features';
+import { H3Heading, Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
 import { PostIt } from 'src/components/slideDecks/components';
 
@@ -18,7 +17,7 @@ export const content = (
     type={SlideContentTypes.titleWith2Columns}
     title="À ne pas confondre"
     column1={
-      <Suspense fallback={<Loading />}>
+      <Suspense fallback={<Loading withText />}>
         <IdVsAuthnVsAuthz3 />
       </Suspense>
     }

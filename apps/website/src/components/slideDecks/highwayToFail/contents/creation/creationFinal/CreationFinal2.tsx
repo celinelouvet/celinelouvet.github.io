@@ -2,9 +2,8 @@ import { Box, Center, Text } from '@chakra-ui/react';
 import * as React from 'react';
 import { PieChart } from 'react-minimal-pie-chart';
 
+import { Loading } from 'src/components/core';
 import { SlideContent, SlideContentTypes, SlideNote } from 'src/components/slide';
-
-import { Loading } from '../../../components/loading';
 
 const VerticalTimelineCreation = React.lazy(() =>
   import('../components/VerticalTimelineCreation').then((module) => ({
@@ -23,7 +22,7 @@ export const content = (
     title="La répartition des parts"
     alignContent="flex-start"
     column1={
-      <React.Suspense fallback={<Loading />}>
+      <React.Suspense fallback={<Loading withText={false} />}>
         <VerticalTimelineCreation />
       </React.Suspense>
     }
